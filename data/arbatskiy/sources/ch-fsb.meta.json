@@ -2,14 +2,16 @@
   "id": "ch-fsb",
   "short": "Устав",
   "title": "Устав ФСБ",
-  "aliases": ["уфсб"],
+  "aliases": [
+    "уфсб"
+  ],
   "kind": "charter",
   "category": "charters",
   "format": "points",
   "points": "numbered",
-  "thread": 27443,
-  "url": "https://forum.russia.online/threads/ustav-fsb.27443/",
+  "thread": 41645,
+  "url": "https://forum.russia.online/threads/vnutrennii-ustav-federal-noi-sluzhby-bezopasnosti-ro.41645/",
   "posted": "2026-09-23T12:04:00+03:00",
-  "lastEdited": "2026-10-14T23:00:03+03:00",
-  "snapshotAt": "2026-10-24"
+  "lastEdited": "2026-11-10T18:19:40+03:00",
+  "snapshotAt": "2026-11-24"
 }

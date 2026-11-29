@@ -14,6 +14,8 @@ import { uniqueIds } from './points';
  */
 
 export interface SectionsOptions {
+  /** A copied table names the following numbered function blocks when the forum omits headings. */
+  tableHeadings?: boolean;
   /** A pattern for the title lines, in place of the zero-width space marks. */
   headings?: string;
 }
@@ -25,6 +27,8 @@ const NUMBERED = /^([IVXLC]+|\d+)\.\s+(.*)$/;
 export function parseSectionsText(text: string, documentId: string, options: SectionsOptions = {}): ParsedLaw {
   const raw = text.split(/\r?\n/);
   const headings = options.headings ? new RegExp(options.headings) : undefined;
+  const table = options.tableHeadings ? raw.map((line) => line.split('\t').map(clean)).filter((cells) => cells.length >= 4 && /^\d+$/.test(cells[0])).map(([number, abbreviation, name]) => ({ number, title: `${abbreviation} — ${name}` })) : [];
+  let tableIndex = 0;
   const articles: Article[] = [];
   const header: string[] = [];
   let article: Article | undefined;
@@ -35,13 +39,14 @@ export function parseSectionsText(text: string, documentId: string, options: Sec
     const next = raw[i + 1] ?? '';
     // A sentence («… лидеру.», «… (медикаменты);») or a line with a punishment is no title, a mark at its end or not.
     const titleLike = !/[.;!?]$/.test(content) && !/\s\|\s/.test(content);
-    const title = headings ? headings.test(content) : titleLike && (MARK.test(line.slice(-2)) || (MARK.test(next) && !clean(next)));
+    const fromTable = options.tableHeadings && content === 'Функции:' ? table[tableIndex++] : undefined;
+    const title = !!fromTable || (headings ? headings.test(content) : titleLike && (MARK.test(line.slice(-2)) || (MARK.test(next) && !clean(next))));
     if (title) {
       const numbered = headings ? NUMBERED.exec(content) : null;
-      const number = numbered?.[1] ?? String(articles.length + 1);
-      article = { id: `${documentId}-${number}`, number, title: (numbered?.[2] ?? content).replace(/[.:]$/, ''), parts: [], notes: [] };
+      const number = fromTable?.number ?? numbered?.[1] ?? String(articles.length + 1);
+      article = { id: `${documentId}-${number}`, number, title: (fromTable?.title ?? numbered?.[2] ?? content).replace(/[.:]$/, ''), parts: [], notes: [] };
       articles.push(article);
-      return;
+      if (!fromTable) return;
     }
     if (!article) {
       header.push(content);
@@ -58,5 +63,5 @@ export function parseSectionsText(text: string, documentId: string, options: Sec
 
   // «XI» twice (УСБ ФСБ): the second keeps its place in the ids.
   uniqueIds(articles, documentId);
-  return { chapters: [], articles, header, footer: [], issues: [] };
+  return { chapters: [], articles, header, footer: [], issues: options.tableHeadings && (!table.length || tableIndex !== table.length) ? [{ line: 'Функции:', reason: 'Количество блоков функций не совпало со строками таблицы подразделений' }] : [] };
 }

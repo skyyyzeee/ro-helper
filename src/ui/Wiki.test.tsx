@@ -6,6 +6,57 @@ import { AUTO_KEY } from './updates';
 import { WIKI_MANIFEST_URL, WIKI_URL, readWiki } from './wiki';
 
 describe('the wiki of Russia Online', () => {
+  it('uses Escape to return through the page, results, catalog and home, restoring focus and position', async () => {
+    const { user } = await renderApp();
+    await user.click(screen.getByRole('button', { name: 'Вики Russia Online' }));
+    const wiki = await screen.findByRole('region', { name: 'Вики' }, { timeout: 5000 });
+    const nav = within(wiki).getByRole('navigation', { name: 'Разделы вики' });
+    const vehicles = within(nav).getByRole('button', { name: /^Транспорт/ });
+    await user.click(vehicles);
+    const search = within(wiki).getByRole('searchbox', { name: 'Поиск по вики' });
+    await user.type(search, 'samara');
+    const card = await within(wiki).findByRole('button', { name: 'TAZ 2114' });
+    const content = wiki.closest('.overlay__content')!;
+    content.scrollTop = 210;
+    await user.click(card);
+    expect(within(wiki).getByRole('heading', { name: 'TAZ 2114' })).toHaveFocus();
+    expect(content.scrollTop).toBe(0);
+    await user.keyboard('{Escape}');
+    expect(content.scrollTop).toBe(210);
+    expect(within(wiki).getByRole('button', { name: 'TAZ 2114' })).toHaveFocus();
+    expect(search).toHaveValue('samara');
+    await user.keyboard('{Escape}');
+    expect(search).toHaveValue('');
+    expect(vehicles).toHaveAttribute('aria-current', 'page');
+    nav.scrollTop = 200;
+    await user.keyboard('{Escape}');
+    expect(nav.scrollTop).toBe(0);
+    expect(within(nav).getByRole('button', { name: 'Главная' })).toHaveAttribute('aria-current', 'page');
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('region', { name: 'Вики' })).not.toBeInTheDocument();
+  });
+
+  it('starts changed filters at the top and lets Escape close a sort menu before navigating away', async () => {
+    const { user } = await renderApp();
+    await user.click(screen.getByRole('button', { name: 'Вики Russia Online' }));
+    const wiki = await screen.findByRole('region', { name: 'Вики' }, { timeout: 5000 });
+    const vehicles = within(within(wiki).getByRole('navigation', { name: 'Разделы вики' })).getByRole('button', { name: /^Транспорт/ });
+    await user.click(vehicles);
+    const content = wiki.closest('.overlay__content')!;
+    const filter = within(wiki).getByRole('searchbox', { name: 'Поиск в разделе' });
+    content.scrollTop = 250;
+    await user.type(filter, 'samara');
+    expect(content.scrollTop).toBe(0);
+    await user.click(within(wiki).getByRole('combobox', { name: 'Порядок' }));
+    await user.keyboard('{Escape}');
+    expect(within(wiki).queryByRole('listbox')).not.toBeInTheDocument();
+    expect(vehicles).toHaveAttribute('aria-current', 'page');
+    expect(filter).toHaveValue('samara');
+    await user.keyboard('{Escape}');
+    expect(filter).toHaveValue('');
+    expect(vehicles).toHaveAttribute('aria-current', 'page');
+  });
+
   it('loads the official map only while its section is open', async () => {
     const { platform, user } = await renderApp();
     await user.click(screen.getByRole('button', { name: 'Вики Russia Online' }));
@@ -19,7 +70,7 @@ describe('the wiki of Russia Online', () => {
     expect(wiki.getByTitle('Карта Russia Online')).toHaveAttribute('src', 'https://wiki.russia.online/ru/map');
     expect(wiki.queryByRole('searchbox', { name: 'Поиск по вики' })).not.toBeInTheDocument();
     await user.click(wiki.getByRole('button', { name: 'Открыть в браузере' }));
-    expect(platform.calls.at(-1)).toEqual({ method: 'openExternal', args: ['https://wiki.russia.online/ru/map'] });
+    expect(platform.calls.filter((call) => call.method === 'openExternal')).toEqual([{ method: 'openExternal', args: ['https://wiki.russia.online/ru/map'] }]);
 
     await user.click(wiki.getByRole('button', { name: /^Главная$/ }));
     expect(wiki.queryByTitle('Карта Russia Online')).not.toBeInTheDocument();
@@ -39,7 +90,7 @@ describe('the wiki of Russia Online', () => {
     expect(page).toHaveTextContent('Гос. стоимость');
     expect(page).toHaveTextContent('Данные и изображения: вики Russia Online. Все права принадлежат Russia Online.');
     await user.click(within(page).getByRole('button', { name: /Открыть на вики/ }));
-    expect(platform.calls.at(-1)).toEqual({ method: 'openExternal', args: ['https://wiki.russia.online/ru/vehicles/car/samara'] });
+    expect(platform.calls.filter((call) => call.method === 'openExternal')).toEqual([{ method: 'openExternal', args: ['https://wiki.russia.online/ru/vehicles/car/samara'] }]);
   });
 
   it('shows the stock and tuned speeds, and switches from the vehicle photo to its kit', async () => {

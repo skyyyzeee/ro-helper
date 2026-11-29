@@ -11,7 +11,7 @@ const source = (id: string) => {
   return existsSync(own) ? own : join(root, 'data', '_shared', 'sources', `${id}.txt`);
 };
 const parse = (id: string, format: LawFormat = 'points', options: PointsOptions = {}) =>
-  parseLawText(readFileSync(source(id), 'utf8'), id, format, options);
+  parseLawText(readFileSync(source(id), 'utf8'), id, format, { joinedPoints: id === 'sk-structure', ...options });
 const point = (id: string, number: string, chapter?: string) => {
   const found = parse(id).articles.find((a) => a.number === number && (chapter === undefined || a.chapter === chapter));
   if (!found) throw new Error(`${id} п. ${number} not parsed`);
@@ -37,10 +37,10 @@ const OLD_GIBDD = [
 ].join('\n');
 
 const COUNTS: [string, LawFormat, number][] = [
-  ['ch-mvd', 'points', 233], ['ch-gibdd', 'points', 84], ['ch-fso', 'points', 97], ['ch-hospital', 'points', 225], ['ch-news', 'points', 90],
-  ['sk-structure', 'points', 69], ['sk-service', 'points', 21], ['sk-ranks', 'points', 12],
+  ['ch-mvd', 'points', 233], ['ch-gibdd', 'points', 101], ['ch-fso', 'points', 202], ['ch-hospital', 'points', 227], ['ch-news', 'points', 90],
+  ['sk-structure', 'points', 61], ['sk-service', 'points', 21], ['sk-ranks', 'points', 12],
   ['rules-main', 'points', 99], ['rules-gov', 'points', 118], ['rules-crime', 'points', 51],
-  ['ch-army', 'law', 65], ['ch-army-discipline', 'law', 48], ['ch-army-guard', 'law', 45],
+  ['ch-army', 'law', 65], ['ch-army-discipline', 'law', 49], ['ch-army-guard', 'law', 45],
   ['sk-ethics', 'law', 10], ['sk-appeals', 'law', 17],
 ];
 
@@ -106,13 +106,13 @@ describe('charters, regulations and project rules (real Тверской forum t
 
   it('a numbered heading in capitals, punishments after «|» and «➤ Исключение к п. …» (больница)', () => {
     expect(parse('ch-hospital').chapters[0]).toMatchObject({ number: '1', title: 'ОБЩИЕ ПОЛОЖЕНИЯ БОЛЬНИЦЫ' });
-    expect(point('ch-hospital', '5.36').notes).toEqual([{ label: 'Наказание', text: 'Строгий выговор / Строгий выговор 2/3' }]);
-    expect(point('ch-hospital', '5.41').notes.map((n) => n.label)).toEqual(['Наказание', 'Исключение', 'Исключение']);
+    expect(point('ch-hospital', '5.36').parts[0].text).toContain('Запрещено не выполнять поручение');
+    expect(point('ch-hospital', '5.41').notes.map((n) => n.label)).toEqual(['Исключение', 'Исключение']);
   });
 
   it('regulations in chapters and numbered paragraphs (Положение о структуре СК)', () => {
     const sk = parse('sk-structure');
-    expect(sk.chapters.map((c) => c.number)).toEqual(['1', '2', '3', '4', '5', '6', '7']);
+    expect(sk.chapters.map((c) => c.number)).toEqual(['1', '2', '3', '4', '5', '6']);
     expect(sk.chapters[0].title).toBe('Общие положения');
     expect(point('sk-structure', '1.1').chapter).toBe('1');
     expect(point('sk-structure', '1.1').parts[0].text.startsWith('Настоящее Положение определяет организационную структуру')).toBe(true);
@@ -146,7 +146,7 @@ describe('charters, regulations and project rules (real Тверской forum t
 });
 
 describe('sub-points as a list of their point (ФСО regulation)', () => {
-  const fso = parseLawText(readFileSync(join(root, 'data', 'tverskoi', 'sources', 'ch-fso.txt'), 'utf8'), 'ch-fso', 'points', { subpoints: 'list' });
+  const fso = parseLawText(readFileSync(join(root, 'src', 'importer', 'fixtures', 'fso-before-20261122.txt'), 'utf8'), 'ch-fso', 'points', { subpoints: 'list' });
   const at = (number: string) => fso.articles.find((a) => a.number === number)!;
 
   it('keeps 5.1.1–5.1.6 inside point 5.1 as its list, each with its lines on one line', () => {
@@ -180,12 +180,12 @@ const parseOn = (server: string, id: string, format: LawFormat, options: PointsO
 
 describe('charters of Арбатский and Кутузовский (real forum text)', () => {
   const CHARTERS: [string, string, LawFormat, number][] = [
-    ['arbatskiy', 'ch-mvd', 'law', 111], ['arbatskiy', 'ch-gibdd', 'law', 33],
+    ['arbatskiy', 'ch-mvd', 'law', 70], ['arbatskiy', 'ch-gibdd', 'law', 34],
     ['arbatskiy', 'ch-army', 'points', 238], ['arbatskiy', 'sk-charter', 'law', 88],
     ['arbatskiy', 'ch-army-discipline', 'points', 123], ['arbatskiy', 'ch-army-guard', 'points', 71],
     ['arbatskiy', 'ch-hospital', 'points', 144], ['arbatskiy', 'ch-news', 'points', 221],
-    ['kutuzovskiy', 'ch-mvd', 'points', 331], ['kutuzovskiy', 'ch-gibdd', 'law', 33], ['kutuzovskiy', 'ch-army-discipline', 'points', 103],
-    ['kutuzovskiy', 'ch-hospital', 'points', 166], ['kutuzovskiy', 'ch-news', 'points', 138], ['kutuzovskiy', 'sk-appeals', 'law', 29],
+    ['kutuzovskiy', 'ch-mvd', 'points', 323], ['kutuzovskiy', 'ch-gibdd', 'law', 33], ['kutuzovskiy', 'ch-army-discipline', 'points', 103],
+    ['kutuzovskiy', 'ch-hospital', 'points', 166], ['kutuzovskiy', 'ch-news', 'points', 131], ['kutuzovskiy', 'sk-appeals', 'law', 29],
   ];
 
   it('reads every point and article, with nothing left unparsed', () => {
@@ -197,11 +197,12 @@ describe('charters of Арбатский and Кутузовский (real forum 
 
   it('a charter numbering its points «1.», «5.1» anew in each chapter, «- 3.1.» with a dash, a chapter heading lost on the forum (ФСБ Арбатского)', () => {
     const fsb = parseOn('arbatskiy', 'ch-fsb', 'points', { points: 'numbered' });
-    expect({ count: fsb.articles.length, issues: fsb.issues }).toEqual({ count: 212, issues: [] });
+    expect({ count: fsb.articles.length, issues: fsb.issues }).toEqual({ count: 209, issues: [] });
     expect(fsb.articles[0]).toMatchObject({ number: '1', chapter: 'I' });
-    // «ГЛАВА» alone: the chapter after VIII, with the points of its own 1.1, not VIII's again.
-    expect(fsb.chapters.map((c) => c.number)).toEqual(['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']);
-    expect(fsb.articles.find((a) => a.chapter === 'IX' && a.number === '1.1')!.parts[0].text).toMatch(/^Уклонение от службы/);
+    expect(new Set(fsb.articles.map((a) => a.id)).size).toBe(209);
+    // Preserve the old forum shape independently of the replacement snapshot's missing headings.
+    const old = parseLawText('Глава VIII. Порядок службы\n1.1. Текст.\nГЛАВА\n1.1. Уклонение от службы.', 'fsb-old', 'points', { points: 'numbered' });
+    expect(old.articles.find((a) => a.chapter === 'IX' && a.number === '1.1')!.parts[0].text).toMatch(/^Уклонение от службы/);
   });
 
   it('takes «Наказание: …» on the line under a point as its punishment', () => {
@@ -245,24 +246,25 @@ describe('sections that hold chapters (Положение о структуре 
     expect(structure.chapters.slice(0, 3).map((c) => [c.number, c.title, c.section])).toEqual([
       ['I', 'ОБЩИЕ ПОЛОЖЕНИЯ', 'Раздел I. ОБЩИЕ ПОЛОЖЕНИЯ И ШТАБ'],
       ['II', 'ШТАБ АРМИИ', 'Раздел I. ОБЩИЕ ПОЛОЖЕНИЯ И ШТАБ'],
-      ['III', 'ГАРНИЗОННАЯ КОМЕНДАТУРА', 'Раздел II. ПОДРАЗДЕЛЕНИЯ ВООРУЖЁННЫХ СИЛ'],
+      ['III', 'ГАРНИЗОННАЯ КОМЕНДАТУРА МОСКОВСКОЙ ОБЛАСТИ', 'Раздел I. ОБЩИЕ ПОЛОЖЕНИЯ И ШТАБ'],
     ]);
   });
 
   it('keeps a chapter of text alone, with no points, in its place', () => {
     expect(structure.chapters[0].preface.length).toBeGreaterThan(0);
-    expect(structure.chapters.map((c) => c.number)).toEqual(['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI']);
+    expect(structure.chapters.map((c) => c.number)).toEqual(['I', 'II', 'III', '7', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI']);
   });
 
   it('reads the bare «1.» points of every chapter beside the «2.1» ones of chapter III', () => {
-    expect(structure.articles).toHaveLength(60);
+    expect(structure.articles).toHaveLength(495);
+    expect(new Set(structure.articles.map((a) => a.id)).size).toBe(495);
     expect(structure.issues).toEqual([]);
     const staff = structure.articles.find((a) => a.chapter === 'II' && a.number === '2')!;
     expect(staff.parts[0].text).toBe('Состав и подчинённость');
     expect(staff.parts.map((p) => p.text).join(' ')).toMatch(/генерал армии \(ГА\)/);
-    expect(structure.articles.filter((a) => a.chapter === 'III').map((a) => a.number)).toEqual([
-      '1', '2', '2.1', '2.2', '2.3', '3', '4', '4.1', '4.2', '4.3', '5', '6', '7', '8', '9',
-    ]);
+    expect(structure.articles.filter((a) => a.chapter === 'III').slice(0, 3).map((a) => a.number)).toEqual(['2.1', '2.2', '2.3']);
+    // The forum's new edition uses repeated numbering in named parts; none may overwrite another.
+    expect(structure.articles.filter((a) => a.chapter === 'III' && a.number === '3.3').length).toBeGreaterThan(1);
   });
 });
 
@@ -324,4 +326,23 @@ describe('a title-like point repeated with the same number (ch-mvd Кутузо�
     expect(doc.articles).toHaveLength(2);
     expect(new Set(doc.articles.map((a) => a.id)).size).toBe(2);
   });
+});
+
+
+describe('joined forum point boundaries', () => {
+  it('restores adjacent numbered points only when the snapshot opts in', () => {
+    const text = 'Глава 1. Общие положения\n1.1. Первый пункт.1.2. Второй пункт.1.3. Третий пункт.';
+    const parsed = parseLawText(text, 'joined', 'points', { joinedPoints: true });
+    expect(parsed.articles.map((a) => a.number)).toEqual(['1.1', '1.2', '1.3']);
+    expect(parsed.articles[0].parts[0].text).toBe('Первый пункт.');
+    expect(parseLawText(text, 'ordinary', 'points').articles).toHaveLength(1);
+  });
+});
+
+
+it('keeps all seven sanctions and the new work schedule from the replacement FSO charter', () => {
+  const current = parse('ch-fso', 'points', { subpoints: 'list' });
+  expect(current.articles).toHaveLength(67);
+  expect(current.articles.find((article) => article.number === '5.2')?.parts[0].points).toHaveLength(7);
+  expect(current.articles.find((article) => article.number === '13.1')?.parts[0].text).toContain('с 9:00 до 21:00');
 });

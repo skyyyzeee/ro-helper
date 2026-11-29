@@ -88,6 +88,8 @@ export interface Article {
 }
 
 export interface DocumentSource {
+  /** A missing forum source is retained for reading, but its currency cannot be confirmed. */
+  availability?: 'unavailable';
   thread: number;
   url: string;
   posted: string;
