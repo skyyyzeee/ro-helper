@@ -11,7 +11,7 @@ export interface CharterSection {
   kind: CharterKind;
   /** The charter the section is taken from, by its id in the server's pack. */
   document: string;
-  /** Its points: «15.1», or «II/1» where the numbers start over in every chapter. */
+  /** Its points: «15.1», «II/1», or an exact article id when the forum repeats a number within a chapter. */
   points: string[];
   /** A list: the ranks from the lowest, the penalties from the mildest. */
   items?: string[];
@@ -34,6 +34,8 @@ export const CHARTER_TITLES: Record<CharterKind, string> = {
 
 /** The article of a point: «15.1», or «II/1» — point 1 of chapter II. */
 export function pointArticle(document: LawDocument, point: string): Article | undefined {
+  const exact = document.articles.find((article) => article.id === point);
+  if (exact) return exact;
   const [chapter, number] = point.includes('/') ? point.split('/') : [undefined, point];
   const found = document.articles.filter((a) => a.number === number && (chapter === undefined || a.chapter === chapter));
   return found.length === 1 ? found[0] : undefined;

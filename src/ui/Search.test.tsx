@@ -1,3 +1,4 @@
+import { selectSettingsSection } from '../test/settings';
 import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { packLabel } from '../core';
@@ -41,7 +42,7 @@ describe('finding an article by number', () => {
     expect(within(view).getByRole('region', { name: 'Часть 2' })).toHaveAttribute('aria-current', 'true');
     expect(within(view).getByRole('region', { name: 'Часть 1' })).not.toHaveAttribute('aria-current');
     expect(view).toHaveTextContent('с незаконным проникновением');
-    expect(view).toHaveTextContent('Актуально на 05.11.2026');
+    expect(view).toHaveTextContent('Актуально на 16.11.2026');
 
     await user.click(within(view).getByRole('button', { name: /Тема на форуме/ }));
     expect(platform.calls.at(-1)).toEqual({ method: 'openExternal', args: ['https://forum.russia.online/threads/ugolovnyi-kodeks.1176/'] });
@@ -107,6 +108,7 @@ describe('finding an article by number', () => {
   it('shows the version of the laws in the settings (roadmap 1Б)', async () => {
     const { user } = await renderApp();
     await user.click(screen.getByRole('button', { name: 'Настройки' }));
+    await selectSettingsSection(user, 'Законы и обновления');
     const laws = screen.getByRole('region', { name: 'Законы' });
     expect(laws).toHaveTextContent('Версия законов');
     expect(laws).toHaveTextContent(packLabel(TVERSKOI_PACK));

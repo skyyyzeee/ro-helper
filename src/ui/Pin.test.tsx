@@ -27,6 +27,15 @@ const pinArticle = (user: User) => user.click(within(screen.getByRole('article')
 const pinCalculator = (user: User) => user.click(within(panel()).getByRole('button', { name: 'Закрепить итог поверх игры' }));
 
 describe('pinning an article', () => {
+  it('bounds a long automatic card while keeping the whole article in a keyboard-scrollable region', () => {
+    render(<PinSurface groups={[{ id: 'long', x: 0, y: 0, cards: [{ id: 'long', kind: 'article', heading: 'Long article', lines: Array.from({ length: 80 }, (_, i) => `Line ${i}`) }] }]} live onChange={vi.fn()} />);
+    const card = screen.getByRole('region', { name: 'Закреплено' });
+    expect(card).toHaveStyle({ maxHeight: '300px' });
+    const body = screen.getByRole('region', { name: 'Содержимое: Long article' });
+    expect(body).toHaveAttribute('tabindex', '0');
+    expect(within(body).getByText('Line 79')).toBeInTheDocument();
+  });
+
   it('pins the whole article under the part it was opened on, and the overlay stays open', async () => {
     const { platform, user } = await renderApp();
     await user.type(search(), 'ук 87');
@@ -122,17 +131,17 @@ describe('the punishment on the card', () => {
   });
 });
 
-describe('a point with its list (ФСО 5.1)', () => {
+describe('a point with its list (ФСО 5.2)', () => {
   it("is found by a sub-point's number, shows the list, and pins it", async () => {
     const { platform, user } = await renderApp();
-    await open(user, 'уфсо 5.1.3');
-    const point = screen.getByRole('article', { name: 'Пункт 5.1' });
-    expect(point).toHaveTextContent('5.1.3. Строгий выговор. Основания: Систематические нарушения, игнорирование прямых приказов.');
+    await open(user, 'уфсо 5.2.3');
+    const point = screen.getByRole('article', { name: 'Пункт 5.2' });
+    expect(point).toHaveTextContent('5.2.3. Строгий выговор — за нарушение средней тяжести, систематические нарушения, игнорирование прямых приказов. Выносит: ОВК.');
 
     await pinArticle(user);
-    expect(pinnedCards(platform)[0].heading).toMatch(/^Регламент п. 5.1. За нарушение/);
+    expect(pinnedCards(platform)[0].heading).toMatch(/^Регламент п. 5.2. Виды дисциплинарных взысканий/);
     expect(pinnedCards(platform)[0].lines).toHaveLength(7);
-    expect(pinnedCards(platform)[0].lines[1]).toBe('5.1.1. Замечание (устное). Основания: Мелкое нарушение, совершённое впервые. Выносит: Командир подразделения.');
+    expect(pinnedCards(platform)[0].lines[0]).toBe('5.2.1. Замечание (устное) — за лёгкое нарушение, совершённое впервые. Выносит: ОВК.');
   });
 });
 
@@ -158,7 +167,7 @@ describe('pinning the calculator', () => {
     expect(pinnedCards(platform)[0]).toMatchObject({
       heading: '40 мес',
       stars: 4,
-      warning: 'ст. 124 — федеральная подследственность — дело ФСБ',
+      warning: 'ст. 124 ч. 1 — федеральная подследственность — дело ФСБ',
     });
 
     await user.click(within(panel()).getByRole('button', { name: 'Очистить' }));
