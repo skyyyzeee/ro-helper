@@ -70,7 +70,7 @@ describe('the wiki of Russia Online', () => {
     expect(wiki.getByTitle('Карта Russia Online')).toHaveAttribute('src', 'https://wiki.russia.online/ru/map');
     expect(wiki.queryByRole('searchbox', { name: 'Поиск по вики' })).not.toBeInTheDocument();
     await user.click(wiki.getByRole('button', { name: 'Открыть в браузере' }));
-    expect(platform.calls.at(-1)).toEqual({ method: 'openExternal', args: ['https://wiki.russia.online/ru/map'] });
+    expect(platform.calls.filter((call) => call.method === 'openExternal')).toEqual([{ method: 'openExternal', args: ['https://wiki.russia.online/ru/map'] }]);
 
     await user.click(wiki.getByRole('button', { name: /^Главная$/ }));
     expect(wiki.queryByTitle('Карта Russia Online')).not.toBeInTheDocument();
@@ -90,7 +90,7 @@ describe('the wiki of Russia Online', () => {
     expect(page).toHaveTextContent('Гос. стоимость');
     expect(page).toHaveTextContent('Данные и изображения: вики Russia Online. Все права принадлежат Russia Online.');
     await user.click(within(page).getByRole('button', { name: /Открыть на вики/ }));
-    expect(platform.calls.at(-1)).toEqual({ method: 'openExternal', args: ['https://wiki.russia.online/ru/vehicles/car/samara'] });
+    expect(platform.calls.filter((call) => call.method === 'openExternal')).toEqual([{ method: 'openExternal', args: ['https://wiki.russia.online/ru/vehicles/car/samara'] }]);
   });
 
   it('shows the stock and tuned speeds, and switches from the vehicle photo to its kit', async () => {
