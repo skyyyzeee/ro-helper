@@ -63,7 +63,7 @@
       const raw = box.innerText.replace(/\r\n/g, '\n');
       if (!raw.trim()) continue;
       const text = raw.endsWith('\n') ? raw : `${raw}\n`;
-      own.push({ text, fnv: fnv(text), lines: new Set(linesOf(text).map(fnv)), edited: post.querySelector('.message-lastEdit time')?.getAttribute('datetime') ?? null });
+      own.push({ posted: post.querySelector('.message-attribution-main time')?.getAttribute('datetime') ?? null, links: [...wrapper.querySelectorAll('a[href]')].map(a => ({ title: a.textContent.trim(), url: new URL(a.getAttribute('href'), location.origin).href })), text, fnv: fnv(text), lines: new Set(linesOf(text).map(fnv)), edited: post.querySelector('.message-lastEdit time')?.getAttribute('datetime') ?? null });
     }
     if (!own.length) throw new Error('пустой текст');
     // A law posted in several posts (a charter, chapter after chapter) is kept as all of them, one after another:
@@ -122,7 +122,7 @@
         failed.push({ server: doc.server, doc: doc.doc, error });
         continue;
       }
-      if (job.capture) { review.push({ server: doc.server, doc: doc.doc, thread, posts: posts.map(({ text, fnv, edited }) => ({ text, fnv, edited })) }); continue; }
+      if (job.capture) { review.push({ server: doc.server, doc: doc.doc, thread, posts: posts.map(({ text, fnv, edited, posted, links }) => ({ text, fnv, edited, posted, links })) }); continue; }
       const verdict = judge(doc, posts);
       if (verdict.unsure) unsure.push({ server: doc.server, doc: doc.doc, why: verdict.unsure });
       else if (verdict.post) changed.push({ server: doc.server, doc: doc.doc, text: verdict.post.text, fnv: verdict.post.fnv, edited: verdict.post.edited, kept: Math.round(verdict.score * 100) });
@@ -144,7 +144,7 @@
   const result = JSON.stringify({ kind: job.capture ? 'laws-review' : 'laws-result', checked: threads.length, changed, failed, unsure, ...(job.capture ? { review, indexes } : {}) });
   const download = document.createElement('a');
   download.href = URL.createObjectURL(new Blob([result], { type: 'application/json' }));
-  download.download = job.capture ? 'laws-review.json' : 'laws-result.json';
+  download.download = job.outputFile ?? (job.capture ? 'laws-review.json' : 'laws-result.json');
   document.body.appendChild(download);
   download.click();
   download.remove();

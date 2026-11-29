@@ -131,17 +131,17 @@ describe('the punishment on the card', () => {
   });
 });
 
-describe('a point with its list (ФСО 5.1)', () => {
+describe('a point with its list (ФСО 5.2)', () => {
   it("is found by a sub-point's number, shows the list, and pins it", async () => {
     const { platform, user } = await renderApp();
-    await open(user, 'уфсо 5.1.3');
-    const point = screen.getByRole('article', { name: 'Пункт 5.1' });
-    expect(point).toHaveTextContent('5.1.3. Строгий выговор. Основания: Систематические нарушения, игнорирование прямых приказов.');
+    await open(user, 'уфсо 5.2.3');
+    const point = screen.getByRole('article', { name: 'Пункт 5.2' });
+    expect(point).toHaveTextContent('5.2.3. Строгий выговор — за нарушение средней тяжести, систематические нарушения, игнорирование прямых приказов. Выносит: ОВК.');
 
     await pinArticle(user);
-    expect(pinnedCards(platform)[0].heading).toMatch(/^Регламент п. 5.1. За нарушение/);
+    expect(pinnedCards(platform)[0].heading).toMatch(/^Регламент п. 5.2. Виды дисциплинарных взысканий/);
     expect(pinnedCards(platform)[0].lines).toHaveLength(7);
-    expect(pinnedCards(platform)[0].lines[1]).toBe('5.1.1. Замечание (устное). Основания: Мелкое нарушение, совершённое впервые. Выносит: Командир подразделения.');
+    expect(pinnedCards(platform)[0].lines[0]).toBe('5.2.1. Замечание (устное) — за лёгкое нарушение, совершённое впервые. Выносит: ОВК.');
   });
 });
 

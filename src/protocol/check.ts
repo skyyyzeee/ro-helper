@@ -56,9 +56,10 @@ export function groundItems<T extends { sources: string[] }>(items: T[], given: 
     const sources = item.sources.flatMap((id) => {
       const source = byId.get(id);
       if (!source) issues.push(`ссылка на источник ${id}, которого не передавали`);
+      else if (source.hit.document.source.availability === 'unavailable') issues.push('актуальность источника не подтверждена');
       else if (isRepealedHit(source.hit)) issues.push('статья утратила силу');
       else if (!inScope(source.type, scope)) issues.push(`${SOURCE_TYPE_LABELS[source.type].toLowerCase()} — не по теме вопроса`);
-      return source && !isRepealedHit(source.hit) && inScope(source.type, scope) ? [source] : [];
+      return source && source.hit.document.source.availability !== 'unavailable' && !isRepealedHit(source.hit) && inScope(source.type, scope) ? [source] : [];
     });
     if (!item.sources.length) issues.push('нет источника');
     return { item, sources, issues };

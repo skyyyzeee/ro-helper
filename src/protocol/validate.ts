@@ -104,6 +104,8 @@ function checkNorm(pack: ServerPack, sources: Map<string, Source>, norm: AnswerN
       : `${norm.ref || norm.source}: такой нормы нет в базе сервера «${pack.server.name}»`;
     return { norm, issues: [issue] };
   }
+  const sourceDocumentId = source.hit.document.id;
+  if (pack.documents.find((document) => document.id === sourceDocumentId)?.source.availability === 'unavailable') return { norm, issues: ['Актуальность источника не подтверждена: тема форума недоступна'] };
   if (isRepealedHit(source.hit)) return { norm, issues: [`${norm.ref || norm.source}: статья утратила силу и не может служить действующим основанием`] };
   const issues: string[] = [];
   const named = parseRef(norm.ref);
@@ -189,6 +191,7 @@ export function validateAnswer(pack: ServerPack, sources: Source[], answer: Lega
   const cited = new Set([...answer.norms.map((norm) => norm.source), ...[answer.violation, answer.punishment, answer.verdict, ...answer.procedure, ...(answer.guide ?? [])].flatMap((claim) => claim?.sources ?? [])]);
   for (const id of cited) {
     const source = byId.get(id);
+    if (source && pack.documents.find((document) => document.id === source.hit.document.id)?.source.availability === 'unavailable') issues.push(`${id}: актуальность источника не подтверждена — тема форума недоступна`);
     if (source?.evidence && (!articleText(source.hit.article).startsWith(source.evidence.text) || (source.evidence.complete && articleText(source.hit.article) !== source.evidence.text))) issues.push(`${id}: текст источника изменился после разбора — вывод требует проверки по текущей базе`);
     if (source?.evidence && !source.evidence.complete) issues.push(`${id}: источник передан не полностью — условия и исключения в окончании статьи требуют проверки`);
   }

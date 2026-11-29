@@ -212,8 +212,9 @@ export function ArticleView({
         </div>
       ))}
 
+      {document.source.availability === 'unavailable' && <p role="note">Тема форума недоступна. Актуальность текста не подтверждена; ИИ не использует его как основание.</p>}
       <div className="art__meta">
-        <span>Актуально на {formatDate(document.source.lastEdited)}</span>
+        <span>{document.source.availability === 'unavailable' ? 'Последняя известная редакция от' : 'Актуально на'} {formatDate(document.source.lastEdited)}</span>
         <span>·</span>
         <button className="link" type="button" onClick={() => void platform.openExternal(document.source.url)}>
           Тема на форуме <ExternalIcon />

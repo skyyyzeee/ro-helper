@@ -87,7 +87,7 @@ export function packInScope(pack: ServerPack, scope: Scope): ServerPack {
   let narrowed = byScope.get(scope);
   if (!narrowed) {
     const types = SCOPE_TYPES[scope];
-    narrowed = { ...pack, documents: pack.documents.filter((document) => types.includes(sourceTypeOf(document))).map((document) => ({ ...document, articles: document.articles.filter((article) => !isRepealedArticle(article)).flatMap((article) => {
+    narrowed = { ...pack, documents: pack.documents.filter((document) => types.includes(sourceTypeOf(document)) && document.source.availability !== 'unavailable').map((document) => ({ ...document, articles: document.articles.filter((article) => !isRepealedArticle(article)).flatMap((article) => {
       if (!article.parts.some(isRepealedPart)) return [article];
       const parts = article.parts.filter((part) => !isRepealedPart(part));
       return parts.length ? [{ ...article, parts }] : [];

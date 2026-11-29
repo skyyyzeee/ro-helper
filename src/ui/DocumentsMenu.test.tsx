@@ -90,7 +90,7 @@ describe('documents menu', () => {
       'ПДДПравила дорожного движения123',
       'КоАПКодекс об административных правонарушениях150',
       '15-ФЗОб организации дорожного движения7',
-      'УставУстав ГИБДД84',
+      'УставУстав ГИБДД101',
       '6-ФЗО полиции32',
     ]);
 
@@ -130,7 +130,7 @@ describe('documents menu', () => {
     expect(documentRows().map((row) => row.textContent)).toEqual(['МоскваУстав города Москвы21']);
     await user.clear(filter());
     await user.type(filter(), 'регламент');
-    expect(documentRows().map((row) => row.textContent)).toEqual(['РегламентВнутренний регламент сотрудников ФСО47']);
+    expect(documentRows().map((row) => row.textContent)).toEqual(['РегламентВнутренний регламент сотрудников ФСО67']);
     await user.clear(filter());
     await user.type(filter(), 'кулинария');
     expect(within(menu()).getByRole('status', { name: 'Ничего не найдено' })).toHaveTextContent('Нет документа «кулинария»');

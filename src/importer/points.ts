@@ -11,6 +11,8 @@ import { cleanLines, type ParsedLaw, type ParseIssue } from './lawText';
 
 export interface PointsOptions {
   subpoints?: 'list';
+  /** Restore point boundaries lost between adjacent sentences in a copied forum post. */
+  joinedPoints?: boolean;
   /** «titles»: within a chapter, a capitalised title right after a finished sentence is a sub-heading too. */
   subheadings?: 'titles';
   /**
@@ -24,7 +26,7 @@ export interface PointsOptions {
 const joinLine = (text: string, line: string) => (/[.:;,!?—–-]$/.test(text) ? `${text} ${line}` : `${text}. ${line}`);
 
 /** «Глава I. …», «ГЛАВА 2. …», «Глава I | …», «Раздел II. …». */
-const CHAPTER = /^(?:Глава|Раздел)\s+([IVXLC]+|\d+)\s*(?:[.|]\s*(.*))?$/i;
+const CHAPTER = /^(?:Глава|Раздел)\s+([IVXLC]+|\d+)\s*(?:[.|•]\s*(.*))?$/i;
 /** «1. ОБЩИЕ ПОЛОЖЕНИЯ БОЛЬНИЦЫ», «I. ОБЩИЕ ПОЛОЖЕНИЯ» (СК Кутузовского): a numbered heading in capitals. */
 const CAPS_CHAPTER = /^(\d+|[IVXLC]+)\.\s+([^a-zа-яё]{3,80})$/;
 /**
@@ -102,7 +104,7 @@ const noteLabel = (word: string) => {
 };
 
 export function parsePointsText(text: string, documentId: string, options: PointsOptions = {}): ParsedLaw {
-  const lines = cleanLines(text);
+  const lines = cleanLines(options.joinedPoints ? text.replace(/([.!?;])(?=\d+\.\d+\.\s+[А-ЯЁ])/g, '$1\n') : text);
   const chapters: Chapter[] = [];
   const articles: Article[] = [];
   const header: string[] = [];
@@ -172,7 +174,7 @@ export function parsePointsText(text: string, documentId: string, options: Point
       footer.push(line);
       continue;
     }
-    if (JUNK.test(line) || TOC.test(line)) continue;
+    if (JUNK.test(line) || TOC.test(line) || /^[━─═✚⚕\s]+$/.test(line)) continue;
     if (SIGNATURE.test(line) && article) {
       ended = true;
       footer.push(line);
@@ -187,7 +189,7 @@ export function parsePointsText(text: string, documentId: string, options: Point
     const bare = last && (/^\d+$/.test(last) ? String(ordinal(last) + 1) : toRoman(ordinal(last) + 1));
     if (bare || (m = line.match(CHAPTER)) || (m = line.match(CAPS_CHAPTER))) {
       chapter = {
-        number: bare || m![1],
+        number: bare || (/^\d+$/.test(m![1]) ? String(Number(m![1])) : m![1]),
         title: bare ? '' : (m![2] ?? '').replace(/\.$/, ''),
         ...(/^раздел/i.test(line) ? { kind: 'section' as const } : {}),
         ...(section ? { section } : {}),

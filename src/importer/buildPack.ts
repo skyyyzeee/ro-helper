@@ -6,6 +6,7 @@ import { applyOverrides, type Overrides } from './overrides';
 
 /** Contents of `<id>.meta.json` next to each `<id>.txt` snapshot. */
 export interface SourceMeta {
+  availability?: 'unavailable';
   id: string;
   short: string;
   title: string;
@@ -16,12 +17,14 @@ export interface SourceMeta {
   unit?: 'point';
   /** Points docs: «list» keeps sub-points (5.1.1) inside their point (5.1) as its list, each on one line. */
   subpoints?: 'list';
+  joinedPoints?: boolean;
   /** Points docs: «titles» takes a capitalised line after a finished sentence for a sub-heading of what follows (МВД Тверского). */
   subheadings?: 'titles';
   /** Points docs: «numbered» takes «1. …» lines for points beside «5.1» ones (ФСБ Арбатского). */
   points?: 'numbered';
   /** Sections docs: a pattern for the section titles where the forum's marks do not tell them (see `parseSectionsText`). */
   headings?: string;
+  tableHeadings?: boolean;
   thread: number;
   url: string;
   posted: string;
@@ -80,7 +83,7 @@ export function buildPack(serverDir: string, server: ServerSources): BuildResult
       issues.push({ document: id, line: id, reason: 'Пустой текст или неверный id в метаданных' });
       continue;
     }
-    const parsed = parseLawText(text, meta.id, meta.format, { subpoints: meta.subpoints, subheadings: meta.subheadings, points: meta.points, headings: meta.headings });
+    const parsed = parseLawText(text, meta.id, meta.format, { joinedPoints: meta.joinedPoints, subpoints: meta.subpoints, subheadings: meta.subheadings, points: meta.points, tableHeadings: meta.tableHeadings, headings: meta.headings });
     const fixed = applyOverrides(parsed.articles, parsed.issues, overrides);
     issues.push(...[...fixed.issues, ...fixed.stale].map((issue) => ({ ...issue, document: id })));
     documents.push({
@@ -91,7 +94,7 @@ export function buildPack(serverDir: string, server: ServerSources): BuildResult
       kind: meta.kind,
       category: meta.category,
       ...(meta.unit ? { unit: meta.unit } : {}),
-      source: { thread: meta.thread, url: meta.url, posted: meta.posted, lastEdited: meta.lastEdited, snapshotAt: meta.snapshotAt },
+      source: { ...(meta.availability ? { availability: meta.availability } : {}), thread: meta.thread, url: meta.url, posted: meta.posted, lastEdited: meta.lastEdited, snapshotAt: meta.snapshotAt },
       chapters: parsed.chapters,
       articles: parsed.articles,
     });

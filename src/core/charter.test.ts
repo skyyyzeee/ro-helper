@@ -43,4 +43,12 @@ describe('charter digests', () => {
     expect(charterCards(TVERSKOI_PACK, all.tverskoi, 'opg')).toEqual([]);
     expect(charterCards(TVERSKOI_PACK, undefined, 'mvd')).toEqual([]);
   });
+  it('resolves an exact source id when a forum chapter repeats a point number', () => {
+    const fsb = PACKS.arbatskiy.documents.find((document) => document.id === 'ch-fsb')!;
+    const repeated = fsb.articles.filter((article) => article.chapter === 'III' && article.number === '1.1');
+    expect(repeated.length).toBeGreaterThan(1);
+    expect(pointArticle(fsb, 'III/1.1')).toBeUndefined();
+    for (const article of repeated) expect(pointArticle(fsb, article.id)).toBe(article);
+  });
+
 });

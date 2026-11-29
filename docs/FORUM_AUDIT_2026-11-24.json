@@ -192,5 +192,110 @@
     }
   ],
   "scope": "all three servers and shared project rules",
-  "complete": false
+  "complete": false,
+  "recovery": {
+    "recordedAt": "2026-11-29",
+    "importedReplacementTopics": [
+      {
+        "server": "tverskoi",
+        "document": "ch-hospital",
+        "thread": 46370,
+        "url": "https://forum.russia.online/threads/bol-nitsa-ustav.46370/"
+      },
+      {
+        "server": "tverskoi",
+        "document": "sk-structure",
+        "thread": 46469,
+        "url": "https://forum.russia.online/threads/gsu-sk-polozheniye-ob-organizatsionnoi-strukture-i-razgranichenii-kompetentsii-podrazdelenii-sledstvennogo-komiteta-rossiiskogo-okruga.46469/"
+      },
+      {
+        "server": "tverskoi",
+        "document": "ch-gibdd",
+        "thread": 48050,
+        "url": "https://forum.russia.online/threads/vnutrennii-ustav-gibdd.48050/"
+      },
+      {
+        "server": "arbatskiy",
+        "document": "ch-mvd",
+        "thread": 50169,
+        "url": "https://forum.russia.online/threads/mvd-vnutrennii-ustav.50169/"
+      },
+      {
+        "server": "arbatskiy",
+        "document": "sk-charter",
+        "thread": 46378,
+        "url": "https://forum.russia.online/threads/ustav-sk-ro.46378/"
+      },
+      {
+        "server": "arbatskiy",
+        "document": "ch-gibdd-discipline",
+        "thread": 48901,
+        "url": "https://forum.russia.online/threads/distsiplinarnyi-ustav-gibdd.48901/"
+      },
+      {
+        "server": "arbatskiy",
+        "document": "ch-gibdd",
+        "thread": 48893,
+        "url": "https://forum.russia.online/threads/vnutrennii-ustav-gibdd.48893/"
+      },
+      {
+        "server": "arbatskiy",
+        "document": "ch-gibdd-osb",
+        "thread": 48892,
+        "url": "https://forum.russia.online/threads/polozheniye-o-rabote-otdela-sobstvennoi-bezopasnosti.48892/"
+      },
+      {
+        "server": "arbatskiy",
+        "document": "ch-fsb",
+        "thread": 41645,
+        "url": "https://forum.russia.online/threads/vnutrennii-ustav-federal-noi-sluzhby-bezopasnosti-ro.41645/"
+      },
+      {
+        "server": "kutuzovskiy",
+        "document": "ch-mvd",
+        "thread": 41923,
+        "url": "https://forum.russia.online/threads/mvd-vnutrennii-ustav.41923/"
+      },
+      {
+        "server": "kutuzovskiy",
+        "document": "ch-news",
+        "thread": 42880,
+        "url": "https://forum.russia.online/threads/ustav-vesti-moskvy.42880/"
+      },
+      {
+        "server": "kutuzovskiy",
+        "document": "ch-gibdd",
+        "thread": 41930,
+        "url": "https://forum.russia.online/threads/vnutrennii-ustav-gibdd.41930/"
+      },
+      {
+        "server": "tverskoi",
+        "document": "ch-fso",
+        "thread": 49636,
+        "url": "https://forum.russia.online/threads/fso-ustav.49636/"
+      },
+      {
+        "server": "kutuzovskiy",
+        "document": "ch-mvd-units",
+        "thread": 41917,
+        "url": "https://forum.russia.online/threads/mvd-polozheniye-o-podrazdeleniyakh.41917/"
+      },
+      {
+        "server": "kutuzovskiy",
+        "document": "ch-news-edit",
+        "thread": 42892,
+        "url": "https://forum.russia.online/threads/ppo-i-pro.42892/"
+      }
+    ],
+    "unavailableRetainedButExcludedFromAI": [
+      "arbatskiy/ch-fsb-usb"
+    ],
+    "resolvedMissingTopics": 15,
+    "allAvailableTopicsProcessed": true,
+    "fullFreshAuditOnNovember29": false,
+    "evidenceDates": [
+      "2026-11-24",
+      "2026-11-29"
+    ]
+  }
 }

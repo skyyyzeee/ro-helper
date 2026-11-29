@@ -99,7 +99,7 @@ export function buildContext(input: ContextInput): string {
 
 /** The found sources, each type apart: the model sees which is a law and which a rule of the server. */
 export function sourcesBlock(sources: Source[]): string {
-  sources = sources.filter((source) => !isRepealedHit(source.hit));
+  sources = sources.filter((source) => !isRepealedHit(source.hit) && source.hit.document.source.availability !== 'unavailable');
   if (!sources.length) return 'НАЙДЕННЫЕ ИСТОЧНИКИ: поиск по базе сервера ничего не нашёл.';
   const parts = BLOCK_ORDER.flatMap((type) => {
     const ofType = sources.filter((s) => s.type === type);
