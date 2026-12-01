@@ -185,7 +185,15 @@ describe('the wiki’s home, articles and updates', () => {
     const { user, wiki } = await openWiki();
     await user.click(within(within(wiki).getByRole('group', { name: 'Быстрый переход' })).getByRole('button', { name: /^Обновления/ }));
     const list = within(wiki).getByRole('list', { name: 'Обновления' });
-    expect(within(list).getByRole('button', { name: /Сборка 4\.3760\.2057/ })).toHaveTextContent(/добавлено 3.*изменено 3.*исправлено 15/);
+    const bundled = (await import('../data/wiki.json')).default as unknown as WikiData;
+    const update = bundled.entries.find((entry) => entry.catalog === 'updates' && entry.counts);
+    expect(update).toBeDefined();
+    const button = within(list).getAllByRole('button').find((item) => item.textContent?.includes(update!.title));
+    expect(button).toBeDefined();
+    for (const [kind, label] of [['added', 'добавлено'], ['changed', 'изменено'], ['fixed', 'исправлено']] as const) {
+      const count = update!.counts?.[kind];
+      if (count) expect(button).toHaveTextContent(`${label} ${count}`);
+    }
   });
 });
 
