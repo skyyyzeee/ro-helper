@@ -21,7 +21,7 @@ export const TVERSKOI: ServerSources = {
     // Правила проекта — снимки хранятся один раз, в data/_shared/sources (кроме rules-server: он свой у каждого сервера)
     'rules-main', 'rules-gov', 'rules-crime',
     'rules-leaders', 'rules-martial', 'rules-supply', 'rules-robbery', 'rules-business', 'rules-bank',
-    'rules-workshops', 'rules-war', 'rules-fort', 'rules-server', 'rules-software', 'rules-forum',
+    'rules-workshops', 'rules-war', 'rules-fort', 'rules-server', 'rules-elections', 'rules-software', 'rules-forum',
   ],
 };
 
@@ -44,7 +44,7 @@ export const ARBATSKIY: ServerSources = {
     // Правила проекта — снимки хранятся один раз, в data/_shared/sources (кроме rules-server: он свой у каждого сервера)
     'rules-main', 'rules-gov', 'rules-crime',
     'rules-leaders', 'rules-martial', 'rules-supply', 'rules-robbery', 'rules-business', 'rules-bank',
-    'rules-workshops', 'rules-war', 'rules-fort', 'rules-server', 'rules-software', 'rules-forum',
+    'rules-workshops', 'rules-war', 'rules-fort', 'rules-server', 'rules-elections', 'rules-software', 'rules-forum',
   ],
 };
 
@@ -59,14 +59,14 @@ export const KUTUZOVSKIY: ServerSources = {
     'fkz-court', 'fkz-gov', 'fkz-ministries', 'fkz-duma', 'fkz-emergency',
     // Федеральные законы
     'fz-police', 'fz-gibdd', 'fz-fsb', 'fz-fso', 'fz-sk', 'fz-prosecutor', 'fz-army', 'fz-weapons',
-    'fz-secrets', 'fz-health', 'fz-advocacy', 'fz-service', 'fz-immunity', 'fz-territory', 'fz-parties', 'fz-business',
+    'fz-elections', 'fz-secrets', 'fz-health', 'fz-advocacy', 'fz-service', 'fz-immunity', 'fz-territory', 'fz-parties', 'fz-business',
     // Уставы и положения организаций
     'ch-mvd', 'ch-mvd-units', 'ch-gibdd', 'ch-fsb', 'ch-fso', 'ch-army', 'ch-army-discipline', 'ch-army-guard',
     'sk-main', 'sk-ranks', 'sk-appeals', 'ch-hospital', 'ch-news', 'ch-news-edit',
     // Правила проекта — снимки хранятся один раз, в data/_shared/sources (кроме rules-server: он свой у каждого сервера)
     'rules-main', 'rules-gov', 'rules-crime',
     'rules-leaders', 'rules-martial', 'rules-supply', 'rules-robbery', 'rules-business', 'rules-bank',
-    'rules-workshops', 'rules-war', 'rules-fort', 'rules-server', 'rules-software', 'rules-forum',
+    'rules-workshops', 'rules-war', 'rules-fort', 'rules-server', 'rules-elections', 'rules-software', 'rules-forum',
   ],
 };
 

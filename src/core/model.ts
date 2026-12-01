@@ -22,14 +22,14 @@ type SanctionBody =
   /** Fine in rubles: "до N" has only max, "от N до M" has both, a fixed amount has min === max. */
   | { kind: 'fine'; min?: number; max: number }
   /** A multiple of an unpaid fine (КоАП 10.2: «в двукратном размере …, но не менее 3.000 рублей»). */
-  | { kind: 'fine-multiple'; multiplier: number; min?: number }
+  | { kind: 'fine-multiple'; multiplier: number; min?: number; max?: number; base?: 'bribe' }
   | { kind: 'imprisonment'; months: number }
   /** Term set by the current wanted level (УК ст. 100.1): monthsPerStar × stars. */
   | { kind: 'imprisonment-by-stars'; monthsPerStar: number }
   /** Administrative arrest in days: "до N суток" has only max, a fixed term has min === max. */
   | { kind: 'arrest'; min?: number; max: number }
   | { kind: 'warning' }
-  | { kind: 'license-revocation' }
+  | { kind: 'license-revocation'; maxDays?: number }
   | { kind: 'evacuation' };
 
 /** A sanction; `subject` is set only when the law names who it applies to. */
@@ -88,6 +88,11 @@ export interface Article {
 }
 
 export interface DocumentSource {
+  /** Hash of the reviewed source text, independent of forum timestamps and parser output. */
+  contentHash?: string;
+  checkedAt?: string;
+  /** The forum omitted the edit date; lastEdited retains the last known timestamp. */
+  editDateKnown?: false;
   /** A missing forum source is retained for reading, but its currency cannot be confirmed. */
   availability?: 'unavailable';
   thread: number;
@@ -142,16 +147,18 @@ export interface CalculatorRules {
   /** Document the calculator treats as the criminal code. */
   criminalCode: string;
   /** Several crimes: the strictest punishment absorbs the rest (Тверской) or the terms add up (Арбатский). */
-  combine: Based & { kind: 'absorption' | 'sum' };
+  combine: Based & { kind: 'absorption' | 'sum'; sumFor?: { articles: string[]; maxMonths: number; basis: string } };
+  scope?: Based & { label: string };
+  fineUnavailable?: Based & { reason: string };
   /** Absorption only: an article whose punishment may be added once on top of the strictest one. */
-  stackOnce?: Based & { article: string };
+  stackOnce?: Based & { article: string; condition?: 'during-procedure'; outsideCap?: boolean };
   stages: Record<'attempt' | 'preparation', Based & { factor: number; label: string }>;
   maxTotalMonths: Based & { value: number };
   /**
    * The wanted level: «term» turns the total term into stars (Тверской), «charges» takes the highest
    * priority the charged articles carry (Кутузовский). A server whose laws say neither has none.
    */
-  stars?: Based & { max: number; from?: 'term' | 'charges'; monthsPerStar?: number };
+  stars?: Based & { max: number; from?: 'term' | 'charges' | 'manual'; monthsPerStar?: number; maxMonthsPerStar?: number };
   /** Crime categories by the article's maximum term, lightest first; the last one has no limit. */
   categories: Based & { list: { name: string; label: string; maxMonths?: number }[] };
   /**
@@ -166,6 +173,9 @@ export interface CalculatorRules {
        * stars or more, or whose punishment adds «запись о судимости», brings one (УК ст. 5.8 ч. 1).
        */
       withoutRecord?: Based & { minStars: number };
+      excludedArticles?: string[];
+      maxCharges?: number;
+      conditions?: string;
     };
   /** Jurisdiction tag → what the officer should know when a charge has only that tag. */
   jurisdictionWarnings: Partial<Record<Jurisdiction, string>>;
@@ -177,11 +187,11 @@ export interface AdministrativeRules {
   /** Document the calculator treats as the administrative code. */
   code: string;
   /** Several violations: a punishment for each, added up. */
-  sum: Based;
+  sum: Based & { label?: string };
   /** Limits of any one fine, for whoever it is set on; they narrow an article's own limits. */
   fine: Based & { min: number; max: Partial<Record<Subject, number>> };
   /** Longest arrest for one violation; a code without arrests (Арбатский) has none. */
-  arrest?: Based & { maxDays: number };
+  arrest?: Based & { maxDays: number; maxTotalDays?: number };
   /** Bail to be released from an arrest, per day of it; none where there are no arrests. */
   bail?: Based & { perDay: number };
 }
@@ -241,7 +251,7 @@ export interface Dictionary {
  * The shape of a pack the app reads. Installed copies take newer laws from GitHub only in the shape they
  * know: bump it whenever a pack changes in a way an older app would misread.
  */
-export const PACK_FORMAT = 1;
+export const PACK_FORMAT = 2;
 
 export interface ServerPack {
   /** The shape this pack is written in: see `PACK_FORMAT`. */

@@ -49,7 +49,7 @@ export interface ChargeFields {
 }
 
 /** A change to one charge from the panel. */
-export type ChargePatch = Partial<ChargeFields> & { stage?: Stage; wantedLevel?: number; choice?: Choice };
+export type ChargePatch = Partial<ChargeFields> & { stage?: Stage; wantedLevel?: number; duringProcedure?: boolean; choice?: Choice };
 
 export type CopyState = 'idle' | 'copied' | 'failed';
 
@@ -59,7 +59,7 @@ export interface CalculatorPanelProps {
   onMode: (mode: Mode) => void;
   onOffender: (offender: Offender) => void;
   /** Where bail goes by the wanted priority (Арбатский): the priority the officer set, and setting it. */
-  priority?: { value: number; levels: number[]; onChange: (value: number) => void };
+  priority?: { value: number; levels: number[]; forStars?: boolean; onChange: (value: number) => void };
   fieldsOf: (item: ChargeItem) => ChargeFields;
   onUpdate: (item: ChargeItem, patch: ChargePatch) => void;
   onRemove: (item: ChargeItem) => void;
@@ -183,9 +183,11 @@ function PunishmentSummary({ result, fineInput, onDetails }: Pick<CalculatorPane
   );
 }
 
-function CriminalSection({ result, criminal, onMode, onUpdate, onRemove, onOpenSource, fineInput, onFineInput, priority }: CalculatorPanelProps & { criminal: CriminalResult }) {
+function CriminalSection({ result, criminal, onMode, onUpdate, onRemove, onOpenSource, fineInput, onFineInput, priority, fieldsOf }: CalculatorPanelProps & { criminal: CriminalResult }) {
   const { items, mode } = criminal;
   const noFine = criminal.fineUnavailable;
+  const missingFineBase = noFine.filter(row => row.item.part.punishment?.alternatives.some(sanction => sanction.kind === 'fine-multiple'));
+  const noFineSanction = noFine.filter(row => !missingFineBase.includes(row));
   const noCustody = criminal.custodyUnavailable.length === items.length;
   const amount = Number(fineInput.replace(/\D/g, ''));
   const fits = !fineInput || !criminal.fineLimit || fineFits(amount, criminal.fineLimit);
@@ -200,13 +202,21 @@ function CriminalSection({ result, criminal, onMode, onUpdate, onRemove, onOpenS
         <button type="button" role="radio" aria-checked={mode === 'custody'} disabled={noCustody} onClick={() => onMode('custody')}>
           КПЗ
         </button>
-        <button type="button" role="radio" aria-checked={mode === 'fine'} disabled={noFine.length > 0} onClick={() => onMode('fine')}>
+        <button type="button" role="radio" aria-checked={mode === 'fine'} disabled={noFine.length > 0 || !!criminal.fineUnavailableReason} onClick={() => onMode('fine')}>
           Штраф
         </button>
       </div>
-      {noFine.length > 0 && <p className="calc__hint">Штраф недоступен: у {noFine.map((r) => chargeLabel(r.item)).join(', ')} нет штрафа</p>}
+      {criminal.fineUnavailableReason && <p className="calc__hint">{criminal.fineUnavailableReason}</p>}
+      {noFineSanction.length > 0 && <p className="calc__hint">Штраф недоступен: у {noFineSanction.map((r) => chargeLabel(r.item)).join(', ')} нет штрафа</p>}
+      {missingFineBase.length > 0 && <p className="calc__hint">Для {missingFineBase.map(row => chargeLabel(row.item)).join(', ')} укажите исходную сумму для расчёта кратного штрафа</p>}
       {noCustody && <p className="calc__hint">КПЗ недоступен: ни у одной статьи нет лишения свободы</p>}
 
+      {priority?.forStars && (
+        <div className="bail__levels" role="radiogroup" aria-label="Приоритет розыска">
+          <span>Розыск по решению сотрудника</span>
+          {priority.levels.map(level => <button key={level} type="button" role="radio" aria-checked={priority.value === level} aria-label={String(level)} className={priority.value === level ? 'bail__level bail__level--on' : 'bail__level'} onClick={() => priority.onChange(level)}>{'★'.repeat(level)}</button>)}
+        </div>
+      )}
       <div className="sec-row">
         <span className="sec-t">УК · {criminal.combine === 'sum' ? 'сложение' : 'поглощение'}</span>
         <span className="sp" />
@@ -216,6 +226,7 @@ function CriminalSection({ result, criminal, onMode, onUpdate, onRemove, onOpenS
         {items.map((r) => {
           const label = chargeLabel(r.item);
           const byStars = r.item.part.punishment?.alternatives.some((s) => s.kind === 'imprisonment-by-stars');
+          const variableFine = r.item.part.punishment?.alternatives.find((s) => s.kind === 'fine-multiple');
           const partStars = r.item.part.stars;
           const ownJurisdiction = !shared && r.item.part.jurisdiction;
           return (
@@ -245,6 +256,17 @@ function CriminalSection({ result, criminal, onMode, onUpdate, onRemove, onOpenS
                     {stage === 'attempt' ? 'покушение' : 'приготовление'}
                   </button>
                 ))}
+                {r.conditionalStack && (
+                  <button type="button" className={r.item.duringProcedure ? 'mod mod--on' : 'mod'} aria-pressed={!!r.item.duringProcedure} onClick={() => onUpdate(r.item, { duringProcedure: !r.item.duringProcedure })}>
+                    Оскорбление во время процессуальных действий
+                  </button>
+                )}
+                {variableFine?.kind === 'fine-multiple' && (
+                  <label className="ci__level">
+                    {variableFine.base === 'bribe' ? 'Сумма взятки' : 'Неуплаченный штраф'}
+                    <input type="text" inputMode="numeric" aria-label={'Исходная сумма для '+label} value={fieldsOf(r.item).unpaid} onChange={(event) => onUpdate(r.item, { unpaid: event.target.value })} />
+                  </label>
+                )}
                 {byStars && partStars && (
                   <span className="ci__level">
                     розыск
@@ -318,7 +340,7 @@ function CriminalSection({ result, criminal, onMode, onUpdate, onRemove, onOpenS
       {mode === 'custody' && criminal.bail && (
         <div className={criminal.bail.denied ? 'bail bail--denied' : 'bail'}>
           <span>Залог</span>
-          {priority ? (
+          {priority && !priority.forStars ? (
             <span className="bail__levels" role="radiogroup" aria-label="Приоритет розыска">
               {priority.levels.map((level) => (
                 <button
@@ -338,8 +360,9 @@ function CriminalSection({ result, criminal, onMode, onUpdate, onRemove, onOpenS
             <span className="muted">({criminal.bail.category})</span>
           )}
           <span className="sp" />
-          <span className="val">{criminal.bail.amount ? formatRubles(criminal.bail.amount) : 'не предусмотрен'}</span>
+          <span className="val">{criminal.bail.conditional && 'условно: '}{criminal.bail.amount ? formatRubles(criminal.bail.amount) : 'не предусмотрен'}</span>
           {/* Counted, but not due: a charge brings a criminal record (Кутузовский, УК ст. 5.10). */}
+          {criminal.bail.conditional && <span className="bail__denied">Только при условии: {criminal.bail.conditional}</span>}
           {criminal.bail.denied && (
             <span className="bail__denied">
               Не положен: {criminal.bail.denied.reason} — {criminal.bail.denied.basis}

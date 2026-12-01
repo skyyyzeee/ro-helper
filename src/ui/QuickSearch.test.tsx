@@ -123,7 +123,7 @@ describe('the quick search', () => {
     const { show, user } = renderBar({ profile: { server: 'arbatskiy', organization: 'none', hotkey: 'Alt+Q' } });
     expect(await screen.findByPlaceholderText('Поиск: Арбатский')).toBeInTheDocument();
     await user.type(field(), 'угнал');
-    expect(within(results()).getAllByRole('listitem')[0]).toHaveTextContent('ст. 10.3');
+    expect(within(results()).getAllByRole('listitem')[0]).toHaveTextContent('ст. 166');
 
     await show();
     expect(field()).toHaveValue('угнал');

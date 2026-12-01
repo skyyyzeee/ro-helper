@@ -19,7 +19,7 @@ export function formatSanction(sanction: Sanction): string {
       if (sanction.min === sanction.max) return `штраф ${formatRubles(sanction.max)}`;
       return `штраф от ${groupDigits(sanction.min)} до ${formatRubles(sanction.max)}`;
     case 'fine-multiple':
-      return `штраф ×${sanction.multiplier} от неуплаченного` + (sanction.min ? `, не менее ${formatRubles(sanction.min)}` : '');
+      return `штраф ×${sanction.multiplier} от ${sanction.base === 'bribe' ? 'суммы взятки' : 'неуплаченного'}` + (sanction.min ? `, не менее ${formatRubles(sanction.min)}` : '') + (sanction.max ? `, не более ${formatRubles(sanction.max)}` : '');
     case 'imprisonment':
       return `${sanction.months}${NBSP}мес`;
     case 'imprisonment-by-stars':
@@ -29,7 +29,7 @@ export function formatSanction(sanction: Sanction): string {
     case 'warning':
       return 'предупреждение';
     case 'license-revocation':
-      return 'лишение прав';
+      return 'лишение прав' + (sanction.maxDays ? ` до ${sanction.maxDays} сут` : '');
     case 'evacuation':
       return 'эвакуация ТС';
   }

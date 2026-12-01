@@ -159,10 +159,10 @@ describe('another server', () => {
     expect(await screen.findByTitle('Арбатский · ГИБДД')).toBeInTheDocument();
     expect(platform.settings.get(PROFILE_KEY)).toMatchObject({ server: 'arbatskiy', organization: 'gibdd' });
 
-    // Its own criminal code: ст. 6.1 «Убийство» with the term written as «на срок до 50 месяцев».
-    await user.type(screen.getByRole('searchbox', { name: 'Поиск по законам' }), 'ук 6.1');
+    // Its own criminal code: ст. 105 «Убийство» with the term written as «на срок до 50 месяцев».
+    await user.type(screen.getByRole('searchbox', { name: 'Поиск по законам' }), 'ук 105');
     const first = within(screen.getByRole('list', { name: 'Результаты поиска' })).getAllByRole('listitem')[0];
-    expect(first).toHaveTextContent('ст. 6.1');
+    expect(first).toHaveTextContent('ст. 105');
     expect(first).toHaveTextContent('Убийство');
     expect(first).toHaveTextContent('50 мес');
   });

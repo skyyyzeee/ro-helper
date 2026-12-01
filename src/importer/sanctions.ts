@@ -92,7 +92,7 @@ export function parsePunishment(clause: string): ParsedPunishment {
   const unparsed: string[] = [];
 
   // Note: `\b` does not work with Cyrillic in JS regexes, so words are delimited by whitespace.
-  for (const rawAlt of clause.split(/\s*,?\s+либо\s+/)) {
+  for (const rawAlt of clause.split(/\s*,?\s+(?:либо|или)\s+/)) {
     let alt = rawAlt.trim().replace(/[.;,\s]+$/, '');
     if (!alt) continue;
 
@@ -110,9 +110,15 @@ export function parsePunishment(clause: string): ParsedPunishment {
     const term =
       alt.match(/^лишени\S*\s+свободы\s+на\s+срок\s+(?:до\s+)?(\d+)\s+месяц\S*$/i) ??
       alt.match(/^(?:до\s+)?(\d+)\s+месяц\S*\s+лишения(?:\s+свободы)?$/i);
-    const byStars = alt.match(/^лишени\S*\s+свободы\s+на\s+срок,\s+предусмотренный\s+приоритетом[^,]*,\s+где\s+1\s+приоритет\s+равняется\s+(\d+)\s+месяц\S*\s+лишения\s+свободы$/);
+    const byStars = alt.match(/^лишени\S*\s+свободы\s+на\s+срок,\s+предусмотренный\s+приоритетом[^,]*,\s+где\s+1\s+приоритет\s+равняется\s+(\d+)\s+месяц\S*\s+лишения\s+свободы$/) ?? alt.match(/^лишени\S*\s+свободы\s+на\s+срок,\s+определяемый\s+из\s+расчета\s+(\d+)\s+месяц\S*\s+лишения\s+свободы\s+за\s+каждую\s+степень\s+действующего\s+розыска$/i);
 
-    if (fine) {
+    const bribe = alt.match(/^штраф\S*\s+в\s+размере\s+(\S+?)кратной\s+суммы\s+взятки,\s+но\s+не\s+менее\s+([\d.\s]+?)\s+рубл\S*\s+и\s+не\s+более\s+([\d.\s]+?)\s+рубл\S*$/i);
+    const unpaid = alt.match(ADMIN_MULTIPLE);
+    if (bribe && MULTIPLIERS[bribe[1]]) {
+      alternatives.push({ kind: 'fine-multiple', base: 'bribe', multiplier: MULTIPLIERS[bribe[1]], min: parseAmount(bribe[2]), max: parseAmount(bribe[3]) });
+    } else if (unpaid && MULTIPLIERS[unpaid[1]]) {
+      alternatives.push({ kind: 'fine-multiple', multiplier: MULTIPLIERS[unpaid[1]], ...(unpaid[2] ? { min: parseAmount(unpaid[2]) } : {}) });
+    } else if (fine) {
       const [, from, to, upTo, fixed] = fine;
       if (from && to) alternatives.push({ kind: 'fine', min: parseAmount(from), max: parseAmount(to) });
       else if (upTo) alternatives.push({ kind: 'fine', max: parseAmount(upTo) });
@@ -158,10 +164,11 @@ const AMOUNT = String.raw`(?:в\s+размере\s+)?(?:от\s+([\d.\s]+?)(?:\s+
 const ADMIN_FINE = new RegExp(String.raw`^(?:наложени\S+\s+)?(?:административн\S+\s+)?(?:штраф\S*\s+)?` + AMOUNT + '$', 'i');
 const ADMIN_MULTIPLE = /^(?:наложени\S+\s+)?(?:административн\S+\s+)?штраф\S*\s+в\s+(\S+?)кратном\s+размере\s+суммы\s+неуплаченного\s+административного\s+штрафа(?:,\s*но\s+не\s+менее\s+([\d.\s]+?)\s+рубл\S*)?$/i;
 const ADMIN_ARREST = /^административн\S+\s+арест\S*(?:\s+на(?:\s+срок)?)?\s+(до\s+)?(\d+|[а-яё]+)\s+сут\S*$/i;
-const ADMIN_LICENSE = /^лишени\S+\s+права\s+(?:на\s+)?управлени\S*\s+(?:транспортными\s+средствами|ТС)$/i;
+const ADMIN_LICENSE = /^лишени\S+\s+права\s+(?:на\s+)?управлени\S*\s+(?:транспортными\s+средствами|ТС)(?:\s+на\s+срок\s+до\s+(\d+|[а-яё]+)\s+(?:календарных\s+)?дн\S*)?$/i;
 const ADMIN_EVACUATION = /^эвакуаци\S+\s+транспортного\s+средства$/i;
 const ADMIN_WARNING = /^предупреждени\S*$/i;
 const ADMIN_ADDITIONS: [RegExp, string][] = [
+  [/\s+с\s+вручением\s+требования\s+об\s+устранении\s+нарушения$/i, 'вручение требования об устранении нарушения'],
   [/\s+с\s+лишением\s+права\s+(?:на\s+)?управлени\S*\s+(?:транспортным\s+средством|транспортными\s+средствами|ТС)$/i, 'лишение права управления ТС'],
   [/\s+и\s+изъяти\S*\s+лицензии$/i, 'изъятие лицензии'],
 ];
@@ -202,7 +209,11 @@ function readAdministrativeAlternative(alt: string): Sanction | null {
     if (days === undefined) return null;
     return m[1] ? { kind: 'arrest', max: days } : { kind: 'arrest', min: days, max: days };
   }
-  if (ADMIN_LICENSE.test(alt)) return { kind: 'license-revocation' };
+  if ((m = alt.match(ADMIN_LICENSE))) {
+    const maxDays = m[1] ? readNumber(m[1]) : undefined;
+    if (m[1] && maxDays === undefined) return null;
+    return { kind: 'license-revocation', ...(maxDays === undefined ? {} : { maxDays }) };
+  }
   if (ADMIN_EVACUATION.test(alt)) return { kind: 'evacuation' };
   return null;
 }

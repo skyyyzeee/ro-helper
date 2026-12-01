@@ -7,6 +7,8 @@ src-tauri/gen/
 
 # Local
 .vite/
+.cache/forum-import/
+.cache/forum-audit/
 *.log
 .env
 .env.*

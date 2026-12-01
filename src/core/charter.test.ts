@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import digests from '../data/charters.json';
 import { PACKS, TVERSKOI_PACK } from '../data/bundled';
@@ -44,11 +45,18 @@ describe('charter digests', () => {
     expect(charterCards(TVERSKOI_PACK, undefined, 'mvd')).toEqual([]);
   });
   it('resolves an exact source id when a forum chapter repeats a point number', () => {
-    const fsb = PACKS.arbatskiy.documents.find((document) => document.id === 'ch-fsb')!;
-    const repeated = fsb.articles.filter((article) => article.chapter === 'III' && article.number === '1.1');
+    const fsb = PACKS.kutuzovskiy.documents.find((document) => document.id === 'ch-army')!;
+    const repeated = fsb.articles.filter((article) => article.chapter === '2' && article.number === '2.3');
     expect(repeated.length).toBeGreaterThan(1);
-    expect(pointArticle(fsb, 'III/1.1')).toBeUndefined();
+    expect(pointArticle(fsb, '2/2.3')).toBeUndefined();
     for (const article of repeated) expect(pointArticle(fsb, article.id)).toBe(article);
+  });
+
+  it('flags an undated source change by hash, even when the last edit date is unchanged', () => {
+    const pack = structuredClone(TVERSKOI_PACK);
+    const source = pack.documents.find(document => document.id === 'ch-mvd')!.source;
+    source.contentHash = 'changed-without-date';
+    expect(charterCards(pack, all.tverskoi, 'mvd').every(card => card.stale)).toBe(true);
   });
 
 });

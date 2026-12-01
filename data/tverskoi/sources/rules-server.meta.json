@@ -2,7 +2,9 @@
   "id": "rules-server",
   "short": "Правила",
   "title": "Серверные правила: Форт, AirDrop",
-  "aliases": ["псерв"],
+  "aliases": [
+    "псерв"
+  ],
   "kind": "rules",
   "category": "rules",
   "format": "sections",
@@ -10,6 +12,11 @@
   "thread": 5253,
   "url": "https://forum.russia.online/threads/pravila-napadeniya-oborony-forta-air-drop.5253/",
   "posted": "2026-08-25T12:52:52+03:00",
-  "lastEdited": "2026-10-24T07:05:08+03:00",
-  "snapshotAt": "2026-10-24"
+  "lastEdited": "2026-12-01T09:22:59+03:00",
+  "snapshotAt": "2026-12-01",
+  "catalog": "https://forum.russia.online/forums/tverskoi.1630/",
+  "postIds": [
+    17377
+  ],
+  "checkedAt": "2026-12-01T07:36:19.536Z"
 }

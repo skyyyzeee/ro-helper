@@ -2,13 +2,20 @@
   "id": "ch-army-discipline",
   "short": "Устав",
   "title": "Дисциплинарный устав",
-  "aliases": ["дув"],
+  "aliases": [
+    "дув"
+  ],
   "kind": "charter",
   "category": "charters",
   "format": "points",
-  "thread": 34601,
-  "url": "https://forum.russia.online/threads/distsiplinarnyi-ustav-vooruzhennykh-sil-rossii-onlain.34601/",
-  "posted": "2026-09-26T00:00:00+03:00",
-  "lastEdited": "2026-11-05T14:45:58+03:00",
-  "snapshotAt": "2026-11-05"
+  "thread": 50940,
+  "url": "https://forum.russia.online/threads/distsiplinarnyi-ustav.50940/",
+  "posted": "2026-11-27T18:36:49+03:00",
+  "lastEdited": "2026-11-28T09:58:17+03:00",
+  "snapshotAt": "2026-12-01",
+  "catalog": "https://forum.russia.online/forums/armiya.1526/",
+  "postIds": [
+    156887
+  ],
+  "checkedAt": "2026-12-01T07:36:19.536Z"
 }

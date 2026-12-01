@@ -24,7 +24,7 @@ function criminalLine({ criminal }: DetentionResult, fineTyped?: number): string
     return [
       `лишение свободы на ${criminal.term} мес`,
       criminal.stars > 0 && `розыск ${'★'.repeat(criminal.stars)}`,
-      !criminal.bail?.denied && criminal.bail?.amount && `залог ${formatRubles(criminal.bail.amount)}`,
+      !criminal.bail?.denied && !criminal.bail?.conditional && criminal.bail?.amount && `залог ${formatRubles(criminal.bail.amount)}`,
     ]
       .filter(Boolean)
       .join(' · ');
@@ -50,6 +50,8 @@ export function reportText({ result, fineTyped, server, organization, player, no
     '',
     `Обвинение: ${result.charge}`,
     ...(criminal ? [`Наказание: ${criminal}`] : []),
+    ...(result.criminal?.warnings ?? []).map(warning => 'Условие расчёта: ' + warning),
+    ...(result.criminal?.bail?.conditional ? ['Залог требует проверки: ' + result.criminal.bail.conditional] : []),
     ...(administrative ? [`${criminal ? 'По КоАП' : 'Наказание'}: ${administrative}`] : []),
     '',
     'Обстоятельства (что произошло):',
