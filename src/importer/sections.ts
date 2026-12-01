@@ -42,7 +42,7 @@ export function parseSectionsText(text: string, documentId: string, options: Sec
     const fromTable = options.tableHeadings && content === 'Функции:' ? table[tableIndex++] : undefined;
     const title = !!fromTable || (headings ? headings.test(content) : titleLike && (MARK.test(line.slice(-2)) || (MARK.test(next) && !clean(next))));
     if (title) {
-      const numbered = headings ? NUMBERED.exec(content) : null;
+      const numbered = NUMBERED.exec(content);
       const number = fromTable?.number ?? numbered?.[1] ?? String(articles.length + 1);
       article = { id: `${documentId}-${number}`, number, title: (fromTable?.title ?? numbered?.[2] ?? content).replace(/[.:]$/, ''), parts: [], notes: [] };
       articles.push(article);

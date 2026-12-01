@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { SUBJECT_LABELS, articleHeading, chapterHeading, isPenaltyNote, penalParts, pointLabel, punishmentBySubject, type Article, type LawDocument, type Part } from '../core';
 import { usePlatform } from '../platform/PlatformContext';
 import { BackIcon, CheckIcon, ExternalIcon, FavoriteIcon, PinIcon } from './icons';
-import { DocBadge, JurisdictionPill, Stars, formatDate, jurisdictionText, starsHint } from './lawBits';
+import { DocBadge, JurisdictionPill, Stars, formatDate, sourceDateLabel, jurisdictionText, starsHint } from './lawBits';
 import { entryPart } from './saved';
 
 /** The punishment in one line with its stars: «★★★ штраф до 50 000 ₽ либо 30 мес» — each fact once. */
@@ -214,7 +214,7 @@ export function ArticleView({
 
       {document.source.availability === 'unavailable' && <p role="note">Тема форума недоступна. Актуальность текста не подтверждена; ИИ не использует его как основание.</p>}
       <div className="art__meta">
-        <span>{document.source.availability === 'unavailable' ? 'Последняя известная редакция от' : 'Актуально на'} {formatDate(document.source.lastEdited)}</span>
+        <span>{sourceDateLabel(document)}</span>
         <span>·</span>
         <button className="link" type="button" onClick={() => void platform.openExternal(document.source.url)}>
           Тема на форуме <ExternalIcon />

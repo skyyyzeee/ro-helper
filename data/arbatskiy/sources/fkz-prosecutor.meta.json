@@ -1,17 +1,22 @@
 {
   "id": "fkz-prosecutor",
-  "short": "ФКЗ",
+  "short": "ФЗ",
   "title": "О Генеральной прокуратуре РО",
   "aliases": [
     "прокуратура"
   ],
   "kind": "law",
-  "category": "fkz",
+  "category": "fz",
   "format": "points",
-  "thread": 2123,
-  "url": "https://forum.russia.online/threads/federal-nyi-konstitutsionnyi-zakon-o-general-noi-prokurature-ro.2123/",
-  "posted": "2026-08-22T20:19:12+03:00",
-  "lastEdited": "2026-10-17T18:01:39+03:00",
-  "snapshotAt": "2026-10-20",
-  "unit": "point"
+  "thread": 40094,
+  "url": "https://forum.russia.online/threads/federal-nyi-zakon-o-general-noi-prokurature-ro.40094/",
+  "posted": "2026-10-22T20:09:22+03:00",
+  "lastEdited": "2026-11-20T04:58:20+03:00",
+  "snapshotAt": "2026-12-01",
+  "unit": "point",
+  "catalog": "https://forum.russia.online/forums/zakonodatel-naya-baza.1471/",
+  "postIds": [
+    122065
+  ],
+  "checkedAt": "2026-12-01T07:36:19.536Z"
 }

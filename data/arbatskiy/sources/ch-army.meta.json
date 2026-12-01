@@ -2,13 +2,20 @@
   "id": "ch-army",
   "short": "Устав",
   "title": "Устав внутренней службы ВС",
-  "aliases": ["увс"],
+  "aliases": [
+    "увс"
+  ],
   "kind": "charter",
   "category": "charters",
   "format": "points",
-  "thread": 34598,
-  "url": "https://forum.russia.online/threads/ustav-vnutrennei-sluzhby-vooruzhennykh-sil-rossii-onlain.34598/",
-  "posted": "2026-09-26T01:50:17+03:00",
-  "lastEdited": "2026-11-05T14:47:45+03:00",
-  "snapshotAt": "2026-11-05"
+  "thread": 50941,
+  "url": "https://forum.russia.online/threads/vnutrennii-ustav-ro.50941/",
+  "posted": "2026-11-27T18:40:06+03:00",
+  "lastEdited": "2026-11-28T09:54:38+03:00",
+  "snapshotAt": "2026-12-01",
+  "catalog": "https://forum.russia.online/forums/armiya.1526/",
+  "postIds": [
+    156888
+  ],
+  "checkedAt": "2026-12-01T07:36:19.536Z"
 }

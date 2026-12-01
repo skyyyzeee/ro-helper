@@ -21,7 +21,7 @@ describe('«что будет за …», answered by the base alone', () => {
     expect(titles(TVERSKOI_PACK, 'сколько дают за 87')).toEqual(['УК 87']);
     expect(titles(TVERSKOI_PACK, 'наказание за угон')).toEqual(['УК 93']);
     expect(titles(TVERSKOI_PACK, 'штраф за превышение скорости')).toEqual(['КоАП 9.8']);
-    expect(titles(ARBATSKIY_PACK, 'что будет за мошенничество')).toEqual(['УК 10.1']);
+    expect(titles(ARBATSKIY_PACK, 'что будет за мошенничество')).toEqual(['УК 159']);
     expect(titles(KUTUZOVSKIY_PACK, 'что будет за взятку')).toContain('УК 15.4');
   });
 

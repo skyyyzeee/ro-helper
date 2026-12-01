@@ -19,6 +19,8 @@ export interface CharterSection {
 }
 
 export interface CharterDigest {
+  /** Source text reviewed for each digest; catches undated forum edits. */
+  sources?: Record<string, string>;
   /** When each charter was last edited on the forum when the digest was written. */
   edited: Record<string, string>;
   organizations: Record<string, CharterSection[]>;
@@ -56,7 +58,10 @@ export function charterCards(pack: ServerPack, digest: CharterDigest | undefined
     const source = pack.documents.find((d) => d.id === section.document);
     if (!source) continue;
     const articles = section.points.map((point) => pointArticle(source, point)).filter((a): a is Article => !!a);
-    cards.push({ ...section, source, articles, stale: source.source.lastEdited !== digest.edited[source.id] });
+    const reviewedHash = digest.sources?.[source.id];
+    const stale = source.source.availability === 'unavailable' || source.source.lastEdited !== digest.edited[source.id] ||
+      !!(reviewedHash && source.source.contentHash && reviewedHash !== source.source.contentHash);
+    cards.push({ ...section, source, articles, stale });
   }
   return cards;
 }

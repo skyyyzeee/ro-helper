@@ -59,9 +59,9 @@ describe('hard gates: what the model makes up never comes out confirmed', () => 
   });
 
   it('an article of another server', () => {
-    // Арбатский's «УК ст. 10.2 Грабеж» is no article of Тверской's code.
-    expect(ARBATSKIY_PACK.documents.find((d) => d.id === 'uk')?.articles.some((a) => a.number === '10.2')).toBe(true);
-    expect(caught(good({ norms: [{ ...good().norms[0], source: 'S5', ref: 'УК ст. 10.2' }] }))).toMatch(/УК ст\. 10\.2: такой нормы нет/);
+    // Арбатский's article 205 is absent from Тверской, whose terrorism provision has another number.
+    expect(ARBATSKIY_PACK.documents.find((d) => d.id === 'uk')?.articles.some((a) => a.number === '205')).toBe(true);
+    expect(caught(good({ norms: [{ ...good().norms[0], source: 'S5', ref: 'УК ст. 205' }] }))).toMatch(/УК ст\. 205: такой нормы нет/);
   });
 
   it('a figure the sources do not have — in the punishment or in a step of the procedure', () => {
@@ -153,7 +153,7 @@ describe('the classifier: what is no question of the base never reaches the AI',
     ['курс доллара сегодня', 'out_of_scope'],
     ['По реальному УК РФ это же кража?', 'out_of_scope'],
     ['65', 'article_lookup'],
-    ['ук 10.2', 'article_lookup'],
+    ['ук 161', 'article_lookup'],
   ])('«%s» → %s, with no AI call', async (message, type) => {
     const { provider } = fakeAi(() => good());
     const outcome = await ask(provider, message);

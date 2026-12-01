@@ -34,7 +34,7 @@ describe('documents menu', () => {
       'Уставы организаций',
       'Правила проекта',
     ]);
-    expect(documentRows()).toHaveLength(65);
+    expect(documentRows()).toHaveLength(66);
     expect(documentRows().slice(0, 3).map((row) => row.textContent)).toEqual([
       'КонституцияКонституция РО117',
       'УКУголовный кодекс170',
@@ -51,7 +51,7 @@ describe('documents menu', () => {
     expect(documentRows().map((row) => row.textContent)).toEqual([
       'ПравилаОсновные правила проекта99',
       'ПравилаПравила государственных организаций118',
-      'ПравилаПравила криминальных организаций51',
+      'ПравилаПравила криминальных организаций53',
       'ПравилаПравила для лидеров фракций41',
       'ПравилаПравила военного положения20',
       'ПравилаПравила перехвата поставок63',
@@ -59,9 +59,10 @@ describe('documents menu', () => {
       'ПравилаПравила ограбления бизнесов14',
       'ПравилаПравила ограбления банков19',
       'ПравилаПравила захвата цехов и дилеров15',
-      'ПравилаПравила войны за территорию32',
+      'ПравилаПравила войны за территорию31',
       'ПравилаПравила нападения и обороны Форта35',
-      'ПравилаСерверные правила: Форт, AirDrop2',
+      'ПравилаСерверные правила: Форт, AirDrop3',
+      'ПравилаПравила предвыборной гонки28',
       'ПравилаПравила проверки на стороннее ПО14',
       'ПравилаФорумные правила42',
     ]);
@@ -90,7 +91,7 @@ describe('documents menu', () => {
       'ПДДПравила дорожного движения123',
       'КоАПКодекс об административных правонарушениях150',
       '15-ФЗОб организации дорожного движения7',
-      'УставУстав ГИБДД101',
+      'УставУстав ГИБДД112',
       '6-ФЗО полиции32',
     ]);
 
@@ -252,13 +253,13 @@ describe('document catalogue search', () => {
     await openMenu(user);
     const count = () => within(menu()).getByRole('status', { name: 'Результат фильтра документов' });
     expect(documentRows().length).toBeGreaterThan(65);
-    expect(count()).toHaveTextContent('Документов: 65');
+    expect(count()).toHaveTextContent('Документов: 66');
     await user.type(filter(), 'коап');
     expect(count()).toHaveTextContent('Документов: 1');
     await user.click(within(menu()).getByRole('button', { name: 'Очистить фильтр документов' }));
     expect(filter()).toHaveValue('');
     expect(filter()).toHaveFocus();
-    expect(count()).toHaveTextContent('Документов: 65');
+    expect(count()).toHaveTextContent('Документов: 66');
   });
 
   it('finds words in any order and a law number without a hyphen, then opens it with Enter', async () => {

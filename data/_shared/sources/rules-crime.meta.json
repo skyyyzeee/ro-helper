@@ -2,7 +2,9 @@
   "id": "rules-crime",
   "short": "Правила",
   "title": "Правила криминальных организаций",
-  "aliases": ["пко"],
+  "aliases": [
+    "пко"
+  ],
   "kind": "rules",
   "category": "rules",
   "format": "points",
@@ -10,6 +12,11 @@
   "thread": 12,
   "url": "https://forum.russia.online/threads/pravila-kriminal-nykh-organizatsii.12/",
   "posted": "2026-08-05T01:50:33+03:00",
-  "lastEdited": "2026-11-14T22:59:10+03:00",
-  "snapshotAt": "2026-11-16"
+  "lastEdited": "2026-11-29T15:21:31+03:00",
+  "snapshotAt": "2026-12-01",
+  "catalog": "https://forum.russia.online/forums/rules-of-criminal-organizations/",
+  "postIds": [
+    12
+  ],
+  "checkedAt": "2026-12-01T07:36:19.536Z"
 }

@@ -1,6 +1,13 @@
 import { formatJurisdiction, starCount, type Jurisdiction, type LawDocument, type StarRange } from '../core';
 import { StarIcon } from './icons';
 
+export function sourceDateLabel(document: LawDocument): string {
+  const source = document.source;
+  if (source.availability === 'unavailable') return 'Последняя известная редакция от ' + formatDate(source.lastEdited);
+  if (source.editDateKnown === false) return 'Сверено ' + formatDate(source.checkedAt ?? source.snapshotAt) + ' · дата правки не указана';
+  return 'Актуально на ' + formatDate(source.lastEdited);
+}
+
 export function DocBadge({ document }: { document: LawDocument }) {
   return <span className={`badge badge--${document.category}`}>{document.short}</span>;
 }

@@ -1,11 +1,18 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { PACK_FORMAT, type CalculatorRules, type ChangeEntry, type Dictionary, type DocumentCategory, type DocumentKind, type LawDocument, type Organization, type ServerPack } from '../core/model';
-import { parseLawText, type LawFormat, type ParseIssue } from './lawText';
-import { applyOverrides, type Overrides } from './overrides';
+import { type LawFormat, type ParseIssue } from './lawText';
+import { type Overrides } from './overrides';
+import { createSourceReader, type SourceReader } from './source';
 
 /** Contents of `<id>.meta.json` next to each `<id>.txt` snapshot. */
 export interface SourceMeta {
+  catalog?: string;
+  postIds?: number[];
+  postIndexes?: number[];
+  checkedAt?: string;
+  editDateKnown?: false;
   availability?: 'unavailable';
   id: string;
   short: string;
@@ -51,7 +58,7 @@ export interface BuildResult {
  * A document the whole project shares (the rules are the same on every server) is kept once, in
  * `<serverDir>/../_shared/sources` — read from there when the server has no snapshot of its own.
  */
-export function buildPack(serverDir: string, server: ServerSources): BuildResult {
+export function buildPack(serverDir: string, server: ServerSources, reader: SourceReader = createSourceReader()): BuildResult {
   const sourcesDir = join(serverDir, 'sources');
   const sharedDir = join(serverDir, '..', '_shared', 'sources');
   const readJson = <T,>(file: string, fallback: T): T => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : fallback);
@@ -83,9 +90,8 @@ export function buildPack(serverDir: string, server: ServerSources): BuildResult
       issues.push({ document: id, line: id, reason: 'Пустой текст или неверный id в метаданных' });
       continue;
     }
-    const parsed = parseLawText(text, meta.id, meta.format, { joinedPoints: meta.joinedPoints, subpoints: meta.subpoints, subheadings: meta.subheadings, points: meta.points, tableHeadings: meta.tableHeadings, headings: meta.headings });
-    const fixed = applyOverrides(parsed.articles, parsed.issues, overrides);
-    issues.push(...[...fixed.issues, ...fixed.stale].map((issue) => ({ ...issue, document: id })));
+    const parsed = reader.read(text, meta, overrides);
+    issues.push(...parsed.issues.map((issue) => ({ ...issue, document: id })));
     documents.push({
       id: meta.id,
       short: meta.short,
@@ -94,7 +100,13 @@ export function buildPack(serverDir: string, server: ServerSources): BuildResult
       kind: meta.kind,
       category: meta.category,
       ...(meta.unit ? { unit: meta.unit } : {}),
-      source: { ...(meta.availability ? { availability: meta.availability } : {}), thread: meta.thread, url: meta.url, posted: meta.posted, lastEdited: meta.lastEdited, snapshotAt: meta.snapshotAt },
+      source: {
+        ...(meta.availability ? { availability: meta.availability } : {}),
+        ...(meta.checkedAt ? { checkedAt: meta.checkedAt } : {}),
+        ...(meta.editDateKnown === false ? { editDateKnown: false as const } : {}),
+        contentHash: createHash('sha256').update(text.replace(/[\u200b-\u200d\ufeff]/g, '').replace(/\s+/g, ' ').trim()).digest('hex'),
+        thread: meta.thread, url: meta.url, posted: meta.posted, lastEdited: meta.lastEdited, snapshotAt: meta.snapshotAt,
+      },
       chapters: parsed.chapters,
       articles: parsed.articles,
     });

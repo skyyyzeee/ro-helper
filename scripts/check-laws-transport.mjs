@@ -1,43 +1,46 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { webcrypto } from 'node:crypto';
 import { JSDOM } from 'jsdom';
+import { browserCode } from './lib/forum-job.mjs';
+import { sourceHash, AUDIT_REVISION } from './lib/forum-audit.mjs';
 
-const source = readFileSync(new URL('./laws-check-page.js', import.meta.url), 'utf8');
-const fnv = (text) => {
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193) >>> 0;
-  return 'n' + hash;
-};
-
-test('embedded job survives an empty window.name and exports changed text without cross-site navigation', async () => {
+test('the actual bookmark survives empty window.name and refuses duplicate runs', async () => {
   const dom = new JSDOM('<body></body>', { url: 'https://forum.russia.online/', runScripts: 'outside-only' });
   const win = dom.window;
-  let downloaded;
-  let requested;
-  Object.defineProperty(win.HTMLElement.prototype, 'innerText', { get() { return this.textContent; } });
-  win.name = '';
-  win.alert = (message) => { throw new Error(message); };
-  win.fetch = async (url) => {
-    requested = url;
-    return { ok: true, text: async () => '<article class="message" data-author="author"><div class="bbWrapper">Действующая норма</div></article>' };
+  Object.defineProperty(win.crypto, 'subtle', { value: webcrypto.subtle });
+  Object.assign(win, { TextEncoder, AbortSignal, Blob });
+  const text = 'Статья 1. Закон\nДействующая норма.\n';
+  const catalog = 'https://forum.russia.online/forums/laws.1/';
+  const job = { kind: 'laws-audit-job', collectorRevision: AUDIT_REVISION, runId: 'test', catalogs: [{ url: catalog }], sources: [{ server: 'tverskoi', doc: 'uk', thread: 1, catalog, postIds: [10], hash: await sourceHash('Старая норма') }] };
+  let downloads = [], calls = 0, release;
+  const gate = new Promise(resolve => { release = resolve; });
+  win.alert = message => { throw new Error(message); };
+  win.fetch = async url => {
+    calls++;
+    await gate;
+    return { ok: true, status: 200, url: String(url), headers: new Headers(), text: async () => String(url) === catalog
+      ? '<h1>Законы</h1><div class="structItem-title"><a href="/threads/law.1/">Уголовный кодекс</a></div>'
+      : '<article class="message" data-content="post-10"><div class="bbWrapper"><h2>Статья 1. Закон</h2><p>Действующая норма.</p></div></article>' };
   };
-  win.Blob = Blob;
-  win.URL.createObjectURL = (blob) => { downloaded = blob; return 'blob:local-result'; };
+  win.URL.createObjectURL = blob => { downloads.push(blob); return 'blob:result'; };
   win.URL.revokeObjectURL = () => {};
   win.HTMLAnchorElement.prototype.click = () => {};
-  win.setTimeout = (fn) => { fn(); return 0; };
-  const job = { kind: 'laws-check', back: 'http://127.0.0.1:8788/result', docs: [
-    { server: 'tverskoi', doc: 'example', thread: 1177, fnv: 'old', sample: [fnv('Действующая норма')] },
-  ] };
-  await win.eval(source.replace('/* LAWS_CHECK_JOB */ null', JSON.stringify(job)));
-  const result = JSON.parse(await downloaded.text());
-  assert.equal(requested, '/threads/1177/');
+  win.setTimeout = fn => { fn(); return 0; };
+  win.history.replaceState(null, '', '/#ro-helper-audit=' + encodeURIComponent(JSON.stringify(job)));
+  const code = browserCode();
+  const first = win.eval(code);
+  await win.eval(code);
+  assert.equal(calls, 1);
+  release();
+  await first;
+  assert.equal(calls, 2);
+  assert.equal(downloads.length, 1);
+  const result = JSON.parse(await downloads[0].text());
+  assert.equal(result.updates[0].text, text);
+  assert.deepEqual(result.checks[0].postIds, [10]);
+  assert.equal(win.name, '');
   assert.equal(win.location.href, 'https://forum.russia.online/');
-  assert.equal(result.checked, 1);
-  assert.deepEqual(result.failed, []);
-  assert.deepEqual(result.unsure, []);
-  assert.equal(result.changed[0].text, 'Действующая норма\n');
-  assert.equal(result.changed[0].fnv, fnv('Действующая норма\n'));
+  assert.match(win.document.body.textContent, /Изменилось: 1/);
   dom.window.close();
 });

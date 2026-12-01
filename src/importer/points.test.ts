@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -37,9 +38,9 @@ const OLD_GIBDD = [
 ].join('\n');
 
 const COUNTS: [string, LawFormat, number][] = [
-  ['ch-mvd', 'points', 233], ['ch-gibdd', 'points', 101], ['ch-fso', 'points', 202], ['ch-hospital', 'points', 227], ['ch-news', 'points', 90],
+  ['ch-mvd', 'points', 233], ['ch-gibdd', 'points', 112], ['ch-fso', 'points', 202], ['ch-hospital', 'points', 229], ['ch-news', 'points', 90],
   ['sk-structure', 'points', 61], ['sk-service', 'points', 21], ['sk-ranks', 'points', 12],
-  ['rules-main', 'points', 99], ['rules-gov', 'points', 118], ['rules-crime', 'points', 51],
+  ['rules-main', 'points', 99], ['rules-gov', 'points', 118], ['rules-crime', 'points', 53],
   ['ch-army', 'law', 65], ['ch-army-discipline', 'law', 49], ['ch-army-guard', 'law', 45],
   ['sk-ethics', 'law', 10], ['sk-appeals', 'law', 17],
 ];
@@ -181,10 +182,10 @@ const parseOn = (server: string, id: string, format: LawFormat, options: PointsO
 describe('charters of Арбатский and Кутузовский (real forum text)', () => {
   const CHARTERS: [string, string, LawFormat, number][] = [
     ['arbatskiy', 'ch-mvd', 'law', 70], ['arbatskiy', 'ch-gibdd', 'law', 34],
-    ['arbatskiy', 'ch-army', 'points', 238], ['arbatskiy', 'sk-charter', 'law', 88],
-    ['arbatskiy', 'ch-army-discipline', 'points', 123], ['arbatskiy', 'ch-army-guard', 'points', 71],
-    ['arbatskiy', 'ch-hospital', 'points', 144], ['arbatskiy', 'ch-news', 'points', 221],
-    ['kutuzovskiy', 'ch-mvd', 'points', 323], ['kutuzovskiy', 'ch-gibdd', 'law', 33], ['kutuzovskiy', 'ch-army-discipline', 'points', 103],
+    ['arbatskiy', 'ch-army', 'points', 235], ['arbatskiy', 'sk-charter', 'law', 88],
+    ['arbatskiy', 'ch-army-discipline', 'points', 135], ['arbatskiy', 'ch-army-guard', 'points', 73],
+    ['arbatskiy', 'ch-hospital', 'points', 130], ['arbatskiy', 'ch-news', 'points', 112], ['arbatskiy', 'ch-fsb', 'law', 76],
+    ['kutuzovskiy', 'ch-mvd', 'points', 323], ['kutuzovskiy', 'ch-gibdd', 'law', 33], ['kutuzovskiy', 'ch-army-discipline', 'points', 107],
     ['kutuzovskiy', 'ch-hospital', 'points', 166], ['kutuzovskiy', 'ch-news', 'points', 131], ['kutuzovskiy', 'sk-appeals', 'law', 29],
   ];
 
@@ -196,10 +197,14 @@ describe('charters of Арбатский and Кутузовский (real forum 
   });
 
   it('a charter numbering its points «1.», «5.1» anew in each chapter, «- 3.1.» with a dash, a chapter heading lost on the forum (ФСБ Арбатского)', () => {
-    const fsb = parseOn('arbatskiy', 'ch-fsb', 'points', { points: 'numbered' });
-    expect({ count: fsb.articles.length, issues: fsb.issues }).toEqual({ count: 209, issues: [] });
+    const fsb = parseLawText([
+      'Глава I. Общее', '1. Обязанность.', '5.1. Норма.',
+      'Глава II. Запреты', '1. Другая обязанность.', '- 3.1. Ограничение.',
+      'Глава VIII. Порядок службы', '1.1. Текст.', 'ГЛАВА', '1.1. Уклонение от службы.',
+    ].join('\n'), 'ch-fsb', 'points', { points: 'numbered' });
+    expect({ count: fsb.articles.length, issues: fsb.issues }).toEqual({ count: 6, issues: [] });
     expect(fsb.articles[0]).toMatchObject({ number: '1', chapter: 'I' });
-    expect(new Set(fsb.articles.map((a) => a.id)).size).toBe(209);
+    expect(new Set(fsb.articles.map(a => a.id)).size).toBe(6);
     // Preserve the old forum shape independently of the replacement snapshot's missing headings.
     const old = parseLawText('Глава VIII. Порядок службы\n1.1. Текст.\nГЛАВА\n1.1. Уклонение от службы.', 'fsb-old', 'points', { points: 'numbered' });
     expect(old.articles.find((a) => a.chapter === 'IX' && a.number === '1.1')!.parts[0].text).toMatch(/^Уклонение от службы/);
@@ -209,10 +214,10 @@ describe('charters of Арбатский and Кутузовский (real forum 
     const discipline = parseOn('kutuzovskiy', 'ch-army-discipline', 'points');
     const ethics = discipline.articles.find((a) => a.number === '4.1')!;
     expect(ethics.parts[0].text).toBe('Несоблюдение военной этики.');
-    expect(ethics.notes).toEqual([{ label: 'Наказание', text: 'Выговор/Переаттестация' }]);
-    expect(discipline.articles.filter((a) => a.notes.some((n) => n.label === 'Наказание'))).toHaveLength(51);
+    expect(ethics.notes).toEqual([{ label: 'Наказание', text: 'Выговор / Переаттестация' }]);
+    expect(discipline.articles.filter((a) => a.notes.some((n) => n.label === 'Наказание'))).toHaveLength(53);
 
-    const hospital = parseOn('arbatskiy', 'ch-hospital', 'points');
+    const hospital = parseLawText('Глава II. Обязанности\n2.4. Сотрудник обязан соблюдать устав.\nНаказание: Строгий выговор', 'ch-hospital', 'points');
     expect(hospital.articles.find((a) => a.number === '2.4')!.notes).toEqual([{ label: 'Наказание', text: 'Строгий выговор' }]);
   });
 });

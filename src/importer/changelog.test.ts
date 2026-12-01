@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import type { DocumentChange, LawDocument, ServerPack } from '../core';
 import { TVERSKOI_PACK } from '../data/bundled';
@@ -15,12 +16,24 @@ function reworded(document: LawDocument, lastEdited?: string): LawDocument {
 }
 
 describe('the import report', () => {
+  it('uses reviewed source hashes when the forum omits an edit date', () => {
+    const before = structuredClone(uk);
+    before.source.contentHash = 'old-content';
+    const after = reworded(before);
+    after.source.contentHash = 'new-content';
+    after.source.editDateKnown = false;
+    expect(compareImports(pack(before), pack(after)).laws.map(row => row.documentId)).toEqual(['uk']);
+    const parserOnly = reworded(before);
+    expect(compareImports(pack(before), pack(parserOnly)).parser.map(row => row.documentId)).toEqual(['uk']);
+  });
   it('has nothing to compare on the first import', () => {
     expect(compareImports(undefined, TVERSKOI_PACK)).toEqual({ laws: [], parser: [] });
   });
 
   it('counts a change to a document whose forum post was edited as a change to the laws', () => {
-    const report = compareImports(pack(uk, koap), pack(reworded(uk, '2026-09-20T10:00:00+03:00'), koap));
+    const legacy = structuredClone(uk);
+    delete legacy.source.contentHash;
+    const report = compareImports(pack(legacy, koap), pack(reworded(legacy, '2026-09-20T10:00:00+03:00'), koap));
     expect(report.laws.map((d) => d.documentId)).toEqual(['uk']);
     expect(report.parser).toEqual([]);
   });

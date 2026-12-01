@@ -14,6 +14,10 @@ export interface ChargeItem {
   stage: Stage;
   /** For a term set by the wanted level (УК ст. 100.1): the current level in stars. */
   wantedLevel?: number;
+  /** Confirmed insult during procedural actions; never inferred from the article alone. */
+  duringProcedure?: boolean;
+  /** Bribe or unpaid fine used by a variable criminal sanction. */
+  fineBase?: number;
 }
 
 export interface FineRange {
@@ -31,6 +35,7 @@ export interface ItemResult {
   absorbed: boolean;
   /** Added once on top of the strictest punishment. */
   stacked: boolean;
+  conditionalStack?: boolean;
 }
 
 export interface CriminalResult {
@@ -50,7 +55,8 @@ export interface CriminalResult {
   /** Fine mode: what the officer may write. */
   fineLimit: FineRange | null;
   /** Custody: bail by the most serious crime or by the wanted priority; null when there is none. */
-  bail: { category: string; amount: number | null; denied?: { reason: string; basis: string } } | null;
+  bail: { category: string; amount: number | null; denied?: { reason: string; basis: string }; conditional?: string } | null;
+  fineUnavailableReason?: string;
   /** One line per rule that shaped the result, each ending with its article. */
   explanation: string[];
   warnings: string[];
@@ -68,6 +74,11 @@ function baseTerm(item: ChargeItem): number | null {
 }
 
 function baseFine(item: ChargeItem): FineRange | null {
+  const multiple = item.part?.punishment?.alternatives.find((s) => s.kind === 'fine-multiple');
+  if (multiple?.kind === 'fine-multiple' && item.fineBase !== undefined && Number.isFinite(item.fineBase) && item.fineBase >= 0) {
+    const amount = Math.min(multiple.max ?? Infinity, Math.max(multiple.min ?? 0, item.fineBase * multiple.multiplier));
+    return { min: amount, max: amount };
+  }
   const fine = item.part?.punishment?.alternatives.find((s) => s.kind === 'fine');
   return fine?.kind === 'fine' ? { min: fine.min, max: fine.max } : null;
 }
@@ -100,29 +111,32 @@ export const bringsRecord = (part: Part, minStars: number) =>
  * set, what bail applies and which rules were used.
  */
 export function calculateCriminal(charges: ChargeItem[], wanted: Mode, rules: CalculatorRules, priority?: number): CriminalResult {
+  const forcedSum = wanted === 'custody' && rules.combine.sumFor && charges.some(c => rules.combine.sumFor!.articles.includes(c.article.number ?? '')) ? rules.combine.sumFor : undefined;
   const items: ItemResult[] = charges.map((item) => {
     const term = baseTerm(item);
     const fine = baseFine(item);
     return {
       item,
-      term: term === null ? null : reduce(term, item, rules),
+      term: term === null ? null : Math.min(reduce(term, item, rules), !forcedSum && rules.stars?.maxMonthsPerStar && item.part.stars ? rules.stars.maxMonthsPerStar * item.part.stars.max : Infinity),
       fine: fine && { min: fine.min === undefined ? undefined : reduce(fine.min, item, rules), max: reduce(fine.max, item, rules) },
       absorbed: false,
       stacked: false,
+      conditionalStack: rules.stackOnce?.condition === 'during-procedure' && item.article.number === rules.stackOnce.article,
     };
   });
 
   const custodyUnavailable = items.filter((r) => r.term === null);
   const fineUnavailable = items.filter((r) => r.fine === null);
   let mode: Mode = wanted;
-  if (mode === 'fine' && fineUnavailable.length) mode = 'custody';
+  if (mode === 'fine' && (fineUnavailable.length || rules.fineUnavailable)) mode = 'custody';
   if (mode === 'custody' && items.length && !items.some((r) => r.term !== null)) mode = 'fine';
 
   const explanation: string[] = [];
-  const sum = rules.combine.kind === 'sum';
-  const stackArticle = sum ? undefined : rules.stackOnce?.article;
+  const sum = rules.combine.kind === 'sum' || !!forcedSum;
+  const stackAllowed = rules.stackOnce?.condition !== 'during-procedure' || items.some(r => r.item.article.number === rules.stackOnce?.article && r.item.duringProcedure === true);
+  const stackArticle = sum || !stackAllowed ? undefined : rules.stackOnce?.article;
   const main = items.filter((r) => r.item.article.number !== stackArticle);
-  const stackItem = items.find((r) => r.item.article.number === stackArticle);
+  const stackItem = items.find((r) => r.item.article.number === stackArticle && (rules.stackOnce?.condition !== 'during-procedure' || r.item.duringProcedure === true));
   const measure = (r: ItemResult) => (mode === 'custody' ? r.term ?? -1 : r.fine?.max ?? -1);
 
   // The strictest charge; the stack-once article counts only when it is alone.
@@ -144,7 +158,7 @@ export function calculateCriminal(charges: ChargeItem[], wanted: Mode, rules: Ca
       explanation.push(`${labelOf(stacked.item)} добавлена к самому строгому один раз — ${rules.stackOnce.basis}; её можно и поглотить — ${rules.combine.basis}`);
     }
   } else if (items.length > 1) {
-    explanation.push(`Наказания складываются: ${items.map((r) => labelOf(r.item)).join(' + ')} — ${rules.combine.basis}`);
+    explanation.push(`Наказания складываются: ${items.map((r) => labelOf(r.item)).join(' + ')} — ${forcedSum?.basis ?? rules.combine.basis}`);
   }
   for (const r of items) {
     if (r.item.stage !== 'done') {
@@ -161,10 +175,12 @@ export function calculateCriminal(charges: ChargeItem[], wanted: Mode, rules: Ca
 
   if (mode === 'custody' && strictest) {
     term = sum ? items.reduce((total, r) => total + (r.term ?? 0), 0) : (strictest.term ?? 0) + (stacked?.term ?? 0);
-    if (term > rules.maxTotalMonths.value) {
-      term = rules.maxTotalMonths.value;
+    const cap = forcedSum?.maxMonths ?? rules.maxTotalMonths.value;
+    const outside = stacked && rules.stackOnce?.outsideCap ? stacked.term ?? 0 : 0;
+    if (term - outside > cap) {
+      term = cap + outside;
       capped = true;
-      explanation.push(`Срок ограничен ${rules.maxTotalMonths.value} мес — ${rules.maxTotalMonths.basis}`);
+      explanation.push(`Срок ограничен ${cap} мес${outside ? ` плюс ${outside} мес за процессуальное оскорбление` : ''} — ${forcedSum?.basis ?? rules.maxTotalMonths.basis}`);
     }
     if (rules.bail.by === 'wanted') {
       // The officer sets the wanted priority, the law only says what bail each priority costs.
@@ -175,7 +191,8 @@ export function calculateCriminal(charges: ChargeItem[], wanted: Mode, rules: Ca
       const units = Math.floor(term / rules.bail.per.months);
       bail = { category: `${units} × ${formatRubles(rules.bail.per.amount)}`, amount: units * rules.bail.per.amount };
     } else {
-      const category = crimeCategory(strictest.item, rules);
+      const categories = items.map(r => crimeCategory(r.item, rules));
+      const category = categories.reduce((a, b) => rules.categories.list.findIndex(c => c.name === a.name) > rules.categories.list.findIndex(c => c.name === b.name) ? a : b);
       bail = { category: category.label, amount: rules.bail.amounts[category.name] ?? null };
     }
     // No bail where a charge brings a criminal record: its sum stays on show, struck through (a player's ask).
@@ -185,6 +202,12 @@ export function calculateCriminal(charges: ChargeItem[], wanted: Mode, rules: Ca
       const which = withRecord.map((r) => labelOf(r.item)).join(', ');
       bail = { ...bail, denied: { reason: `${which} ${withRecord.length > 1 ? 'влекут' : 'влечёт'} судимость`, basis: record.basis } };
     }
+    if (bail && rules.bail.excludedArticles) {
+      const excluded = items.find(r => rules.bail.excludedArticles!.includes(r.item.article.number ?? ''));
+      if (excluded) bail.denied = { reason: labelOf(excluded.item) + ' исключена из залога', basis: rules.bail.basis };
+    }
+    if (bail && rules.bail.maxCharges !== undefined && items.length > rules.bail.maxCharges) bail.denied = { reason: 'совокупность ' + items.length + ' преступлений', basis: rules.bail.basis };
+    if (bail && rules.bail.conditions && !bail.denied && bail.amount) bail.conditional = rules.bail.conditions;
   } else if (mode === 'fine' && strictest?.fine) {
     fineLimit = sum
       ? {
@@ -198,9 +221,11 @@ export function calculateCriminal(charges: ChargeItem[], wanted: Mode, rules: Ca
   const highest = Math.max(0, ...items.map((r) => r.item.part.stars?.max ?? 0));
   const stars = !rules.stars
     ? 0
-    : Math.min(rules.stars.max, rules.stars.from === 'charges' ? highest : Math.floor(term / (rules.stars.monthsPerStar ?? 1)));
+    : Math.min(rules.stars.max, rules.stars.from === 'manual' ? Math.max(1, priority ?? 1) : rules.stars.from === 'charges' ? highest : Math.floor(term / (rules.stars.monthsPerStar ?? 1)));
 
   const warnings: string[] = [];
+  if (rules.scope) warnings.push(rules.scope.label + ' — ' + rules.scope.basis);
+  if (rules.fineUnavailable) warnings.push(rules.fineUnavailable.reason + ' — ' + rules.fineUnavailable.basis);
   for (const [tag, text] of Object.entries(rules.jurisdictionWarnings) as [Jurisdiction, string][]) {
     const only = items.filter((r) => r.item.part.jurisdiction?.length === 1 && r.item.part.jurisdiction[0] === tag);
     if (only.length) warnings.push(`${only.map((r) => labelOf(r.item)).join(', ')} — ${text}`);
@@ -208,10 +233,11 @@ export function calculateCriminal(charges: ChargeItem[], wanted: Mode, rules: Ca
 
   return {
     items,
-    combine: rules.combine.kind,
+    combine: sum ? 'sum' : 'absorption',
     mode,
     custodyUnavailable,
     fineUnavailable,
+    fineUnavailableReason: rules.fineUnavailable?.reason,
     term,
     capped,
     stars,

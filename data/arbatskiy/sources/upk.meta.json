@@ -1,18 +1,22 @@
 {
   "id": "upk",
-  "short": "ПК",
-  "title": "Процессуальный кодекс",
+  "short": "УПК",
+  "title": "Уголовно-процессуальный кодекс",
   "aliases": [
     "пк",
     "упк"
   ],
   "kind": "law",
   "category": "codes",
-  "format": "points",
-  "thread": 2011,
-  "url": "https://forum.russia.online/threads/protsessual-nyi-kodeks-ro.2011/",
-  "posted": "2026-08-22T18:21:53+03:00",
-  "lastEdited": "2026-10-13T05:25:07+03:00",
-  "snapshotAt": "2026-10-14",
-  "unit": "point"
+  "format": "law",
+  "thread": 39485,
+  "url": "https://forum.russia.online/threads/ugolovno-protsessual-nyi-kodeks-ro.39485/",
+  "posted": "2026-10-21T00:10:48+03:00",
+  "lastEdited": "2026-11-20T05:22:42+03:00",
+  "snapshotAt": "2026-12-01",
+  "catalog": "https://forum.russia.online/forums/zakonodatel-naya-baza.1471/",
+  "postIds": [
+    120073
+  ],
+  "checkedAt": "2026-12-01T07:36:19.536Z"
 }

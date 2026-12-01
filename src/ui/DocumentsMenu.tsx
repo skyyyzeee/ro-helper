@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import type { DocumentCategory, LawDocument, Organization, ServerPack } from '../core';
 import { CloseIcon, SearchIcon } from './icons';
-import { DocBadge, formatDate } from './lawBits';
+import { DocBadge, formatDate, sourceDateLabel } from './lawBits';
 
 /** Menu groups, in order. */
 const CATEGORIES: Record<DocumentCategory, { group: string; tag: string }> = {
@@ -153,7 +153,7 @@ export function DocumentsMenu({ pack, organization, current, onPick, onClose }: 
                       type="button"
                       className={className}
                       aria-current={row === currentRow ? 'true' : undefined}
-                      title={`${document.title} · актуально на ${formatDate(document.source.lastEdited)}`}
+                      title={`${document.title} · ${sourceDateLabel(document)}`}
                       onMouseEnter={() => setSelected(row)}
                       onClick={() => onPick(document)}
                     >
