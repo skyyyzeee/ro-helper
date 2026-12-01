@@ -17,11 +17,14 @@ export interface ImportReport {
  */
 export function compareImports(previous: Pick<ServerPack, 'documents'> | undefined, next: Pick<ServerPack, 'documents'>): ImportReport {
   if (!previous) return { laws: [], parser: [] };
-  const edited = new Map(previous.documents.map((d) => [d.id, d.source.lastEdited]));
+  const sources = new Map(previous.documents.map((d) => [d.id, d.source]));
   const report: ImportReport = { laws: [], parser: [] };
   for (const change of diffPacks(previous, next)) {
     const document = next.documents.find((d) => d.id === change.documentId);
-    const lawChanged = change.kind !== 'changed' || edited.get(change.documentId) !== document?.source.lastEdited;
+    const before = sources.get(change.documentId);
+    const after = document?.source;
+    const lawChanged = change.kind !== 'changed' || before?.thread !== after?.thread ||
+      (before?.contentHash && after?.contentHash ? before.contentHash !== after.contentHash : before?.lastEdited !== after?.lastEdited);
     report[lawChanged ? 'laws' : 'parser'].push(change);
   }
   return report;

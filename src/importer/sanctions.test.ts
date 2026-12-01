@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { parseAdministrativeSanction, parseLeadingTags, parsePunishment, splitPenalty } from './sanctions';
 
@@ -62,5 +63,20 @@ describe('sanction parsing', () => {
     });
     expect(splitPenalty('Деяние, — лишением свободы на срок 40 месяцев.').clause).toBe('лишением свободы на срок 40 месяцев.');
     expect(splitPenalty('Просто текст').clause).toBeNull();
+  });
+});
+
+
+describe('current December forum penalties', () => {
+  it('keeps the bribe multiplier and both statutory limits', () => {
+    expect(parsePunishment('штрафом в размере трехкратной суммы взятки, но не менее 80 000 рублей и не более 250 000 рублей').punishment.alternatives).toEqual([{ kind: 'fine-multiple', base: 'bribe', multiplier: 3, min: 80000, max: 250000 }]);
+  });
+  it('reads the term per wanted star and the criminal unpaid-fine alternative', () => {
+    expect(parsePunishment('лишением свободы на срок, определяемый из расчета 5 месяцев лишения свободы за каждую степень действующего розыска').punishment.alternatives).toEqual([{ kind: 'imprisonment-by-stars', monthsPerStar: 5 }]);
+    expect(parsePunishment('лишением свободы на срок до 30 месяцев или штрафом в двукратном размере суммы неуплаченного административного штрафа, но не менее 10 000 рублей')).toEqual({ punishment: { alternatives: [{ kind: 'imprisonment', months: 30 }, { kind: 'fine-multiple', multiplier: 2, min: 10000 }], additional: [] }, unparsed: [] });
+  });
+  it('preserves licence duration and mandatory remediation', () => {
+    expect(parseAdministrativeSanction('лишение права управления транспортными средствами на срок до тридцати календарных дней').punishment.alternatives).toEqual([{ kind: 'license-revocation', maxDays: 30 }]);
+    expect(parseAdministrativeSanction('административный штраф от 5 000 до 10 000 рублей с вручением требования об устранении нарушения')).toEqual({ punishment: { alternatives: [{ kind: 'fine', min: 5000, max: 10000 }], additional: ['вручение требования об устранении нарушения'] }, unparsed: [] });
   });
 });

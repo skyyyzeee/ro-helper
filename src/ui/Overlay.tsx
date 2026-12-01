@@ -1401,7 +1401,7 @@ export function Overlay({
           }}
           onMode={setMode}
           onOffender={setOffender}
-          priority={priorityLevels ? { value: priority, levels: priorityLevels, onChange: setPriority } : undefined}
+          priority={priorityLevels ? { value: priority, levels: priorityLevels, forStars: rules?.stars?.from === 'manual', onChange: setPriority } : undefined}
           fieldsOf={(item) => entryOf(item) ?? { amount: '', days: '', unpaid: '' }}
           onUpdate={updateCharge}
           onRemove={(item) => {

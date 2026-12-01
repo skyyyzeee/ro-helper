@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { chapterHeading, type ChapterContents, type LawDocument, type SearchHit } from '../core';
 import { ChevronLeftIcon, ChevronRightIcon } from './icons';
-import { formatDate } from './lawBits';
+import { sourceDateLabel } from './lawBits';
 
 interface DocumentContentsProps {
   document: LawDocument;
@@ -45,7 +45,7 @@ export function DocumentContents(props: DocumentContentsProps) {
       <header className="document-workspace__head">
         <span className="document-workspace__title">{document.title}</span>
         <span>{props.countLabel}</span>
-        <span className="document-workspace__date">Актуально на {formatDate(document.source.lastEdited)}</span>
+        <span className="document-workspace__date">{sourceDateLabel(document)}</span>
       </header>
       <div className="document-workspace__index">
         {groups.length > 1 && (

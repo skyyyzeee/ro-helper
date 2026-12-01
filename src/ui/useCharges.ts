@@ -68,6 +68,8 @@ export function useCharges(rules: CalculatorRules | undefined): Charges {
           part: c.hit.part ?? leadPart(c.hit.article)!,
           stage: c.stage ?? 'done',
           wantedLevel: c.wantedLevel,
+          duringProcedure: c.duringProcedure,
+          fineBase: typedNumber(c.unpaid),
           choice: c.choice,
           amount: typedNumber(c.amount),
           days: typedNumber(c.days),
@@ -77,7 +79,7 @@ export function useCharges(rules: CalculatorRules | undefined): Charges {
     [charges],
   );
   const result = useMemo(() => (rules ? calculateDetention(items, { mode, offender, priority }, rules) : null), [items, mode, offender, priority, rules]);
-  const priorityLevels = rules?.bail.by === 'wanted' ? Object.keys(rules.bail.amounts).map(Number).sort((a, b) => a - b) : null;
+  const priorityLevels = rules?.stars?.from === 'manual' ? Array.from({ length: rules.stars.max }, (_, i) => i + 1) : rules?.bail.by === 'wanted' ? Object.keys(rules.bail.amounts).map(Number).sort((a, b) => a - b) : null;
   /** The calculator's entry behind a charge of the result. */
   const entryOf = (item: ChargeItem): Entry | undefined => charges[items.findIndex((c) => c === item)];
   const updateCharge = (item: ChargeItem, patch: ChargePatch) => {

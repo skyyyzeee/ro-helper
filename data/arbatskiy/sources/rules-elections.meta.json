@@ -1,0 +1,22 @@
+{
+  "id": "rules-elections",
+  "short": "Правила",
+  "title": "Правила предвыборной гонки",
+  "aliases": [
+    "пвыборы"
+  ],
+  "kind": "rules",
+  "category": "rules",
+  "format": "points",
+  "unit": "point",
+  "thread": 32010,
+  "url": "https://forum.russia.online/threads/32010/",
+  "catalog": "https://forum.russia.online/forums/arbat-skii.1523/",
+  "postIds": [
+    97166
+  ],
+  "posted": "2026-10-03T03:08:57+0700",
+  "lastEdited": "2026-11-26T14:55:26+03:00",
+  "snapshotAt": "2026-12-01",
+  "checkedAt": "2026-12-01T07:53:28.547Z"
+}

@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { ARBATSKIY_PACK, KUTUZOVSKIY_PACK, TVERSKOI_PACK } from '../data/bundled';
 import { articleLabel } from './format';
@@ -18,7 +19,7 @@ describe('the intents of queries (roadmap 2Б, ADR 0004): query → intent → f
     expect(ask(TVERSKOI_PACK, 'сколько штраф за парковку')).toEqual({ intent: 'punishment', first: ['КоАП ст. 9.18 ч. 1'] });
     expect(ask(TVERSKOI_PACK, 'чела приняли')).toEqual({ intent: 'detention', first: ['УПК ст. 51'] });
     expect(ask(TVERSKOI_PACK, 'что мне положено при задержании').intent).toBe('rights');
-    expect(ask(TVERSKOI_PACK, 'по серверу можно стрелять в зеленой зоне')).toEqual({ intent: 'server-rules', first: ['Правила ст. 1.10'] });
+    expect(ask(TVERSKOI_PACK, 'по серверу можно стрелять в зеленой зоне')).toEqual({ intent: 'server-rules', first: ['Правила ст. 5.1'] });
   });
 
   it('Арбатский', () => {
@@ -64,12 +65,12 @@ describe('the intents of queries (roadmap 2Б, ADR 0004): query → intent → f
 
   it('searches without the everyday words when the query as typed finds nothing, intent or not', () => {
     expect(understand(ARBATSKIY_PACK, 'что будет за кражу')).toBeNull();
-    expect(ask(ARBATSKIY_PACK, 'что будет за кражу')).toEqual({ intent: undefined, first: ['УК ст. 10.5 ч. 1'] });
+    expect(ask(ARBATSKIY_PACK, 'что будет за кражу')).toEqual({ intent: undefined, first: ['УК ст. 158 ч. 1'] });
   });
 
-  it('Арбатский: ст. 10.5 is «Кража» by its text (the forum repeats the title of 10.4 over it)', () => {
-    expect(ask(ARBATSKIY_PACK, 'кража', 2).first).toEqual(['УК ст. 10.5 ч. 1', 'УК ст. 10.5 ч. 2']);
-    const article = ARBATSKIY_PACK.documents.find((d) => d.id === 'uk')!.articles.find((a) => a.number === '10.5')!;
+  it('Арбатский: ст. 158 is «Кража» in the current edition', () => {
+    expect(ask(ARBATSKIY_PACK, 'кража', 2).first).toEqual(['УК ст. 158 ч. 1', 'УК ст. 158 ч. 2']);
+    const article = ARBATSKIY_PACK.documents.find((d) => d.id === 'uk')!.articles.find((a) => a.number === '158')!;
     expect(article.title).toBe('Кража');
     expect(article.parts[0].text).toMatch(/^Кража, то есть тайное хищение/);
   });

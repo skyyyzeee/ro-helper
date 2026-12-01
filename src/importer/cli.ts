@@ -8,6 +8,7 @@ import { PACK_FORMAT, type DocumentChange, type ServerPack } from '../core/model
 import { buildPack } from './buildPack';
 import { compareImports, nextChangelog } from './changelog';
 import { SERVERS } from './servers';
+import { createSourceReader } from './source';
 
 const args = process.argv.slice(2);
 const check = args.includes('--check');
@@ -44,7 +45,9 @@ const describe = (changes: DocumentChange[]) => {
   }
 };
 
-const imports = servers.map((server) => ({ server, ...buildPack(join(root, 'data', server.id), server) }));
+const reader = createSourceReader({ cacheDir: join(root, '.cache', 'forum-import') });
+const imports = servers.map((server) => ({ server, ...buildPack(join(root, 'data', server.id), server, reader) }));
+console.log(`Разобрано документов: ${reader.stats.parsed}; использовано проверенных результатов из кеша: ${reader.stats.reused}.`);
 const canSave = !check && imports.every(({ issues }) => issues.length === 0);
 
 for (const { server, pack, issues } of imports) {

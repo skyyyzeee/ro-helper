@@ -1,36 +1,93 @@
 {
   "criminalCode": "uk",
   "combine": {
-    "kind": "sum",
-    "basis": "УК ст. 5.10 ч. 1"
+    "kind": "absorption",
+    "basis": "УК ст. 69 ч. 2",
+    "sumFor": {
+      "articles": [
+        "205"
+      ],
+      "maxMonths": 100,
+      "basis": "УК ст. 69 ч. 5, ст. 56 ч. 2"
+    }
   },
   "stages": {
-    "attempt": { "factor": 0.75, "label": "покушение", "basis": "УК ст. 5.14 ч. 3" },
-    "preparation": { "factor": 0.5, "label": "приготовление", "basis": "УК ст. 5.14 ч. 2" }
+    "attempt": {
+      "factor": 0.75,
+      "label": "покушение",
+      "basis": "УК ст. 66 ч. 3"
+    },
+    "preparation": {
+      "factor": 0.5,
+      "label": "приготовление",
+      "basis": "УК ст. 66 ч. 2"
+    }
   },
-  "maxTotalMonths": { "value": 50, "basis": "УК ст. 5.10 ч. 3" },
+  "maxTotalMonths": {
+    "value": 50,
+    "basis": "УК ст. 56, примечание"
+  },
   "categories": {
-    "basis": "УК ст. 2.2",
+    "basis": "УК ст. 15",
     "list": [
-      { "name": "small", "label": "небольшой тяжести", "maxMonths": 20 },
-      { "name": "medium", "label": "средней тяжести", "maxMonths": 30 },
-      { "name": "grave", "label": "тяжкое", "maxMonths": 40 },
-      { "name": "especially-grave", "label": "особо тяжкое" }
+      {
+        "name": "small",
+        "label": "небольшой тяжести",
+        "maxMonths": 20
+      },
+      {
+        "name": "medium",
+        "label": "средней тяжести",
+        "maxMonths": 30
+      },
+      {
+        "name": "grave",
+        "label": "тяжкое",
+        "maxMonths": 40
+      },
+      {
+        "name": "especially-grave",
+        "label": "особо тяжкое"
+      }
     ]
   },
   "bail": {
-    "by": "wanted",
-    "basis": "УК ст. 5.20 ч. 2",
-    "amounts": { "1": 25000, "2": 50000, "3": 75000, "4": 100000, "5": 125000 }
+    "by": "category",
+    "basis": "УК ст. 83.1",
+    "amounts": {
+      "small": 50000,
+      "medium": 75000
+    },
+    "maxCharges": 2,
+    "conditions": "нет рецидива и неснятой или непогашенной судимости — УК ст. 83.1 ч. 6"
   },
   "jurisdictionWarnings": {},
   "administrative": {
     "code": "koap",
-    "sum": { "basis": "КоАП ст. 4.3" },
+    "sum": {
+      "basis": "КоАП ст. 4.1",
+      "label": "Сумма выбранных штрафов; предел каждой санкции проверяется отдельно"
+    },
     "fine": {
       "min": 0,
       "max": {},
       "basis": "КоАП ст. 3.2"
     }
+  },
+  "stackOnce": {
+    "article": "319",
+    "condition": "during-procedure",
+    "outsideCap": true,
+    "basis": "УК ст. 69 ч. 4, примечание к ст. 56"
+  },
+  "stars": {
+    "from": "charges",
+    "max": 5,
+    "maxMonthsPerStar": 10,
+    "basis": "УК ст. 56, примечание"
+  },
+  "scope": {
+    "label": "Внесудебный расчёт сотрудника. Наказание по решению суда или постановлению требует отдельной проверки",
+    "basis": "УК ст. 56, 69"
   }
 }

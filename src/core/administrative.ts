@@ -151,7 +151,7 @@ export function calculateAdministrative<T extends AdministrativeItem>(
       const max = rules.arrest ? Math.min(sanction.max, rules.arrest.maxDays) : sanction.max;
       if (rules.arrest && max < sanction.max) explanation.push(`${label}: арест не более ${max} сут — ${rules.arrest.basis}`);
       const fixed = sanction.min === sanction.max;
-      const days = fixed ? max : (item.days ?? max);
+      const days = fixed ? sanction.max : (item.days ?? max);
       arrest = { limit: { min: sanction.min, max }, days, fixed, fits: days >= (sanction.min ?? 1) && days <= max };
     }
 
@@ -167,10 +167,14 @@ export function calculateAdministrative<T extends AdministrativeItem>(
   });
 
   const counted = items.filter((r) => r.applicable);
-  if (counted.length > 1) explanation.unshift(`Наказание назначается за каждое нарушение и складывается — ${rules.sum.basis}`);
+  if (counted.length > 1) explanation.unshift(`${rules.sum.label ?? 'Наказание назначается за каждое нарушение и складывается'} — ${rules.sum.basis}`);
 
   const fineTotal = counted.reduce((sum, r) => sum + (r.fine?.amount ?? 0), 0);
-  const arrestDays = counted.reduce((sum, r) => sum + (r.arrest?.days ?? 0), 0);
+  let arrestDays = counted.reduce((sum, r) => sum + (r.arrest?.days ?? 0), 0);
+  if (rules.arrest?.maxTotalDays !== undefined && arrestDays > rules.arrest.maxTotalDays) {
+    arrestDays = rules.arrest.maxTotalDays;
+    explanation.push('Общий срок ареста ограничен ' + arrestDays + ' сут для расчёта сотрудника — ' + rules.arrest.basis);
+  }
 
   const other = (Object.keys(OTHER_LABELS) as (keyof typeof OTHER_LABELS)[])
     .map((choice) => ({ choice, labels: counted.filter((r) => r.choice === choice).map((r) => chargeLabel(r.item)) }))

@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { mkdtempSync, mkdirSync, copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -72,7 +73,8 @@ describe('bundled Тверской pack', () => {
     // out (the project rules, dated by the check at 21:58) — so their entry, and the version, are the time of the import;
     // so are the documents of the organisations added after them, posted long before.
     expect(TVERSKOI_PACK.version).toBe(TVERSKOI_PACK.changes[0].version);
-    expect(TVERSKOI_PACK.changes[0].documents.map((d) => d.documentId)).toEqual(expect.arrayContaining(['ch-gibdd', 'sk-structure', 'ch-hospital']));
+    expect(TVERSKOI_PACK.changes.some(entry => ['fz13', 'msk-property', 'ch-gibdd', 'ch-hospital'].every(id => entry.documents.some(document => document.documentId === id)))).toBe(true);
+    expect(TVERSKOI_PACK.changes.some(entry => entry.documents.some(document => document.documentId === 'rules-elections'))).toBe(true);
     const verifiedLaws = TVERSKOI_PACK.changes.find((entry) => entry.version === '2026-11-24T04:32:13.002Z')!;
     expect(verifiedLaws.documents.map((d) => d.documentId)).toEqual(['uk', 'koap', 'fz7', 'ch-army', 'ch-army-discipline', 'ch-army-structure', 'rules-main', 'rules-war']);
     const upkIndex = TVERSKOI_PACK.changes.findIndex((entry) => entry.version === '2026-11-23T21:33:42.568Z');
@@ -127,7 +129,7 @@ describe('bundled Тверской pack', () => {
     expect(history[15].documents).toHaveLength(10);
   });
 
-  it('holds the legislative base, the charters of the organisations and the project rules: 65 documents', () => {
+  it('holds the legislative base, the charters of the organisations and the project rules: 66 documents', () => {
     expect(TVERSKOI_PACK.documents.map((d) => d.short)).toEqual([
       'Конституция', 'УК', 'КоАП', 'ПДД', 'УПК', 'ТК', 'Этика',
       '1-ФКЗ', '2-ФКЗ', '3-ФКЗ', '4-ФКЗ', 'ФКЗ',
@@ -138,11 +140,11 @@ describe('bundled Тверской pack', () => {
       'Положение', 'Положение', 'Положение', 'Положение', 'Положение',
       'Устав', 'Устав', 'Устав',
       'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила',
-      'Правила', 'Правила',
+      'Правила', 'Правила', 'Правила',
     ]);
     expect(TVERSKOI_PACK.documents.filter((d) => d.kind === 'penal-code').map((d) => d.id)).toEqual(['uk', 'koap']);
     const byCategory = (category: string) => TVERSKOI_PACK.documents.filter((d) => d.category === category).length;
-    expect(['codes', 'fkz', 'fz', 'moscow', 'charters', 'rules'].map(byCategory)).toEqual([7, 5, 18, 4, 16, 15]);
+    expect(['codes', 'fkz', 'fz', 'moscow', 'charters', 'rules'].map(byCategory)).toEqual([7, 5, 18, 4, 16, 16]);
     // Every organisation's documents are in the pack now.
     for (const organization of TVERSKOI_PACK.organizations) {
       for (const id of organization.documents) expect(TVERSKOI_PACK.documents.map((d) => d.id)).toContain(id);
