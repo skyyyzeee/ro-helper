@@ -179,7 +179,8 @@
       "force": true,
       "documents": [
         "fz-prosecutor",
-        "upk"
+        "upk",
+        "prosecutor-rules"
       ]
     },
     {
@@ -226,7 +227,8 @@
       "kind": "state",
       "documents": [
         "fz-advocacy",
-        "upk"
+        "upk",
+        "ch-advocates"
       ]
     },
     {
@@ -260,8 +262,27 @@
       "documents": []
     }
   ],
-  "version": "2026-12-01T15:05:42+07:00",
+  "version": "2026-12-02T04:15:35+03:00",
   "changes": [
+    {
+      "version": "2026-12-02T04:15:35+03:00",
+      "documents": [
+        {
+          "documentId": "prosecutor-rules",
+          "short": "Регламент",
+          "title": "Процедурный регламент прокуратуры о заявлениях",
+          "kind": "added",
+          "articles": []
+        },
+        {
+          "documentId": "ch-advocates",
+          "short": "Устав",
+          "title": "Устав Коллегии Адвокатов",
+          "kind": "added",
+          "articles": []
+        }
+      ]
+    },
     {
       "version": "2026-12-01T15:05:42+07:00",
       "documents": [
@@ -91738,14 +91759,14 @@
       "kind": "law",
       "category": "codes",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "editDateKnown": false,
         "contentHash": "eb1cd548bd8bd3c29b687cc92cece4826f474a4f4092850be6d646077159cd6b",
         "thread": 42069,
         "url": "https://forum.russia.online/threads/konstitutsiya-ro.42069/",
         "posted": "2026-10-28T10:02:24+03:00",
         "lastEdited": "2026-10-28T10:02:24+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -93887,13 +93908,13 @@
       "kind": "penal-code",
       "category": "codes",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "3618dde1d1fb69d2e486e382a34657eb7451d91baffaaf222f98d2e90bbf3871",
         "thread": 37664,
         "url": "https://forum.russia.online/threads/ugolovnyi-kodeks-ro.37664/",
         "posted": "2026-10-15T21:03:04+03:00",
         "lastEdited": "2026-10-28T14:39:11+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -100063,13 +100084,13 @@
       "kind": "penal-code",
       "category": "codes",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "04e6a31d0c2641f72b031872ed9768628b73e1d8a3276f0d3f80f4ba361877f0",
         "thread": 37646,
         "url": "https://forum.russia.online/threads/kodeks-ro-ob-administrativnykh-pravonarusheniyakh.37646/",
         "posted": "2026-10-15T20:23:56+03:00",
         "lastEdited": "2026-11-21T16:43:46+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -103602,13 +103623,13 @@
       "category": "codes",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "c52f7ca8f6526091d4832e43c852ef0deb1606f940de67c3f60a9ef3e608df1e",
         "thread": 37633,
         "url": "https://forum.russia.online/threads/pravila-dorozhnogo-dvizheniya-ro.37633/",
         "posted": "2026-10-15T19:57:32+03:00",
         "lastEdited": "2026-10-15T19:57:32+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -105892,13 +105913,13 @@
       "kind": "law",
       "category": "codes",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "44d30a98b96d38dcc268db54ea6b4d1523870c78d0f5e5252809b1a250ce5c33",
         "thread": 37653,
         "url": "https://forum.russia.online/threads/protsessual-nyi-kodeks-ro.37653/",
         "posted": "2026-10-15T20:47:22+03:00",
         "lastEdited": "2026-11-18T15:31:38+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -109602,13 +109623,13 @@
       "kind": "law",
       "category": "codes",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "c613af30bb917a6c062fa8e868f7414f31f0fc6abaa8298d21572e6843bfabfd",
         "thread": 4943,
         "url": "https://forum.russia.online/threads/trudovoi-kodeks-ro.4943/",
         "posted": "2026-08-25T03:33:05+03:00",
         "lastEdited": "2026-09-27T11:20:07+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -111751,13 +111772,13 @@
       "kind": "law",
       "category": "codes",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "c563076c2ca136dd5e1ec7d4646cf9612a81f5be42984e24105bccfc4621be7e",
         "thread": 37666,
         "url": "https://forum.russia.online/threads/kodeks-etiki-i-sluzhebnogo-povedeniya-gosudarstvennykh-sluzhashchikh-ro.37666/",
         "posted": "2026-10-15T21:08:53+03:00",
         "lastEdited": "2026-10-28T10:07:44+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -112744,13 +112765,13 @@
       "kind": "law",
       "category": "fkz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "549ae8c6a95eac4624e8ca2c632c33519038e428257f6974e4adc4c463ad720e",
         "thread": 4892,
         "url": "https://forum.russia.online/threads/federal-nyi-konstitutsionnyi-zakon-o-sudebnoi-sisteme-ro.4892/",
         "posted": "2026-08-25T02:29:13+03:00",
         "lastEdited": "2026-09-16T18:25:30+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -115661,13 +115682,13 @@
       "kind": "law",
       "category": "fkz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "e8b844ea3c5e05ff8c8341f81ff37be9068fd970754d53c32f35960e1ea4d3c0",
         "thread": 42103,
         "url": "https://forum.russia.online/threads/federal-nyi-konstitutsionnyi-zakon-o-prem-yer-ministre-ro-i-pravitel-stve-ro.42103/",
         "posted": "2026-10-28T12:57:06+03:00",
         "lastEdited": "2026-10-28T12:57:06+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -117774,14 +117795,14 @@
       "kind": "law",
       "category": "fkz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "editDateKnown": false,
         "contentHash": "e48adf0703dac92efcec79ca5c7263f167a22629fb3773f3cc308a95284f43a0",
         "thread": 42100,
         "url": "https://forum.russia.online/threads/federal-nyi-konstitutsionnyi-zakon-o-federal-nykh-ministerstvakh-ro.42100/",
         "posted": "2026-10-28T12:51:05+03:00",
         "lastEdited": "2026-10-28T12:51:05+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -119445,13 +119466,13 @@
       "kind": "law",
       "category": "fkz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "456fbb8d99d5844d64dc763d62880f9c8ff4457e31975154b47fc820f1335e26",
         "thread": 4751,
         "url": "https://forum.russia.online/threads/fkz-o-gosudarstvennoi-dume-ro.4751/",
         "posted": "2026-08-25T00:06:13+03:00",
         "lastEdited": "2026-08-26T18:16:49+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -120844,13 +120865,13 @@
       "kind": "law",
       "category": "fkz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "8ee936b7e843fa3cca12747442db4cf72aba1534934a9c1942c4c585c2af6a5c",
         "thread": 4964,
         "url": "https://forum.russia.online/threads/federal-nyi-konstitutsionnyi-zakon-o-chrezvychainom-i-voyennom-polozhenii.4964/",
         "posted": "2026-08-25T04:06:37+03:00",
         "lastEdited": "2026-08-25T04:06:37+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -121501,13 +121522,13 @@
       "kind": "law",
       "category": "fz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "073d74d5e68e3b687d86fd217249699f4faf047ef252c287d7e18584e8195e95",
         "thread": 37704,
         "url": "https://forum.russia.online/threads/federal-nyi-zakon-o-politsii.37704/",
         "posted": "2026-10-15T22:21:20+03:00",
         "lastEdited": "2026-10-28T10:12:42+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -123704,13 +123725,13 @@
       "kind": "law",
       "category": "fz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "acbea9df46b3580830ad29e18d96acd880131b538bca43fa6b56a67f08d93760",
         "thread": 37696,
         "url": "https://forum.russia.online/threads/federal-nyi-zakon-o-gosudarstvennoi-inspektsii-bezopasnosti-dorozhnogo-dvizheniya.37696/",
         "posted": "2026-10-15T22:04:15+03:00",
         "lastEdited": "2026-11-12T16:10:53+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -125789,14 +125810,14 @@
       "kind": "law",
       "category": "fz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "editDateKnown": false,
         "contentHash": "5fc69d9769657d8ec2abc4834061bcd8a91230c947147cd1079278eba2214d77",
         "thread": 42109,
         "url": "https://forum.russia.online/threads/federal-nyi-zakon-o-federal-noi-sluzhbe-bezopasnosti-ro.42109/",
         "posted": "2026-10-28T13:11:06+03:00",
         "lastEdited": "2026-10-28T13:11:06+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -128217,13 +128238,13 @@
       "kind": "law",
       "category": "fz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "d3314e62df0d018a6a72fae1efaa45d2841ba898d9f2e4c068fb853e9d4adc43",
         "thread": 37709,
         "url": "https://forum.russia.online/threads/federal-nyi-zakon-o-federal-noi-sluzhbe-okhrany-ro.37709/",
         "posted": "2026-10-15T22:29:48+03:00",
         "lastEdited": "2026-11-21T15:56:34+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -129656,13 +129677,13 @@
       "kind": "law",
       "category": "fz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "2b4db41e06bf758667852fd88e88c5f9a7dfa760e0ac38db0bc4459fc3fe7391",
         "thread": 37689,
         "url": "https://forum.russia.online/threads/federal-nyi-zakon-o-sledstvennom-komitete-ro.37689/",
         "posted": "2026-10-15T21:55:20+03:00",
         "lastEdited": "2026-11-21T15:59:49+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -131829,13 +131850,13 @@
       "kind": "law",
       "category": "fz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "0f1824f43bebf655fdb600c1d58efdb343dc8f0413bb40c0ca69eaa2223b0463",
         "thread": 37681,
         "url": "https://forum.russia.online/threads/federal-nyi-zakon-o-prokurature-ro.37681/",
         "posted": "2026-10-15T21:29:30+03:00",
         "lastEdited": "2026-10-28T12:29:47+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -134671,13 +134692,13 @@
       "kind": "law",
       "category": "fz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "6f6b7a9f4dce0b7b1cb07d6e2854f3d6b0cbcc7cb320dcf5ba97086e37ffc456",
         "thread": 42097,
         "url": "https://forum.russia.online/threads/federal-nyi-zakon-o-vooruzhennykh-silakh-ro.42097/",
         "posted": "2026-10-28T12:43:21+03:00",
         "lastEdited": "2026-10-28T12:43:21+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -135875,13 +135896,13 @@
       "kind": "law",
       "category": "fz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "5f33c3c4b52d770cf18047331389c4014c852cab35153a1b776739c497b06043",
         "thread": 48799,
         "url": "https://forum.russia.online/threads/federal-nyi-zakon-ob-oruzhii.48799/",
         "posted": "2026-11-18T15:54:37+03:00",
         "lastEdited": "2026-11-18T15:54:37+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -137185,13 +137206,13 @@
       "kind": "law",
       "category": "fz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "abec9e65498d356426aac41642e5fbabf556d566a3df6a416f868c93d5f4e6e2",
         "thread": 37669,
         "url": "https://forum.russia.online/threads/federal-nyi-zakon-o-vyborakh-prem-yer-ministra-ro.37669/",
         "posted": "2026-10-15T21:11:47+03:00",
         "lastEdited": "2026-10-16T15:18:48+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -137602,13 +137623,13 @@
       "kind": "law",
       "category": "fz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "5a46051cf03b2ab1de3faa60298557c190766badc60433da43eeb746a9f7618c",
         "thread": 5320,
         "url": "https://forum.russia.online/threads/federal-nyi-zakon-o-gosudarstvennoi-taine.5320/",
         "posted": "2026-08-25T13:31:20+03:00",
         "lastEdited": "2026-08-25T13:31:20+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -138275,13 +138296,13 @@
       "kind": "law",
       "category": "fz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "b2dfe90367405f0088aef6e15bd5dc8c174aad21894d92534b46837048227d19",
         "thread": 49516,
         "url": "https://forum.russia.online/threads/federal-nyi-zakon-ob-okhrane-zdorov-ya-grazhdan.49516/",
         "posted": "2026-11-21T16:26:01+03:00",
         "lastEdited": "2026-11-21T16:26:01+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -139314,13 +139335,13 @@
       "kind": "law",
       "category": "fz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "93dbb10fd74960f164b481778cd231e4c382275ab25977cb9de0cab294aa671c",
         "thread": 42105,
         "url": "https://forum.russia.online/threads/federal-nyi-zakon-ob-advokature-i-advokat-skoi-deyatel-nosti.42105/",
         "posted": "2026-10-28T13:00:25+03:00",
         "lastEdited": "2026-10-28T13:00:25+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -140166,13 +140187,13 @@
       "kind": "law",
       "category": "fz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "a94663be04d0b3f34f9b2cb373817d4849c047c0e79674561f25c97ad2e58b3d",
         "thread": 37674,
         "url": "https://forum.russia.online/threads/federal-nyi-zakon-o-gosudarstvennoi-sluzhbe-ro.37674/",
         "posted": "2026-10-15T21:20:14+03:00",
         "lastEdited": "2026-11-21T16:39:18+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -140765,13 +140786,13 @@
       "kind": "law",
       "category": "fz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "dd8a9c8c9dc95e5378a254e409f59161c8693370ea698fee5bdcbc721bb590c7",
         "thread": 4967,
         "url": "https://forum.russia.online/threads/federal-nyi-zakon-o-neprikosnovennosti-dolzhnostnykh-lits-ro.4967/",
         "posted": "2026-08-25T04:16:21+03:00",
         "lastEdited": "2026-09-27T11:13:29+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -142104,13 +142125,13 @@
       "kind": "law",
       "category": "fz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "748d8debcd6158f58cd7fc076c2b8f750fd146dc617e0516a2a021f76713d02c",
         "thread": 37629,
         "url": "https://forum.russia.online/threads/federal-nyi-zakon-o-gosudarstvennykh-territoriyakh-ro.37629/",
         "posted": "2026-10-15T19:49:34+03:00",
         "lastEdited": "2026-11-21T16:01:05+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -144383,13 +144404,13 @@
       "kind": "law",
       "category": "fz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "b9d487d29b59759758ee4977a00c1f541319cc2d1e06f2494a57e1ff2601e534",
         "thread": 37713,
         "url": "https://forum.russia.online/threads/federal-nyi-zakon-o-politicheskikh-partiyakh.37713/",
         "posted": "2026-10-15T22:38:01+03:00",
         "lastEdited": "2026-10-16T15:32:58+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -145362,13 +145383,13 @@
       "kind": "law",
       "category": "fz",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "54810364c20b10ae8d5b3b4cb347a0ee9ae3e2dddf2c199adc59627b0852d98e",
         "thread": 17087,
         "url": "https://forum.russia.online/threads/zakon-o-predprinimatel-skoi-deyatel-nosti-ro.17087/",
         "posted": "2026-09-06T01:49:54+03:00",
         "lastEdited": "2026-09-06T01:49:54+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -146276,6 +146297,7 @@
       "category": "charters",
       "unit": "point",
       "source": {
+        "availability": "unavailable",
         "checkedAt": "2026-12-01T07:36:19.536Z",
         "contentHash": "38dcb5aac9b7109b6036c655750c4d82706f6869472e0b308a7f6ff35573cd1a",
         "thread": 41923,
@@ -151332,14 +151354,14 @@
       "category": "charters",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "editDateKnown": false,
         "contentHash": "5ea8e35d222ab0ca555b686011fddb6a6c39db631a764786aa416ac25b9c3c31",
         "thread": 41917,
         "url": "https://forum.russia.online/threads/mvd-polozheniye-o-podrazdeleniyakh.41917/",
         "posted": "2026-10-27T20:48:11+03:00",
         "lastEdited": "2026-10-27T20:48:11+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [],
       "articles": [
@@ -151639,13 +151661,13 @@
       "kind": "charter",
       "category": "charters",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "33f1ca9a9ce67c6fb531c8824e92d7cbb7ac10963427d576b59040522ff7f9b3",
         "thread": 41930,
         "url": "https://forum.russia.online/threads/vnutrennii-ustav-gibdd.41930/",
         "posted": "2026-08-25T13:15:46+03:00",
         "lastEdited": "2026-11-28T19:23:00+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -152845,13 +152867,13 @@
       "kind": "charter",
       "category": "charters",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "cccd8da19e671649ffe3eb5ef8e79d37486752f5920b0e84d48a19244e4df743",
         "thread": 50275,
         "url": "https://forum.russia.online/threads/vnutrennii-ustav-federal-noi-sluzhby-bezopasnosti.50275/",
         "posted": "2026-11-24T18:31:57+03:00",
         "lastEdited": "2026-11-24T18:31:57+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -153994,13 +154016,13 @@
       "kind": "charter",
       "category": "charters",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "da95560faddee53231060ea95a297e75ffe489dd7974737359af4121e0d5938c",
         "thread": 36786,
         "url": "https://forum.russia.online/threads/fso-vnutrennii-ustav.36786/",
         "posted": "2026-08-29T18:04:19+03:00",
         "lastEdited": "2026-10-24T09:57:39+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -156227,13 +156249,13 @@
       "category": "charters",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "f9a7c1ee654e08899860dab62bc1a5eb84adfb5b57e041ca6d29635c24648a6a",
         "thread": 50727,
         "url": "https://forum.russia.online/threads/uvs-ustav-vnutrennei-sluzhby-vs-ro.50727/",
         "posted": "2026-11-26T16:19:24+03:00",
         "lastEdited": "2026-11-26T21:58:09+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -158291,14 +158313,14 @@
       "category": "charters",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "editDateKnown": false,
         "contentHash": "61189a73097822db093409550ca42eeb656ce10c00c609be2481730c6863dd30",
         "thread": 50730,
         "url": "https://forum.russia.online/threads/du-distsiplinarnyi-ustav-vs-ro.50730/",
         "posted": "2026-11-26T16:34:17+03:00",
         "lastEdited": "2026-11-26T16:34:17+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -160360,14 +160382,14 @@
       "category": "charters",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "editDateKnown": false,
         "contentHash": "29be69ff5b60500b1ae24f03c25042e768d4780027891f9ca64ac3ab4e0b6ca4",
         "thread": 50731,
         "url": "https://forum.russia.online/threads/ukps-ustav-karaul-no-postovoi-sluzhby-vs-ro.50731/",
         "posted": "2026-11-26T16:39:00+03:00",
         "lastEdited": "2026-11-26T16:39:00+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -162012,13 +162034,13 @@
       "category": "charters",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "ac65caf2b74607a6dc67a77ce6b491a175f3e6d79068edbf959ca12bbf94fd0f",
         "thread": 26268,
         "url": "https://forum.russia.online/threads/tsa-sk-ro-polozheniye-o-sledstvennom-komitete-ro.26268/",
         "posted": "2026-09-20T22:45:21+03:00",
         "lastEdited": "2026-11-09T19:49:29+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -162975,13 +162997,13 @@
       "category": "charters",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "9d90f9e5edd8fe69d901f261fa80b45177fa863325b03a2007fd21ecf0140b9c",
         "thread": 26346,
         "url": "https://forum.russia.online/threads/tsa-sk-ro-sootvet-stviye-sluzhebnykh-zvanii-i-dolzhnostei-sk.26346/",
         "posted": "2026-09-21T01:39:11+03:00",
         "lastEdited": "2026-11-09T19:51:37+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -163758,14 +163780,14 @@
       "kind": "charter",
       "category": "charters",
       "source": {
-        "checkedAt": "2026-12-01T07:45:24.435Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "editDateKnown": false,
         "contentHash": "6b252a49dbced2a646df8b5219a4fa8a6566dec335a25c1a0fb1e1c47fce3067",
         "thread": 19050,
         "url": "https://forum.russia.online/threads/gsu-sk-ro-reglament-podachi-obrashchenii.19050/",
         "posted": "2026-09-08T19:46:57+03:00",
         "lastEdited": "2026-09-27T22:26:15+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -165116,13 +165138,13 @@
       "category": "charters",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "6081e90639fe66b1388489bb785a5b949d781dd195d104840257bdbd646e1e98",
         "thread": 50315,
         "url": "https://forum.russia.online/threads/ustav.50315/",
         "posted": "2026-11-24T20:40:33+03:00",
         "lastEdited": "2026-11-28T21:46:29+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -167706,13 +167728,13 @@
       "category": "charters",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "0b737e9cb6e45cdad696958f6da7e60be5863f9308c453ef2ec7440e8a40ccd6",
         "thread": 42880,
         "url": "https://forum.russia.online/threads/ustav-vesti-moskvy.42880/",
         "posted": "2026-08-24T14:46:23+03:00",
         "lastEdited": "2026-11-18T19:41:46+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -169756,13 +169778,13 @@
       "category": "charters",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "21c420b64727c3b1514cdb452d762a948b3be9394e0c66011a64dd1a7de666ad",
         "thread": 42892,
         "url": "https://forum.russia.online/threads/ppo-i-pro.42892/",
         "posted": "2026-10-30T19:21:00+03:00",
         "lastEdited": "2026-10-30T23:06:11+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -171582,6 +171604,2993 @@
       ]
     },
     {
+      "id": "prosecutor-rules",
+      "short": "Регламент",
+      "title": "Процедурный регламент прокуратуры о заявлениях",
+      "aliases": [],
+      "kind": "charter",
+      "category": "charters",
+      "unit": "point",
+      "source": {
+        "checkedAt": "2026-12-02T01:05:43.166Z",
+        "contentHash": "0a67562bc9bd5a530acdf1a96a495e596be219dc073e304d8a935a5abb206d14",
+        "thread": 29794,
+        "url": "https://forum.russia.online/threads/protsedurnyi-reglament-prokuratury-ro.29794/",
+        "posted": "2026-09-27T20:46:58+03:00",
+        "lastEdited": "2026-09-27T20:46:58+03:00",
+        "snapshotAt": "2026-12-02"
+      },
+      "chapters": [
+        {
+          "number": "1",
+          "title": "ОБЩИЕ ПОЛОЖЕНИЯ",
+          "kind": "section",
+          "preface": []
+        },
+        {
+          "number": "2",
+          "title": "ПОДАЧА ЗАЯВЛЕНИЯ",
+          "kind": "section",
+          "preface": []
+        },
+        {
+          "number": "3",
+          "title": "ПРЕДВАРИТЕЛЬНОЕ ИЗУЧЕНИЕ ЗАЯВЛЕНИЯ",
+          "kind": "section",
+          "preface": []
+        },
+        {
+          "number": "4",
+          "title": "РЕШЕНИЯ, ПРИНИМАЕМЫЕ ПО ЗАЯВЛЕНИЮ",
+          "kind": "section",
+          "preface": []
+        },
+        {
+          "number": "5",
+          "title": "ОТКАЗ В РАССМОТРЕНИИ ЗАЯВЛЕНИЯ",
+          "kind": "section",
+          "preface": []
+        },
+        {
+          "number": "6",
+          "title": "ПЕРЕАДРЕСАЦИЯ ЗАЯВЛЕНИЯ",
+          "kind": "section",
+          "preface": []
+        },
+        {
+          "number": "7",
+          "title": "РАССМОТРЕНИЕ ЗАЯВЛЕНИЯ ПО СУЩЕСТВУ И ВЫНЕСЕНИЕ РЕШЕНИЯ",
+          "kind": "section",
+          "preface": []
+        },
+        {
+          "number": "8",
+          "title": "ПРЕКРАЩЕНИЕ ПРОИЗВОДСТВА ПО ЗАЯВЛЕНИЮ",
+          "kind": "section",
+          "preface": []
+        },
+        {
+          "number": "9",
+          "title": "ОБЖАЛОВАНИЕ РЕШЕНИЙ ПО ЗАЯВЛЕНИЯМ",
+          "kind": "section",
+          "preface": []
+        },
+        {
+          "number": "10",
+          "title": "ЗАКЛЮЧИТЕЛЬНЫЕ ПОЛОЖЕНИЯ",
+          "kind": "section",
+          "preface": []
+        }
+      ],
+      "articles": [
+        {
+          "id": "prosecutor-rules-1-1.1",
+          "number": "1.1",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Предмет регулирования",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-1-1.1.1",
+          "number": "1.1.1",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Настоящий Регламент определяет единый порядок:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "подачи заявлений в Прокуратуру РО;"
+                },
+                {
+                  "marker": "б",
+                  "text": "регистрации заявлений;"
+                },
+                {
+                  "marker": "в",
+                  "text": "предварительного изучения заявлений;"
+                },
+                {
+                  "marker": "г",
+                  "text": "принятия заявлений к рассмотрению;"
+                },
+                {
+                  "marker": "д",
+                  "text": "отказа в рассмотрении заявления;"
+                },
+                {
+                  "marker": "е",
+                  "text": "переадресации заявлений по компетенции;"
+                },
+                {
+                  "marker": "ж",
+                  "text": "прекращения производства по заявлениям в Прокуратуру РО;"
+                },
+                {
+                  "marker": "з",
+                  "text": "обжалования решений, принятых по заявлениям."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-1-1.1.2",
+          "number": "1.1.2",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Настоящий Регламент обязателен для исполнения всеми сотрудниками Прокуратуры РО.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-1-1.2",
+          "number": "1.2",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Цели Регламента",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-1-1.2.1",
+          "number": "1.2.1",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Целями настоящего Регламента являются:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "обеспечение законного и единообразного порядка рассмотрения заявлений;"
+                },
+                {
+                  "marker": "б",
+                  "text": "исключение произвольного, устного либо немотивированного отказа;"
+                },
+                {
+                  "marker": "в",
+                  "text": "снижение необоснованной нагрузки на Прокуратуру РО;"
+                },
+                {
+                  "marker": "г",
+                  "text": "обеспечение права граждан на подачу заявления и последующее обжалование принятых решений;"
+                },
+                {
+                  "marker": "д",
+                  "text": "обеспечение разумного баланса между прокурорским надзором и самостоятельностью иных государственных органов."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-1-1.3",
+          "number": "1.3",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Правовая основа Регламента",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-1-1.3.1",
+          "number": "1.3.1",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Настоящий Регламент принят во исполнение Конституции РО, Федерального закона «О Прокуратуре РО» и иных нормативных правовых актов РО.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-1-1.4",
+          "number": "1.4",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Основные принципы рассмотрения заявлений",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-1-1.4.1",
+          "number": "1.4.1",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Рассмотрение заявлений осуществляется на принципах:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "законности;"
+                },
+                {
+                  "marker": "б",
+                  "text": "равенства заявителей;"
+                },
+                {
+                  "marker": "в",
+                  "text": "уважения прав и свобод человека и гражданина;"
+                },
+                {
+                  "marker": "г",
+                  "text": "оперативности;"
+                },
+                {
+                  "marker": "д",
+                  "text": "недопустимости произвольного отказа;"
+                },
+                {
+                  "marker": "е",
+                  "text": "мотивированности решений;"
+                },
+                {
+                  "marker": "ж",
+                  "text": "объективности и беспристрастности;"
+                },
+                {
+                  "marker": "з",
+                  "text": "разумности сроков;"
+                },
+                {
+                  "marker": "и",
+                  "text": "оценки предоставленных доказательств."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-1-1.5",
+          "number": "1.5",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Виды заявлений",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-1-1.5.1",
+          "number": "1.5.1",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Для целей настоящего Регламента заявлениями признаются:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "заявление о нарушении законодательства, совершенном гражданским лицом;"
+                },
+                {
+                  "marker": "б",
+                  "text": "заявление о нарушении законодательства, совершенном должностным лицом при исполнении либо в связи с исполнением служебных обязанностей;"
+                },
+                {
+                  "marker": "в",
+                  "text": "заявление о нарушении законодательства, совершенном должностным лицом вне исполнения служебных обязанностей;"
+                },
+                {
+                  "marker": "г",
+                  "text": "заявление о преступлении, совершенном гражданским лицом, если предполагаемый состав преступления не отнесен законом к подследственности Следственного комитета РО или Федеральной службы безопасности;"
+                },
+                {
+                  "marker": "д",
+                  "text": "заявление о преступлении, совершенном должностным лицом при исполнении либо в связи с исполнением служебных обязанностей, если предполагаемый состав преступления не отнесен законом к подследственности Следственного комитета РО или Федеральной службы безопасности;"
+                },
+                {
+                  "marker": "е",
+                  "text": "заявление о преступлении, совершенном должностным лицом вне исполнения служебных обязанностей, если предполагаемый состав преступления не отнесен законом к подследственности Следственного комитета РО или Федеральной службы безопасности;"
+                },
+                {
+                  "marker": "ж",
+                  "text": "заявление об обжаловании решения (или иного акта) должностного лица;"
+                },
+                {
+                  "marker": "з",
+                  "text": "заявление об обжаловании действия (бездействия) должностного лица;"
+                },
+                {
+                  "marker": "и",
+                  "text": "заявление о нарушении прав и законных интересов гражданина государственным органом или должностным лицом;"
+                },
+                {
+                  "marker": "к",
+                  "text": "заявление о нарушении законодательства при задержании государственного служащего;"
+                },
+                {
+                  "marker": "л",
+                  "text": "заявление о незаконности объявления или поддержания розыска."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-2-2.1",
+          "number": "2.1",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "Обязательная форма заявления",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-2-2.1.1",
+          "number": "2.1.1",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "Заявление, подаваемое в Прокуратуру РО, должно составляться по установленной форме. Наименование заявление должно быть, как - [Обращение в прокуратуру №]",
+              "points": []
+            }
+          ],
+          "notes": [
+            {
+              "label": "Наказание",
+              "text": "Номерок порядковый и зависит от предыдущего поданного."
+            }
+          ]
+        },
+        {
+          "id": "prosecutor-rules-2-2.1.2",
+          "number": "2.1.2",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "Текст заявления должен составляться по следующей форме:",
+              "points": []
+            },
+            {
+              "text": "От: гражданина [Фамилия Имя Отчество]",
+              "points": []
+            },
+            {
+              "text": "В: Прокуратуру РО",
+              "points": []
+            },
+            {
+              "text": "1. Данные о заявителе: [Ваше Фамилия Имя Отчество; Номер, дата выдачи, орган, кем был выдан паспорт]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-2-1.1",
+          "number": "1.1",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "Данные о представителе заявителя: [Фамилия Имя Отчество; дата выдачи, орган, кем был выдан паспорт; при наличии представителя]",
+              "points": []
+            },
+            {
+              "text": "2. Предмет заявления: [точное наименование категории заявления в соответствии с частью 1 статьи 5 настоящего регламента]",
+              "points": []
+            },
+            {
+              "text": "3. Сведения о нарушителе: [ФИО; Номер идентификационного знака; Организация; Должность]",
+              "points": []
+            },
+            {
+              "text": "4. Дата и время события: [ХХ.ХХ.ХХ ХХ:ХХ]",
+              "points": []
+            },
+            {
+              "text": "5. Подробное описание ситуации: [Описать все, что происходило]",
+              "points": []
+            },
+            {
+              "text": "Настоящим заверяю, что все показания, пояснения и документация являются подлинными.",
+              "points": []
+            },
+            {
+              "text": "К заявлению прилагаю:",
+              "points": []
+            },
+            {
+              "text": "6. Ксерокопия идентификационной карты или других документов, удостоверяющих личность заявителя: [Гиперссылка]",
+              "points": []
+            },
+            {
+              "text": "7. Электронную почту и номер телефона: [***@ds.com, номер телефона]",
+              "points": []
+            },
+            {
+              "text": "8. Доказательства правонарушения: [Гиперссылка]",
+              "points": []
+            },
+            {
+              "text": "9. Копия договора о представлении интересов: [Гиперссылка; При наличии защитника]",
+              "points": []
+            },
+            {
+              "text": "10. Документ, подтверждающий полномочия представителя: [Гиперссылка; При наличии защитника]",
+              "points": []
+            },
+            {
+              "text": "Дата подачи заявления: ХХ.ХХ.ХХ",
+              "points": []
+            },
+            {
+              "text": "Подпись и расшифровка заявителя: _______ [Инициалы]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-2-2.1.3",
+          "number": "2.1.3",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "Заявление должно быть составлено исключительно по форме, не допускается изменение/дополнение формы. Заявление должно быть подано строго по представленному в пункте 2.1.2 шаблону.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-2-2.2",
+          "number": "2.2",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "Обязательные сведения в заявлении",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-2-2.2.1",
+          "number": "2.2.1",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "Заявление должно содержать сведения, достаточные для установления:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "личности заявителя;"
+                },
+                {
+                  "marker": "б",
+                  "text": "предмета заявления;"
+                },
+                {
+                  "marker": "в",
+                  "text": "обстоятельств, на которые ссылается заявитель;"
+                },
+                {
+                  "marker": "г",
+                  "text": "лица, органа либо должностного лица, действия, бездействие либо решения которых обжалуются;"
+                },
+                {
+                  "marker": "д",
+                  "text": "события, которое, по мнению заявителя, содержит признаки преступления либо иного нарушения закона."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-2-2.2.2",
+          "number": "2.2.2",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "В заявлении обязательно указываются:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "имя и фамилия заявителя;"
+                },
+                {
+                  "marker": "б",
+                  "text": "номер документа, удостоверяющего личность с приложенной копией;"
+                },
+                {
+                  "marker": "в",
+                  "text": "адрес электронной почты и номер телефона;"
+                },
+                {
+                  "marker": "г",
+                  "text": "описание спорной ситуации либо события;"
+                },
+                {
+                  "marker": "д",
+                  "text": "дата и время события либо период, когда оно произошло;"
+                },
+                {
+                  "marker": "е",
+                  "text": "данные о лице либо органе, действия которого обжалуются, либо данные о лице, в отношении которого подается заявление;"
+                },
+                {
+                  "marker": "ж",
+                  "text": "подпись заявителя;"
+                },
+                {
+                  "marker": "з",
+                  "text": "доказательства;"
+                },
+                {
+                  "marker": "и",
+                  "text": "при наличии представителя его ФИО, номер документа, удостоверяющего его личность, а также копия договора о представлении интересов;"
+                },
+                {
+                  "marker": "к",
+                  "text": "предмет заявления. Заявитель обязан указать одну из формулировок, предусмотренных частью 1 статьи 5 настоящего регламента."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-2-2.3",
+          "number": "2.3",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "Заявление через представителя",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-2-2.3.1",
+          "number": "2.3.1",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "Заявление может быть подано представителем заявителя при наличии надлежащих полномочий.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-2-2.3.2",
+          "number": "2.3.2",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "Если заявление подается представителем, помимо сведений о заявителе указываются сведения о представителе.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-2-2.3.3",
+          "number": "2.3.3",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "К заявлению представителя прилагается документ, подтверждающий его полномочия.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-2-2.3.4",
+          "number": "2.3.4",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "Если заявление подается адвокатом либо иным представителем по договору, к заявлению может быть приложена копия договора о представлении интересов.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-2-2.4",
+          "number": "2.4",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "Приложения к заявлению",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-2-2.4.1",
+          "number": "2.4.1",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "К заявлению прилагаются доказательства, документы и иные материалы, на которые ссылается заявитель.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-2-2.4.2",
+          "number": "2.4.2",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "Такими материалами могут быть:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "фото- и видеоматериалы;"
+                },
+                {
+                  "marker": "б",
+                  "text": "аудиозаписи;"
+                },
+                {
+                  "marker": "в",
+                  "text": "служебные документы;"
+                },
+                {
+                  "marker": "г",
+                  "text": "выписки, переписка, протоколы, акты;"
+                },
+                {
+                  "marker": "д",
+                  "text": "иные сведения, имеющие значение для заявления."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-2-2.4.3",
+          "number": "2.4.3",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "Если видеоматериал длится более двух минут, заявитель обязан указать тайм-коды ключевых эпизодов.",
+              "points": []
+            }
+          ],
+          "notes": [
+            {
+              "label": "Примечание",
+              "text": "тайм-коды подлежат составлению в отношении каждого эпизода, упомянутого заявителем в описательной части заявления и обладающего, по оценке заявителя, фактической значимостью для установления обстоятельств дела."
+            }
+          ]
+        },
+        {
+          "id": "prosecutor-rules-2-2.4.4",
+          "number": "2.4.4",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "Заявление рассматривается исключительно на основании материалов, приложенных заявителем. Прокуратура не проводит самостоятельного расследования, процессуальных действий, направленных на восполнение недостатков представленных заявителем доказательств, и не вызывает свидетелей, за исключением случаев, когда это необходимо для проверки доводов заявителя и не требует проведения следственных действий, отнесенных к компетенции иных органов.",
+              "points": []
+            }
+          ],
+          "notes": [
+            {
+              "label": "Примечание",
+              "text": "в порядке отступления от пункта 2.4.4 Прокуратура оставляет за собой право на проведение дополнительных проверочных действий в пределах своей компетенции. При этом реализация данного права ставится в зависимость исключительно от внутреннего усмотрения Прокуратуры, не обусловлена волеизъявлением заявителя и не влечет возникновения у заявителя права требовать их производства."
+            }
+          ]
+        },
+        {
+          "id": "prosecutor-rules-3-3.1",
+          "number": "3.1",
+          "title": "",
+          "chapter": "3",
+          "parts": [
+            {
+              "text": "Предварительное изучение заявления",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-3-3.1.1",
+          "number": "3.1.1",
+          "title": "",
+          "chapter": "3",
+          "parts": [
+            {
+              "text": "После регистрации заявление подлежит предварительному изучению уполномоченным прокурором.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-3-3.1.2",
+          "number": "3.1.2",
+          "title": "",
+          "chapter": "3",
+          "parts": [
+            {
+              "text": "При предварительном изучении устанавливается:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "возможно ли установить заявителя;"
+                },
+                {
+                  "marker": "б",
+                  "text": "соответствует ли заявление обязательной форме;"
+                },
+                {
+                  "marker": "в",
+                  "text": "возможно ли установить предмет заявления;"
+                },
+                {
+                  "marker": "г",
+                  "text": "содержит ли заявление сведения о возможном нарушении закона;"
+                },
+                {
+                  "marker": "д",
+                  "text": "относится ли заявление к компетенции Прокуратуры;"
+                },
+                {
+                  "marker": "ж",
+                  "text": "имеются ли основания для отказа;"
+                },
+                {
+                  "marker": "з",
+                  "text": "имеются ли основания для переадресации;"
+                },
+                {
+                  "marker": "и",
+                  "text": "имеются ли основания для прекращения производства;"
+                },
+                {
+                  "marker": "к",
+                  "text": "имеются ли основания для проведения прокурорской проверки;"
+                },
+                {
+                  "marker": "л",
+                  "text": "имеются ли основания для передачи материалов по подследственности."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-3-3.2",
+          "number": "3.2",
+          "title": "",
+          "chapter": "3",
+          "parts": [
+            {
+              "text": "Срок рассмотрения заявления",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-3-3.2.1",
+          "number": "3.2.1",
+          "title": "",
+          "chapter": "3",
+          "parts": [
+            {
+              "text": "Срок первичного рассмотрения заявления или жалобы (принятие к производству или отказ) – не более 24 часов, иногда возможны исключения.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-3-3.2.2",
+          "number": "3.2.2",
+          "title": "",
+          "chapter": "3",
+          "parts": [
+            {
+              "text": "Срок полного рассмотрения по существу (принятие итогового решения) – не более 72 часов, если сложность дела не требует большего времени (с разрешения руководства).",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-3-3.2.3",
+          "number": "3.2.3",
+          "title": "",
+          "chapter": "3",
+          "parts": [
+            {
+              "text": "При проведении прокурорской проверки срок может быть продлен до 7 календарных дней с указанием причины.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-3-3.2.4",
+          "number": "3.2.4",
+          "title": "",
+          "chapter": "3",
+          "parts": [
+            {
+              "text": "О продлении срока заявитель должен быть уведомлен письменно с указанием причины.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-4-4.1",
+          "number": "4.1",
+          "title": "",
+          "chapter": "4",
+          "parts": [
+            {
+              "text": "Виды решений",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-4-4.1.1",
+          "number": "4.1.1",
+          "title": "",
+          "chapter": "4",
+          "parts": [
+            {
+              "text": "По результатам предварительного изучения и рассмотрения заявления принимаются следующие решения:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "о принятии заявления к рассмотрению;"
+                },
+                {
+                  "marker": "б",
+                  "text": "об отказе в рассмотрении заявления;"
+                },
+                {
+                  "marker": "в",
+                  "text": "о переадресации заявления по компетенции;"
+                },
+                {
+                  "marker": "г",
+                  "text": "о прекращении производства по заявлению в Прокуратуру РО;"
+                },
+                {
+                  "marker": "д",
+                  "text": "о проведении прокурорской проверки;"
+                },
+                {
+                  "marker": "е",
+                  "text": "о передаче материалов по подследственности."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-4-4.2",
+          "number": "4.2",
+          "title": "",
+          "chapter": "4",
+          "parts": [
+            {
+              "text": "Принятие заявления к рассмотрению",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-4-4.2.1",
+          "number": "4.2.1",
+          "title": "",
+          "chapter": "4",
+          "parts": [
+            {
+              "text": "Заявление принимается к рассмотрению, если:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "из него возможно установить заявителя;"
+                },
+                {
+                  "marker": "б",
+                  "text": "из него возможно установить предмет заявления;"
+                },
+                {
+                  "marker": "в",
+                  "text": "из него возможно установить существо доводов заявителя;"
+                },
+                {
+                  "marker": "г",
+                  "text": "оно относится к компетенции Прокуратуры;"
+                },
+                {
+                  "marker": "д",
+                  "text": "отсутствуют основания для отказа, переадресации или прекращения производства."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-4-4.2.2",
+          "number": "4.2.2",
+          "title": "",
+          "chapter": "4",
+          "parts": [
+            {
+              "text": "Заявление может быть принято к рассмотрению как:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "заявление о нарушении законодательства, совершенном гражданским лицом;"
+                },
+                {
+                  "marker": "б",
+                  "text": "заявление о нарушении законодательства, совершенном должностным лицом при исполнении либо в связи с исполнением служебных обязанностей;"
+                },
+                {
+                  "marker": "в",
+                  "text": "заявление о нарушении законодательства, совершенном должностным лицом вне исполнения служебных обязанностей;"
+                },
+                {
+                  "marker": "г",
+                  "text": "заявление о преступлении, совершенном гражданским лицом, если предполагаемый состав преступления не отнесен законом к подследственности Следственного комитета РО или Федеральной службы безопасности;"
+                },
+                {
+                  "marker": "д",
+                  "text": "заявление о преступлении, совершенном должностным лицом при исполнении либо в связи с исполнением служебных обязанностей, если предполагаемый состав преступления не отнесен законом к подследственности Следственного комитета РО или Федеральной службы безопасности;"
+                },
+                {
+                  "marker": "е",
+                  "text": "заявление о преступлении, совершенном должностным лицом вне исполнения служебных обязанностей, если предполагаемый состав преступления не отнесен законом к подследственности Следственного комитета РО или Федеральной службы безопасности;"
+                },
+                {
+                  "marker": "ж",
+                  "text": "заявление об обжаловании решения (или иного акта) должностного лица;"
+                },
+                {
+                  "marker": "з",
+                  "text": "заявление об обжаловании действия (бездействия) должностного лица;"
+                },
+                {
+                  "marker": "и",
+                  "text": "заявление о нарушении прав и законных интересов гражданина государственным органом или должностным лицом;"
+                },
+                {
+                  "marker": "к",
+                  "text": "заявление о нарушении законодательства при задержании государственного служащего;"
+                },
+                {
+                  "marker": "л",
+                  "text": "заявление о незаконности объявления или поддержания розыска."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-5-5.1",
+          "number": "5.1",
+          "title": "",
+          "chapter": "5",
+          "parts": [
+            {
+              "text": "Общие основания отказа",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-5-5.1.1",
+          "number": "5.1.1",
+          "title": "",
+          "chapter": "5",
+          "parts": [
+            {
+              "text": "В рассмотрении заявления может быть отказано только по основаниям, предусмотренным настоящим Регламентом, Федеральным законом «О Прокуратуре РО» и иными нормативными правовыми актами РО.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-5-5.2",
+          "number": "5.2",
+          "title": "",
+          "chapter": "5",
+          "parts": [
+            {
+              "text": "Конкретные основания отказа",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-5-5.2.1",
+          "number": "5.2.1",
+          "title": "",
+          "chapter": "5",
+          "parts": [
+            {
+              "text": "В рассмотрении заявления может быть отказано, если:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "невозможно установить личность заявителя либо отсутствует копия документа, удостоверяющего личность заявителя;"
+                },
+                {
+                  "marker": "б",
+                  "text": "отсутствует адрес электронной почты и/или номер телефона заявителя;"
+                },
+                {
+                  "marker": "в",
+                  "text": "отсутствует подпись заявителя и/или расшифровка подписи заявителя;"
+                },
+                {
+                  "marker": "г",
+                  "text": "заявление составлено не по установленной форме;"
+                },
+                {
+                  "marker": "д",
+                  "text": "заявление не содержит предмета заявления, либо предмет заявления не соответствует видам заявлений, предусмотренным частью 1 статьи 5 настоящего Регламента;"
+                },
+                {
+                  "marker": "е",
+                  "text": "указанный предмет заявления не соответствует описываемым в заявлении событиям;"
+                },
+                {
+                  "marker": "е",
+                  "text": "изложенные обстоятельства не позволяют установить существо предмета заявления;"
+                },
+                {
+                  "marker": "ж",
+                  "text": "заявление не содержит сведений об обстоятельствах, на которые ссылается заявитель;"
+                },
+                {
+                  "marker": "з",
+                  "text": "отсутствуют сведения о лице, органе либо организации, действия (бездействие) или решения которых обжалуются либо в отношении которых подано заявление;"
+                },
+                {
+                  "marker": "и",
+                  "text": "отсутствуют сведения о месте, времени, дате события;"
+                },
+                {
+                  "marker": "й",
+                  "text": "отсутствует описание события, на которое ссылается заявитель;"
+                },
+                {
+                  "marker": "к",
+                  "text": "заявление не содержит доказательств;"
+                },
+                {
+                  "marker": "л",
+                  "text": "отсутствуют гиперссылки на доказательства, указанные в заявлении;"
+                },
+                {
+                  "marker": "м",
+                  "text": "при приложении видеоматериала продолжительностью более двух минут отсутствуют тайм-коды ключевых эпизодов;"
+                },
+                {
+                  "marker": "н",
+                  "text": "приложенные доказательства имеют повреждения, препятствующие их исследованию;"
+                },
+                {
+                  "marker": "о",
+                  "text": "приложенные видеоматериалы не содержат звука либо изображение не позволяет установить обстоятельства, на которые ссылается заявитель;"
+                },
+                {
+                  "marker": "п",
+                  "text": "приложенные доказательства невозможно открыть либо воспроизвести;"
+                },
+                {
+                  "marker": "р",
+                  "text": "приложенные материалы содержат признаки монтажа, редактирования либо иного вмешательства, исключающие возможность признания их достоверными;"
+                },
+                {
+                  "marker": "с",
+                  "text": "заявление подано представителем без приложения документа, подтверждающего его полномочия, либо без приложения договора;"
+                },
+                {
+                  "marker": "т",
+                  "text": "текст заявления не позволяет установить логическую связь между изложенными обстоятельствами и требованиями заявителя;"
+                },
+                {
+                  "marker": "у",
+                  "text": "заявление содержит оскорбительные, нецензурные, угрожающие выражения либо иные формы недопустимого изложения;"
+                },
+                {
+                  "marker": "ф",
+                  "text": "заявление содержит бессмысленный, несвязный либо фиктивный текст;"
+                },
+                {
+                  "marker": "х",
+                  "text": "заявление подано по вопросу, не относящемуся к компетенции Прокуратуры, и не подлежит переадресации;"
+                },
+                {
+                  "marker": "ц",
+                  "text": "по тому же предмету, между теми же лицами и по тем же обстоятельствам ранее принято решение Прокуратуры либо имеется вступившее в законную силу судебное решение;"
+                },
+                {
+                  "marker": "ч",
+                  "text": "заявление является повторным и не содержит новых обстоятельств либо новых доказательств;"
+                },
+                {
+                  "marker": "ш",
+                  "text": "заявление подано с очевидным злоупотреблением правом на заявление;"
+                },
+                {
+                  "marker": "щ",
+                  "text": "заявление содержит заведомо ложные сведения либо подложные документы;"
+                },
+                {
+                  "marker": "ъ",
+                  "text": "после подачи заявления заявителем были внесены изменения в его содержание;"
+                },
+                {
+                  "marker": "ы",
+                  "text": "заявление подано за пределами установленного срока подачи заявления;"
+                },
+                {
+                  "marker": "ь",
+                  "text": "заявление основано исключительно на предположениях, мнениях либо неподтвержденных слухах и не содержит каких-либо объективных сведений;"
+                },
+                {
+                  "marker": "э",
+                  "text": "заявление подано лицом, действующим от имени другого лица, без подтверждения соответствующих полномочий, либо с нарушением требований к оформлению таких полномочий, либо заявление подано повторно до принятия решения по ранее зарегистрированному заявлению с тем же предметом и по тем же обстоятельствам;"
+                },
+                {
+                  "marker": "ю",
+                  "text": "заявление содержит орфографические, пунктуационные либо стилистические ошибки, которые препятствуют пониманию сути заявления;"
+                },
+                {
+                  "marker": "я",
+                  "text": "имеются иные основания, прямо предусмотренные законодательством РО либо настоящим Регламентом, а также иные обстоятельства при достаточной мотивировке."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-5-5.2.2",
+          "number": "5.2.2",
+          "title": "",
+          "chapter": "5",
+          "parts": [
+            {
+              "text": "Заявление может быть отклонено также в случаях, когда из его содержания невозможно установить:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "в чем именно, по мнению заявителя, заключается нарушение закона;"
+                },
+                {
+                  "marker": "б",
+                  "text": "в чем именно усматриваются признаки преступления;"
+                },
+                {
+                  "marker": "в",
+                  "text": "какое решение или акт подлежат обжалованию;"
+                },
+                {
+                  "marker": "г",
+                  "text": "какие права и законные интересы заявителя нарушены."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-5-5.3",
+          "number": "5.3",
+          "title": "",
+          "chapter": "5",
+          "parts": [
+            {
+              "text": "Что не является самостоятельным основанием отказа",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-5-5.3.1",
+          "number": "5.3.1",
+          "title": "",
+          "chapter": "5",
+          "parts": [
+            {
+              "text": "Не являются самостоятельными основаниями отказа:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "отсутствие точной юридической квалификации;"
+                },
+                {
+                  "marker": "б",
+                  "text": "отсутствие ссылки на конкретную норму закона;"
+                },
+                {
+                  "marker": "в",
+                  "text": "отдельные орфографические, пунктуационные либо стилистические ошибки, если они не препятствуют пониманию сути заявления;"
+                },
+                {
+                  "marker": "г",
+                  "text": "бытовой, а не юридический стиль изложения."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-6-6.1",
+          "number": "6.1",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Общие основания переадресации",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-6-6.1.1",
+          "number": "6.1.1",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Заявление подлежит переадресации по компетенции, если его первичное разрешение отнесено к компетенции иного органа либо подразделения.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-6-6.1.2",
+          "number": "6.1.2",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Переадресация применяется в целях снижения необоснованной нагрузки на Прокуратуру и соблюдения распределения полномочий между государственными органами.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-6-6.1.3",
+          "number": "6.1.3",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Переадресация заявления допускается в случаях, когда его рассмотрение по существу требует проведения первичной проверки, следствия, дисциплинарного производства, оперативно-розыскных мероприятий, проверки сообщения о преступлении либо иного разбирательства, отнесенного к компетенции соответствующего уполномоченного органа или подразделения.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-6-6.2",
+          "number": "6.2",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Переадресация заявления на сотрудника государственного органа",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-6-6.2.1",
+          "number": "6.2.1",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Если заявление подано против сотрудника государственного органа, Прокуратура вправе направить его:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "в следственное подразделение соответствующего государственного органа;"
+                },
+                {
+                  "marker": "б",
+                  "text": "в дисциплинарное подразделение соответствующего государственного органа;"
+                },
+                {
+                  "marker": "в",
+                  "text": "в Федеральную службу безопасности РО;"
+                },
+                {
+                  "marker": "г",
+                  "text": "в Следственный комитет РО, если предполагаемый состав преступления отнесен законом к его подследственности."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-6-6.2.2",
+          "number": "6.2.2",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Такая переадресация допускается, если заявление по своему существу относится к:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "служебной проверке;"
+                },
+                {
+                  "marker": "б",
+                  "text": "внутреннему следствию;"
+                },
+                {
+                  "marker": "в",
+                  "text": "дисциплинарному производству;"
+                },
+                {
+                  "marker": "г",
+                  "text": "проверке сообщения о преступлении либо уголовному производству, отнесенным к компетенции следственного подразделения соответствующего государственного органа;"
+                },
+                {
+                  "marker": "д",
+                  "text": "должностным преступлениям, нарушением кодекса Этики, преступлениям, совершенным сотрудниками государственных структур;"
+                },
+                {
+                  "marker": "е",
+                  "text": "оперативно-розыскным мероприятиям и расследованиям, отнесенным к компетенции Федеральной службы безопасности РО;"
+                },
+                {
+                  "marker": "ж",
+                  "text": "надзору за государственными структурами;"
+                },
+                {
+                  "marker": "з",
+                  "text": "проведению мероприятий по обеспечению исполнения законодательства сотрудниками государственных структур;"
+                },
+                {
+                  "marker": "и",
+                  "text": "иной внутренней компетенции государственного органа, осуществляемой его следственным либо дисциплинарным подразделением."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-6-6.3",
+          "number": "6.3",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Ограничения переадресации",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-6-6.3.1",
+          "number": "6.3.1",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Переадресация не допускается непосредственно лицу, действия, бездействие либо решения которых обжалуются.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-6-6.3.2",
+          "number": "6.3.2",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Переадресация не допускается в такое подразделение, которое находится под непосредственным процессуальным либо административным контролем обжалуемого лица, если это делает рассмотрение заявления явно необъективным.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-6-6.3.3",
+          "number": "6.3.3",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Переадресация в следственное подразделение, дисциплинарное подразделение либо в Федеральную службу безопасности РО допускается только при наличии у соответствующего подразделения полномочий на самостоятельное проведение проверки, расследования, оперативно-розыскных мероприятий либо производства.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-6-6.3.4",
+          "number": "6.3.4",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Переадресация заявления в Следственный комитет РО допускается только в случаях, прямо предусмотренных законом, когда предполагаемый состав преступления отнесен к подследственности Следственного комитета РО.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-6-6.4",
+          "number": "6.4",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Правовые последствия переадресации",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-6-6.4.1",
+          "number": "6.4.1",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "С момента принятия решения о переадресации заявления производство по нему в Прокуратуре прекращается, за исключением случаев, когда Генеральный прокурор РО и/или его заместитель определят иное.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-6-6.4.2",
+          "number": "6.4.2",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Переадресация заявления не приравнивается к его рассмотрению Прокуратурой по существу.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-6-6.4.3",
+          "number": "6.4.3",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "После переадресации заявления дальнейшее его рассмотрение осуществляется тем органом или подразделением, которому оно направлено.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-6-6.4.4",
+          "number": "6.4.4",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Прокуратура не несет ответственности за действия (бездействие) либо принятое решение органа или подразделения, в адрес которого заявление переадресовано.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-6-6.4.5",
+          "number": "6.4.5",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Переадресация заявления не лишает заявителя права на последующее обжалование действий (бездействия) или принятого решения органа или подразделения, в которое заявление было направлено.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-7-7.1",
+          "number": "7.1",
+          "title": "",
+          "chapter": "7",
+          "parts": [
+            {
+              "text": "Порядок рассмотрения",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-7-7.1.1",
+          "number": "7.1.1",
+          "title": "",
+          "chapter": "7",
+          "parts": [
+            {
+              "text": "Рассмотрение заявления по существу осуществляется уполномоченным прокурором.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-7-7.1.2",
+          "number": "7.1.2",
+          "title": "",
+          "chapter": "7",
+          "parts": [
+            {
+              "text": "В ходе рассмотрения прокурор:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "изучает предоставленные заявителем доказательства;"
+                },
+                {
+                  "marker": "б",
+                  "text": "оценивает их достаточность, относимость и достоверность;"
+                },
+                {
+                  "marker": "в",
+                  "text": "проверяет, подтверждают ли доказательства наличие признаков нарушения законодательства;"
+                },
+                {
+                  "marker": "г",
+                  "text": "при необходимости проводит прокурорскую проверку в пределах своей компетенции;"
+                },
+                {
+                  "marker": "д",
+                  "text": "истребует документы и сведения, получает объяснения;"
+                },
+                {
+                  "marker": "е",
+                  "text": "принимает предусмотренные законом меры реагирования."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-7-7.1.3",
+          "number": "7.1.3",
+          "title": "",
+          "chapter": "7",
+          "parts": [
+            {
+              "text": "Прокурор не вправе:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "подменять суд по вопросам, отнесенным к исключительной компетенции суда;"
+                },
+                {
+                  "marker": "б",
+                  "text": "осуществлять предварительное расследование по уголовным делам, отнесенным к подследственности Следственного комитета РО или Федеральной службы безопасности;"
+                },
+                {
+                  "marker": "в",
+                  "text": "восполнять пробелы в доказательствах заявителя за пределами своей компетенции."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-7-7.2",
+          "number": "7.2",
+          "title": "",
+          "chapter": "7",
+          "parts": [
+            {
+              "text": "Виды итоговых решений",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-7-7.2.1",
+          "number": "7.2.1",
+          "title": "",
+          "chapter": "7",
+          "parts": [
+            {
+              "text": "По итогам рассмотрения заявления выносится одно из следующих решений:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "об удовлетворении заявления - если предоставленные заявителем доказательства подтверждают нарушение законодательства и прокурор принимает меры реагирования в пределах своей компетенции;"
+                },
+                {
+                  "marker": "б",
+                  "text": "об отказе в удовлетворении заявления - если предоставленные доказательства недостаточны, не подтверждают нарушение либо не позволяют установить его наличие;"
+                },
+                {
+                  "marker": "в",
+                  "text": "о направлении материалов по подследственности - если предполагаемый состав преступления отнесен к подследственности Следственного комитета РО или Федеральной службы безопасности;"
+                },
+                {
+                  "marker": "г",
+                  "text": "о возбуждении производства по делу об административном правонарушении - в случаях, предусмотренных законом;"
+                },
+                {
+                  "marker": "д",
+                  "text": "об обращении в суд - в защиту публичного интереса, прав граждан или неопределенного круга лиц;"
+                },
+                {
+                  "marker": "е",
+                  "text": "о применении иных мер прокурорского реагирования, предусмотренных законом."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-7-7.3",
+          "number": "7.3",
+          "title": "",
+          "chapter": "7",
+          "parts": [
+            {
+              "text": "Ознакомление с решением по ходатайству",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-7-7.3.1",
+          "number": "7.3.1",
+          "title": "",
+          "chapter": "7",
+          "parts": [
+            {
+              "text": "Заявитель вправе подать ходатайство об ознакомлении с итоговым решением.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-7-7.3.2",
+          "number": "7.3.2",
+          "title": "",
+          "chapter": "7",
+          "parts": [
+            {
+              "text": "Ходатайство подается в письменной форме в канцелярию Прокуратуры в течение 7 дней с момента истечения срока рассмотрения заявления (72 часа).",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-7-7.3.3",
+          "number": "7.3.3",
+          "title": "",
+          "chapter": "7",
+          "parts": [
+            {
+              "text": "Ходатайство рассматривается в течение 24 часов с момента его регистрации.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-7-7.3.4",
+          "number": "7.3.4",
+          "title": "",
+          "chapter": "7",
+          "parts": [
+            {
+              "text": "При отсутствии ходатайства заявление считается окончательно закрытым по истечении срока, указанного в пункте 7.3.2 настоящего Регламента.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-8-8.1",
+          "number": "8.1",
+          "title": "",
+          "chapter": "8",
+          "parts": [
+            {
+              "text": "Основания прекращения производства",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-8-8.1.1",
+          "number": "8.1.1",
+          "title": "",
+          "chapter": "8",
+          "parts": [
+            {
+              "text": "Производство по заявлению в Прокуратуре прекращается в случаях:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "переадресации заявления по компетенции;"
+                },
+                {
+                  "marker": "б",
+                  "text": "отзыва заявления заявителем;"
+                },
+                {
+                  "marker": "в",
+                  "text": "утраты предмета заявления;"
+                },
+                {
+                  "marker": "г",
+                  "text": "установления, что заявление не соответствует форме подачи, установленной настоящим Регламентом;"
+                },
+                {
+                  "marker": "д",
+                  "text": "направления материалов по подследственности;"
+                },
+                {
+                  "marker": "е",
+                  "text": "иных случаев, предусмотренных федеральным законом и настоящим Регламентом."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-8-8.2",
+          "number": "8.2",
+          "title": "",
+          "chapter": "8",
+          "parts": [
+            {
+              "text": "Последствия прекращения производства",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-8-8.2.1",
+          "number": "8.2.1",
+          "title": "",
+          "chapter": "8",
+          "parts": [
+            {
+              "text": "Прекращение производства по заявлению в Прокуратуре означает завершение работы по такому заявлению в Прокуратуре.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-8-8.2.2",
+          "number": "8.2.2",
+          "title": "",
+          "chapter": "8",
+          "parts": [
+            {
+              "text": "Прекращение производства не препятствует:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "рассмотрению заявления переадресованным органом или подразделением;"
+                },
+                {
+                  "marker": "б",
+                  "text": "повторному заявлению заявителя при наличии новых обстоятельств;"
+                },
+                {
+                  "marker": "в",
+                  "text": "повторному вмешательству Прокуратуры по решению Генерального прокурора или его заместителя."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-9-9.1",
+          "number": "9.1",
+          "title": "",
+          "chapter": "9",
+          "parts": [
+            {
+              "text": "Право на обжалование",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-9-9.1.1",
+          "number": "9.1.1",
+          "title": "",
+          "chapter": "9",
+          "parts": [
+            {
+              "text": "Решение об отказе в рассмотрении заявления, о переадресации заявления либо о прекращении производства по заявлению может быть обжаловано:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "вышестоящему прокурору;"
+                },
+                {
+                  "marker": "б",
+                  "text": "Генеральному прокурору РО, его заместителям;"
+                },
+                {
+                  "marker": "в",
+                  "text": "в суд в порядке, установленном законодательством РО."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-9-9.2",
+          "number": "9.2",
+          "title": "",
+          "chapter": "9",
+          "parts": [
+            {
+              "text": "Сроки обжалования",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-9-9.2.1",
+          "number": "9.2.1",
+          "title": "",
+          "chapter": "9",
+          "parts": [
+            {
+              "text": "Жалоба на решение по заявлению подается в срок, не превышающий 72 часа.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-10-10.1",
+          "number": "10.1",
+          "title": "",
+          "chapter": "10",
+          "parts": [
+            {
+              "text": "Полномочия Генерального прокурора РО и его заместителей по применению Регламента",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-10-10.1.1",
+          "number": "10.1.1",
+          "title": "",
+          "chapter": "10",
+          "parts": [
+            {
+              "text": "Генеральный прокурор РО и его заместители вправе:",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "давать обязательные разъяснения по применению настоящего Регламента;"
+                },
+                {
+                  "marker": "б",
+                  "text": "вносить в него изменения и дополнения;"
+                },
+                {
+                  "marker": "в",
+                  "text": "утверждать формы уведомлений и иных служебных документов;"
+                },
+                {
+                  "marker": "г",
+                  "text": "определять уполномоченных должностных лиц, рассматривающих заявления;"
+                },
+                {
+                  "marker": "д",
+                  "text": "определять маршрутизацию заявлений внутри Прокуратуры."
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-10-10.2",
+          "number": "10.2",
+          "title": "",
+          "chapter": "10",
+          "parts": [
+            {
+              "text": "Вступление Регламента в силу",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "prosecutor-rules-10-10.2.1",
+          "number": "10.2.1",
+          "title": "",
+          "chapter": "10",
+          "parts": [
+            {
+              "text": "Настоящий Регламент вступает в силу со дня его утверждения Генеральным прокурором РО.",
+              "points": []
+            },
+            {
+              "text": "Составил настоящий регламент",
+              "points": []
+            },
+            {
+              "text": "Первый Заместитель Генерального прокурора Российского округа",
+              "points": []
+            },
+            {
+              "text": "Казначейский Андрей Викторович",
+              "points": []
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "ch-advocates",
+      "short": "Устав",
+      "title": "Устав Коллегии Адвокатов",
+      "aliases": [
+        "уадв"
+      ],
+      "kind": "charter",
+      "category": "charters",
+      "unit": "point",
+      "source": {
+        "checkedAt": "2026-12-02T01:05:43.166Z",
+        "contentHash": "789c3daea570074953148c1dacb79bfc537fea0b73321397bc01244e33fe7624",
+        "thread": 18326,
+        "url": "https://forum.russia.online/threads/ustav-kollegii-advokatov-ro.18326/",
+        "posted": "2026-09-07T17:33:48+03:00",
+        "lastEdited": "2026-09-07T17:33:48+03:00",
+        "snapshotAt": "2026-12-02"
+      },
+      "chapters": [
+        {
+          "number": "1",
+          "title": "Общее положение",
+          "preface": []
+        },
+        {
+          "number": "2",
+          "title": "Структура и ранги Адвокатуры",
+          "preface": []
+        },
+        {
+          "number": "3",
+          "title": "Рабочий день, перерыв и отпуск",
+          "preface": []
+        },
+        {
+          "number": "4",
+          "title": "Общий перечень обязанностей всех сотрудников Коллегии Адвокатов",
+          "preface": []
+        },
+        {
+          "number": "5",
+          "title": "Обязанности и полномочия старшего состава",
+          "preface": []
+        },
+        {
+          "number": "6",
+          "title": "Запреты сотрудников Коллегии Адвокатов",
+          "preface": []
+        },
+        {
+          "number": "7",
+          "title": "Система дисциплинарных наказаний",
+          "preface": []
+        }
+      ],
+      "articles": [
+        {
+          "id": "ch-advocates-1.1",
+          "number": "1.1",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Устав — свод правил, регулирующих организацию и порядок деятельности Коллегии Адвокатов;",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-1.2",
+          "number": "1.2",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Деятельность сотрудника коллегии адвокатов регулируется законами РО и настоящим Уставом;",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-1.3",
+          "number": "1.3",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Устав является общепринятым и обязательным для исполнения всеми сотрудниками коллегии адвокатов;",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-1.4",
+          "number": "1.4",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Уполномоченные сотрудники Правительства штата имеют право отменить любые изменения в Устав;",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-1.5",
+          "number": "1.5",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Изменения в Устав имеет право вносить Глава Коллегии Адвокатов и его Заместители, притом данное действие должно быть одобрено уполномоченными на то сотрудниками Правительства штата;",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-1.6",
+          "number": "1.6",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Настоящий Устав вступает в силу после его подписания Министром Юстиции или его Заместителями;",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-1.7",
+          "number": "1.7",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "За нарушение положений настоящего Устава, к сотруднику могут применяться только дисциплинарные взыскания, предусмотренные пунктами самого Устава;",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-1.8",
+          "number": "1.8",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Виды дисциплинарных взысканий определяются в соответствии с положениями Трудового Кодекса;",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-1.9",
+          "number": "1.9",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Выдача дисциплинарного взыскания возможна только при наличии достаточных доказательств вины сотрудника.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-1.10",
+          "number": "1.10",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Сотрудник, выдавший дисциплинарное взыскание, обязан хранить доказательства вины 72 часа;",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-1.11",
+          "number": "1.11",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Каждый сотрудник беспрекословно обязан знать и соблюдать настоящий Устав, а также положение действующей законодательной базы.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-1.12",
+          "number": "1.12",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "В случае противоречия настоящего Устава с другими законодательными актами, сотрудник обязан руководствоваться нормативным правовым актом высшей юридической силы, в соответствии с иерархией нормативных правовых актов, установленной Конституцией РО.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-1.13",
+          "number": "1.13",
+          "title": "",
+          "chapter": "1",
+          "parts": [
+            {
+              "text": "Глава Коллегии Адвокатов и его Заместители, при исполнении ими служебных обязанностей, вправе отступать от требований любых нормативных документов и устава коллегии адвокатов.",
+              "points": []
+            }
+          ],
+          "notes": [
+            {
+              "label": "Примечание",
+              "text": "Отхождения от пунктов настоящего устава или нормативно-правовых актов департамента, не должны нарушать действующее законодательство РО."
+            }
+          ]
+        },
+        {
+          "id": "ch-advocates-2.1",
+          "number": "2.1",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "Ранги и звания:",
+              "points": []
+            },
+            {
+              "text": "2 порядковый ранг - Младший адвокат;",
+              "points": []
+            },
+            {
+              "text": "5 порядковый ранг - Адвокат;",
+              "points": []
+            },
+            {
+              "text": "9 порядковый ранг - Старший адвокат;",
+              "points": []
+            },
+            {
+              "text": "14 порядковый ранг - Заместитель Главы Коллегии Адвокатов;",
+              "points": []
+            },
+            {
+              "text": "16 порядковый ранг - Глава Коллегии Адвокатов;",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-2.2",
+          "number": "2.2",
+          "title": "",
+          "chapter": "2",
+          "parts": [
+            {
+              "text": "Иерархия департамента:",
+              "points": []
+            },
+            {
+              "text": "Высшим руководством Коллегии Адвокатов признаются исключительно её Глава и его заместители, а также уполномоченные на то, согласно действующему законодательству, сотрудники Правительства.",
+              "points": []
+            },
+            {
+              "text": "Старший состав отдела вправе выдавать дисциплинарные взыскания.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-3.1",
+          "number": "3.1",
+          "title": "",
+          "chapter": "3",
+          "parts": [
+            {
+              "text": "График работы сотрудников Коллегии Адвокатов",
+              "points": [
+                {
+                  "marker": "а",
+                  "text": "ПН - ПТ с 08:00 до 23:00"
+                },
+                {
+                  "marker": "б",
+                  "text": "СБ - ВС с 11:00 до 22:00"
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-3.2",
+          "number": "3.2",
+          "title": "",
+          "chapter": "3",
+          "parts": [
+            {
+              "text": "Каждому сотруднику положен отпуск не более 7 суток в 1 календарный месяц.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-3.3",
+          "number": "3.3",
+          "title": "",
+          "chapter": "3",
+          "parts": [
+            {
+              "text": "Одобрение реализации отпуска устанавливается старшим составом отдела сотрудника и/или высшим руководством Правительства.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-3.4",
+          "number": "3.4",
+          "title": "",
+          "chapter": "3",
+          "parts": [
+            {
+              "text": "В течение рабочего дня каждому сотруднику по его запросу должен быть предоставлен перерыв для отдыха и питания продолжительностью не более двух часов и не менее 60 минут, который в рабочее время не включается, при условии, что работник находился до этого на рабочем месте не менее, чем 2 часа.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-3.4.1",
+          "number": "3.4.1",
+          "title": "",
+          "chapter": "3",
+          "parts": [
+            {
+              "text": "Сотрудники могут быть отозваны с перерыва после соответствующего указания от начальства своего отдела и/или высшего руководства Правительства.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-3.5",
+          "number": "3.5",
+          "title": "",
+          "chapter": "3",
+          "parts": [
+            {
+              "text": "Во время перерыва или отпуска сотрудникам запрещено пользоваться служебным положением. [Строгий выговор]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-4.1",
+          "number": "4.1",
+          "title": "",
+          "chapter": "4",
+          "parts": [
+            {
+              "text": "Сотрудник обязан знать и соблюдать действующее законодательство, Конституцию и нормативно-правовые акты РО. [Строгий выговор]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-4.2",
+          "number": "4.2",
+          "title": "",
+          "chapter": "4",
+          "parts": [
+            {
+              "text": "Сотрудник обязан знать начальство своего отдела, а также высшее руководство Правительства.",
+              "points": []
+            }
+          ],
+          "notes": [
+            {
+              "label": "Примечание",
+              "text": "высшим руководством являются Премьер-Министр, Вице-Премьер-министр, Министр Юстиции и его Заместители. [Устный Выговор]"
+            }
+          ]
+        },
+        {
+          "id": "ch-advocates-4.3",
+          "number": "4.3",
+          "title": "",
+          "chapter": "4",
+          "parts": [
+            {
+              "text": "Сотрудник обязан соблюдать субординацию и проявлять уважение как к своим коллегам, так и к гражданским. [Строгий выговор]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-4.4",
+          "number": "4.4",
+          "title": "",
+          "chapter": "4",
+          "parts": [
+            {
+              "text": "Во время исполнения служебных обязанностей сотрудник обязан ставить интересы граждан превыше личных. [Строгий выговор]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-4.5",
+          "number": "4.5",
+          "title": "",
+          "chapter": "4",
+          "parts": [
+            {
+              "text": "Сотрудник обязан вести видеофиксацию каждого процессуального действия и хранить ее 72 часа после происшествия.",
+              "points": []
+            }
+          ],
+          "notes": [
+            {
+              "label": "Примечание",
+              "text": "при соответствующем запросе сотрудник обязан предоставить видеофиксацию начальству своего отдела, высшему руководству Правительства, а также иным лицам, уполномоченным истребовать видеофиксацию у сотрудников Коллегии Адвокатов. [Строгий Выговор]"
+            }
+          ]
+        },
+        {
+          "id": "ch-advocates-4.6",
+          "number": "4.6",
+          "title": "",
+          "chapter": "4",
+          "parts": [
+            {
+              "text": "Сотрудник обязан сдать переаттестацию в течении 72 часов после назначения переаттестации.",
+              "points": []
+            }
+          ],
+          "notes": [
+            {
+              "label": "Примечание",
+              "text": "сотрудник имеет 3 попытки на сдачу переаттестации, в случае не сдачи переаттестации будет выдано дисциплинарное взыскание в виде строгого выговора / увольнение."
+            }
+          ]
+        },
+        {
+          "id": "ch-advocates-4.7",
+          "number": "4.7",
+          "title": "",
+          "chapter": "4",
+          "parts": [
+            {
+              "text": "Сотрудник обязан поддерживать чистоту (не разбрасывать вещи и мусор) на территории департамента. [Строгий выговор]",
+              "points": []
+            }
+          ],
+          "notes": [
+            {
+              "label": "Примечание",
+              "text": "Поддержание чистоты склада Правительства также приравнивается к этому пункту. Любое использование склада не по назначению карается."
+            },
+            {
+              "label": "Примечание",
+              "text": "На склад можно класть лишь вещи которые имеют непосредственную пользу для департамента. Средства государственного образца, улики, вооружение криминальных организаций."
+            }
+          ]
+        },
+        {
+          "id": "ch-advocates-4.8",
+          "number": "4.8",
+          "title": "",
+          "chapter": "4",
+          "parts": [
+            {
+              "text": "Начальство отдела обязано разработать для своего отдела индивидуальный дресс-код.",
+              "points": []
+            }
+          ],
+          "notes": [
+            {
+              "label": "Примечание",
+              "text": "Каждый сотрудник обязан носить дресс-код своего отдела. Частные адвокаты обязаны соблюдать официально-деловой стиль одежды и не нарушать Этический Кодекс РО."
+            }
+          ]
+        },
+        {
+          "id": "ch-advocates-4.9",
+          "number": "4.9",
+          "title": "",
+          "chapter": "4",
+          "parts": [
+            {
+              "text": "Сотрудник обязан беспрекословно выполнять любой законный приказ начальства своего отдела и/или высшего руководства Правительства. [Устный Выговор]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-5.1",
+          "number": "5.1",
+          "title": "",
+          "chapter": "5",
+          "parts": [
+            {
+              "text": "Старшим составом признаются лица описанные в пункте 2.3. настоящего Устава.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-5.2",
+          "number": "5.2",
+          "title": "",
+          "chapter": "5",
+          "parts": [
+            {
+              "text": "Каждый член старшего состава обязан знать устав.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-5.3",
+          "number": "5.3",
+          "title": "",
+          "chapter": "5",
+          "parts": [
+            {
+              "text": "Старший состав отдела обязан вести, кадровую и надзорную деятельность в отделе. [Устный Выговор/Переаттестация/Строгий выговор]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-5.4",
+          "number": "5.4",
+          "title": "",
+          "chapter": "5",
+          "parts": [
+            {
+              "text": "Старший состав обязан пресекать нарушения от сотрудников. [Устный Выговор/Переаттестация/Строгий выговор]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-5.5",
+          "number": "5.5",
+          "title": "",
+          "chapter": "5",
+          "parts": [
+            {
+              "text": "Старший состав обязан знать действующий устав Коллегии Адвокатов и законодательную базу.",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-5.6",
+          "number": "5.6",
+          "title": "",
+          "chapter": "5",
+          "parts": [
+            {
+              "text": "Старший состав, обязан выдавать взыскания по регламенту. [Переаттестация/Строгий выговор]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-6.1",
+          "number": "6.1",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Запрещено нарушать законы штата как на работе, так и в свободное от работы время. [Устный Выговор/Переаттестация/Строгий выговор]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-6.2",
+          "number": "6.2",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Запрещено игнорировать приказы Главы Коллегии Адвокатов и его Заместителей, руководства Правительства и старшего состава в котором состоит сотрудник. [Устный Выговор/Переаттестация/Строгий выговор]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-6.3",
+          "number": "6.3",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Запрещено принимать наркотические вещества. [Увольнение]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-6.4",
+          "number": "6.4",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Запрещено хранить незаконно приобретенное оружие или наркотики, как на работе, так и в свободное от работы время. [Увольнение с дальнейшим заключением под стражу]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-6.5",
+          "number": "6.5",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Запрещено употреблять алкогольные напитки в рабочее время. [Строгий выговор]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-6.6",
+          "number": "6.6",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Запрещено создавать или провоцировать на конфликтные ситуации как сотрудников департамента, так и других сотрудников учреждений, организаций, гражданских лиц. А так же неуважительно себя вести по отношению к ним. [Устный Выговор/Переаттестация/Строгий выговор/Увольнение]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-6.7",
+          "number": "6.7",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Запрещено отдыхать в рабочее время без ведома начальства или высшего руководства Правительства.",
+              "points": []
+            },
+            {
+              "text": "[Устный Выговор/Переаттестация/Строгий выговор]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-6.8",
+          "number": "6.8",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Запрещены неуместные сообщения в рацию [Строгий выговор]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-6.9",
+          "number": "6.9",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Запрещено игнорировать рацию Правительства. [Устный выговор/Строгий выговор]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-6.10",
+          "number": "6.10",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Запрещено использовать спец. средства, такие как: тазер, наручники и т.п. [Понижение в должности/Строгий выговор]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-6.11",
+          "number": "6.11",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Запрещено выпрашивать премии, повышения, принятие экзаменов. [Строгий выговор/Увольнение]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-6.12",
+          "number": "6.12",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Запрещено выставлять себя другим уполномоченным лицом. [Строгий выговор/Понижение]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-6.13",
+          "number": "6.13",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Запрещено нарушать Уголовный Кодекс РО. [Строгий выговор / Увольнение с дальнейшим заключением под стражу]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-6.14",
+          "number": "6.14",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Запрещено носить дресс-код не своего отдела.",
+              "points": []
+            },
+            {
+              "text": "[Устный Выговор/Переаттестация/Строгий выговор]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-6.15",
+          "number": "6.15",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Запрещено причинять любой ущерб департаменту. [Устный выговор/Строгий выговор/Понижение/Увольнение]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-6.16",
+          "number": "6.16",
+          "title": "",
+          "chapter": "6",
+          "parts": [
+            {
+              "text": "Запрещено иметь просроченные мед.справки.",
+              "points": []
+            },
+            {
+              "text": "[Устный выговор]",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-7.1",
+          "number": "7.1",
+          "title": "",
+          "chapter": "7",
+          "parts": [
+            {
+              "text": "Сотрудник, выдающий дисциплинарное наказание за нарушение устава, имеет право выдать дисциплинарное наказание на свое усмотрение из регламента. Список возможных дисциплинарных наказаний описан в пункте 7.2 настоящего устава;",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-7.2",
+          "number": "7.2",
+          "title": "",
+          "chapter": "7",
+          "parts": [
+            {
+              "text": "Список возможных дисциплинарных наказаний:",
+              "points": []
+            },
+            {
+              "text": "Устный Выговор;",
+              "points": []
+            },
+            {
+              "text": "Переаттестация;",
+              "points": []
+            },
+            {
+              "text": "Строгий выговор;",
+              "points": []
+            },
+            {
+              "text": "Снятие с должности;",
+              "points": []
+            },
+            {
+              "text": "Понижение в ранге;",
+              "points": []
+            },
+            {
+              "text": "Увольнение;",
+              "points": []
+            },
+            {
+              "text": "Увольнение;",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-7.3",
+          "number": "7.3",
+          "title": "",
+          "chapter": "7",
+          "parts": [
+            {
+              "text": "При получении сотрудником двух устных выговоров они трансформируются в строгий выговор;",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-7.4",
+          "number": "7.4",
+          "title": "",
+          "chapter": "7",
+          "parts": [
+            {
+              "text": "При получении трех строгих выговоров сотрудник увольняется;",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-7.5",
+          "number": "7.5",
+          "title": "",
+          "chapter": "7",
+          "parts": [
+            {
+              "text": "Выговоры можно снять успешно отъездив 7 вызовов(вызовы не будут учтены в премиях).",
+              "points": []
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "ch-advocates-7.6",
+          "number": "7.6",
+          "title": "",
+          "chapter": "7",
+          "parts": [
+            {
+              "text": "Если у человека есть Строгий выговор то у него нет возможности повыситься до снятия выговора.",
+              "points": []
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    {
       "id": "rules-main",
       "short": "Правила",
       "title": "Основные правила проекта",
@@ -171592,13 +174601,13 @@
       "category": "rules",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "35b58c1dc245ab9e5ae9054ac00060bb49466eb5d77dcb9aa2a4ae21d3442230",
         "thread": 1,
         "url": "https://forum.russia.online/threads/osnovnyye-pravila-proyekta.1/",
         "posted": "2026-07-25T16:09:34+03:00",
         "lastEdited": "2026-11-29T16:07:43+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -173770,14 +176779,14 @@
       "category": "rules",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "editDateKnown": false,
         "contentHash": "0c4139f9d3d708d438a9f24187e507233b6ff38fd9424f53ee3230461ec5dcc4",
         "thread": 11,
         "url": "https://forum.russia.online/threads/pravila-gosudarstvennykh-organizatsii.11/",
         "posted": "2026-08-05T01:44:32+03:00",
         "lastEdited": "2026-12-01T09:22:59+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -176352,13 +179361,13 @@
       "category": "rules",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "039cc66093064ffbea1dcb772c0e85d340168a732098041ce0adeaab91a0ec67",
         "thread": 12,
         "url": "https://forum.russia.online/threads/pravila-kriminal-nykh-organizatsii.12/",
         "posted": "2026-08-05T01:50:33+03:00",
         "lastEdited": "2026-11-29T15:21:31+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -177364,13 +180373,13 @@
       "category": "rules",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "5d22b42668b5df3ad8387a7686c55049d8f5a22ec9c50358c17e1aaf0f5b9487",
         "thread": 2,
         "url": "https://forum.russia.online/threads/pravila-dlya-liderov-fraktsii.2/",
         "posted": "2026-07-25T16:10:21+03:00",
         "lastEdited": "2026-11-30T09:30:43+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -178219,13 +181228,13 @@
       "category": "rules",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "83cd01418cacad7be00bf24826e0fb961c2fb4699088a9a421639301bee99bc8",
         "thread": 14,
         "url": "https://forum.russia.online/threads/pravila-voyennogo-polozheniya.14/",
         "posted": "2026-08-09T17:52:31+03:00",
         "lastEdited": "2026-10-19T07:20:30+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -178616,13 +181625,13 @@
       "category": "rules",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "f4efd1c98c904292c64b85cd792ae8d4cc25501f3063f6e62eb932c2e8ba5da2",
         "thread": 3,
         "url": "https://forum.russia.online/threads/pravila-perekhvata-postavok.3/",
         "posted": "2026-07-25T16:13:18+03:00",
         "lastEdited": "2026-11-29T16:14:37+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -179922,13 +182931,13 @@
       "category": "rules",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "0734d51cfeeef13e7ba0b0b127c87552f43f3482e06a3f34423f4bebf266251c",
         "thread": 5,
         "url": "https://forum.russia.online/threads/pravila-ograblenii-i-pokhishchenii.5/",
         "posted": "2026-07-25T16:14:18+03:00",
         "lastEdited": "2026-11-14T23:19:49+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -181085,13 +184094,13 @@
       "category": "rules",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "bf7ad317c19ebf6769a076c30659cca859f84b809515ec7e9e75b7eef7d1c91f",
         "thread": 6,
         "url": "https://forum.russia.online/threads/pravila-ogrableniya-biznesov.6/",
         "posted": "2026-07-25T16:14:37+03:00",
         "lastEdited": "2026-11-29T15:46:09+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -181391,13 +184400,13 @@
       "category": "rules",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "f69692d9d3814990cf45a4e631f7c6cccb9e3205734bdab8924b88090b1755bc",
         "thread": 4,
         "url": "https://forum.russia.online/threads/pravila-ogrableniya-bankov.4/",
         "posted": "2026-07-25T16:13:54+03:00",
         "lastEdited": "2026-11-29T15:44:45+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -181775,13 +184784,13 @@
       "category": "rules",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "d4c5ec136382de351f21130484c75153f05f69ece0884d67b95e9be904e3180f",
         "thread": 1047,
         "url": "https://forum.russia.online/threads/pravila-zakhvata-tsekhov-i-dillerov.1047/",
         "posted": "2026-08-21T16:31:39+03:00",
         "lastEdited": "2026-11-29T15:53:16+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -182111,14 +185120,14 @@
       "category": "rules",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "editDateKnown": false,
         "contentHash": "4a1d53f177ed28cdbc3edc317099998ba07dccb1bfc2e398dde548dbc42e4a18",
         "thread": 20184,
         "url": "https://forum.russia.online/threads/pravila-voiny-za-territoriyu.20184/",
         "posted": "2026-09-10T17:21:58+03:00",
         "lastEdited": "2026-09-10T17:21:58+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -182696,13 +185705,13 @@
       "category": "rules",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "27d485795db9df0da9cb18ac05db7470a0cb1fc649d20eeaf8de402941e1d509",
         "thread": 15,
         "url": "https://forum.russia.online/threads/pravila-napadeniya-oborony-territorii-forta.15/",
         "posted": "2026-08-13T22:10:00+03:00",
         "lastEdited": "2026-10-19T07:08:47+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -183424,13 +186433,13 @@
       "category": "rules",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "b5ef19c4aec348acfb7c4c4958ea2b70271686fc6a77f7034c6e3b76aeaf7d09",
         "thread": 5353,
         "url": "https://forum.russia.online/threads/pravila-napadeniya-oborony-voyennoi-bazy-air-drop-pravila-postavok.5353/",
         "posted": "2026-08-25T13:55:42+03:00",
         "lastEdited": "2026-10-15T19:28:27+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [],
       "articles": [
@@ -183529,14 +186538,14 @@
       "category": "rules",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:53:28.547Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "editDateKnown": false,
         "contentHash": "05dd9f80303d6c105a1bded300a91594f2a6033a89300b38372ee8943b961ed2",
         "thread": 32940,
         "url": "https://forum.russia.online/threads/32940/",
         "posted": "2026-10-05T02:16:47+0700",
         "lastEdited": "2026-10-04T22:16:47+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -183745,13 +186754,13 @@
       "category": "rules",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "6dd02f0fc8cd6ee2f0f28d29bf487d57573efdbf7cf512e4f375ce00b1f3b232",
         "thread": 10,
         "url": "https://forum.russia.online/threads/pravila-proverki-na-storonneye-po.10/",
         "posted": "2026-07-31T13:20:47+03:00",
         "lastEdited": "2026-07-31T13:20:47+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -184026,13 +187035,13 @@
       "category": "rules",
       "unit": "point",
       "source": {
-        "checkedAt": "2026-12-01T07:36:19.536Z",
+        "checkedAt": "2026-12-02T01:05:43.166Z",
         "contentHash": "f40d3a751a851b622075d9e983ac21ad78363981c2debd2a8ba501836db1ea66",
         "thread": 7,
         "url": "https://forum.russia.online/threads/forumnyye-pravila.7/",
         "posted": "2026-07-25T16:15:09+03:00",
         "lastEdited": "2026-11-08T13:36:34+03:00",
-        "snapshotAt": "2026-12-01"
+        "snapshotAt": "2026-12-02"
       },
       "chapters": [
         {
@@ -185463,5 +188472,5 @@
       "гражданина"
     ]
   },
-  "built": "2026-12-01T08:05:42.060Z"
+  "built": "2026-12-02T01:15:35.397Z"
 }

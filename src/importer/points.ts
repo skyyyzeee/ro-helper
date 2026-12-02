@@ -20,6 +20,11 @@ export interface PointsOptions {
    * their own, are what groups them (ФСБ Арбатского since 7 October: «1.», «2.», «5.1», «5.1.1» in each chapter).
    */
   points?: 'numbered';
+  /**
+   * A pattern for chapter title lines the usual marks miss: «^[IVX]+\. » takes «I. Общие положения» (mixed case,
+   * no «Глава») for chapter I, so the bare «1.» points under it stay its points (Правила воздушного пространства).
+   */
+  headings?: string;
 }
 
 /** Joins a line to the text before it: a heading without a full stop («Замечание (устное)») gets one. */
@@ -110,7 +115,9 @@ export function parsePointsText(text: string, documentId: string, options: Point
   const header: string[] = [];
   const footer: string[] = [];
   const issues: ParseIssue[] = [];
-  const explicitChapters = lines.some((line) => CHAPTER.test(line) || CAPS_CHAPTER.test(line));
+  const headings = options.headings ? new RegExp(options.headings) : undefined;
+  const namedChapter = (line: string) => (headings?.test(line) ? line.match(/^([IVXLC]+|\d+)\.\s+(.*)$/) : null);
+  const explicitChapters = lines.some((line) => CHAPTER.test(line) || CAPS_CHAPTER.test(line) || !!namedChapter(line));
   // «РАЗДЕЛ I» over «ГЛАВА I…» (Положение о структуре ВС Тверского): the sections hold the chapters, not stand for them.
   // Only where chapters outnumber sections: one «ГЛАВА 3» among seven «Раздел» (Армия Кутузовского) is a slip.
   const count = (pattern: RegExp) => lines.filter((line) => pattern.test(line)).length;
@@ -187,7 +194,7 @@ export function parsePointsText(text: string, documentId: string, options: Point
     // «ГЛАВА» with its number and title lost on the forum (ФСБ Арбатского, IX): the chapter after the last one.
     const last = /^глава$/i.test(line) ? chapters.at(-1)?.number : undefined;
     const bare = last && (/^\d+$/.test(last) ? String(ordinal(last) + 1) : toRoman(ordinal(last) + 1));
-    if (bare || (m = line.match(CHAPTER)) || (m = line.match(CAPS_CHAPTER))) {
+    if (bare || (m = line.match(CHAPTER)) || (m = line.match(CAPS_CHAPTER)) || (m = namedChapter(line))) {
       chapter = {
         number: bare || (/^\d+$/.test(m![1]) ? String(Number(m![1])) : m![1]),
         title: bare ? '' : (m![2] ?? '').replace(/\.$/, ''),

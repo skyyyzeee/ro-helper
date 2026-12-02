@@ -1,5 +1,24 @@
 [
   {
+    "version": "2026-12-02T04:15:35+03:00",
+    "documents": [
+      {
+        "documentId": "prosecutor-rules",
+        "short": "Регламент",
+        "title": "Процедурный регламент прокуратуры о заявлениях",
+        "kind": "added",
+        "articles": []
+      },
+      {
+        "documentId": "ch-advocates",
+        "short": "Устав",
+        "title": "Устав Коллегии Адвокатов",
+        "kind": "added",
+        "articles": []
+      }
+    ]
+  },
+  {
     "version": "2026-12-01T15:05:42+07:00",
     "documents": [
       {

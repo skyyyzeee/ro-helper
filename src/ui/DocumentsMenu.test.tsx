@@ -34,7 +34,7 @@ describe('documents menu', () => {
       'Уставы организаций',
       'Правила проекта',
     ]);
-    expect(documentRows()).toHaveLength(66);
+    expect(documentRows()).toHaveLength(70);
     expect(documentRows().slice(0, 3).map((row) => row.textContent)).toEqual([
       'КонституцияКонституция РО117',
       'УКУголовный кодекс170',
@@ -93,6 +93,7 @@ describe('documents menu', () => {
       '15-ФЗОб организации дорожного движения7',
       'УставУстав ГИБДД112',
       '6-ФЗО полиции32',
+      'ПоложениеО порядке учреждения и упразднения отделов в органах внутренних дел20',
     ]);
 
     // With a filter or a tag the list is by kind only.
@@ -131,7 +132,7 @@ describe('documents menu', () => {
     expect(documentRows().map((row) => row.textContent)).toEqual(['МоскваУстав города Москвы21']);
     await user.clear(filter());
     await user.type(filter(), 'регламент');
-    expect(documentRows().map((row) => row.textContent)).toEqual(['РегламентВнутренний регламент сотрудников ФСО67']);
+    expect(documentRows().map((row) => row.textContent)).toEqual(['РегламентВнутренний регламент сотрудников ФСО67', 'РегламентРегламент Государственной Думы59']);
     await user.clear(filter());
     await user.type(filter(), 'кулинария');
     expect(within(menu()).getByRole('status', { name: 'Ничего не найдено' })).toHaveTextContent('Нет документа «кулинария»');
@@ -174,9 +175,9 @@ describe('documents menu', () => {
     expect(current()).toEqual(selected());
     expect(selected()[0]).toHaveTextContent('КоАП');
 
-    // Rows: ПДД, КоАП, 15-ФЗ, Устав ГИБДД, 6-ФЗ of ГИБДД, then Конституция, УК, КоАП… of the codes.
-    await user.hover(documentRows()[6]);
-    expect(selected()).toEqual([documentRows()[6]]);
+    // Rows: ПДД, КоАП, 15-ФЗ, Устав ГИБДД, 6-ФЗ, Положение об отделах of ГИБДД, then Конституция, УК, КоАП… of the codes.
+    await user.hover(documentRows()[7]);
+    expect(selected()).toEqual([documentRows()[7]]);
     await user.keyboard('{ArrowDown}{Enter}');
     expect(screen.getByRole('button', { name: /только в КоАП/ })).toBeInTheDocument();
   });
@@ -253,13 +254,13 @@ describe('document catalogue search', () => {
     await openMenu(user);
     const count = () => within(menu()).getByRole('status', { name: 'Результат фильтра документов' });
     expect(documentRows().length).toBeGreaterThan(65);
-    expect(count()).toHaveTextContent('Документов: 66');
+    expect(count()).toHaveTextContent('Документов: 70');
     await user.type(filter(), 'коап');
     expect(count()).toHaveTextContent('Документов: 1');
     await user.click(within(menu()).getByRole('button', { name: 'Очистить фильтр документов' }));
     expect(filter()).toHaveValue('');
     expect(filter()).toHaveFocus();
-    expect(count()).toHaveTextContent('Документов: 66');
+    expect(count()).toHaveTextContent('Документов: 70');
   });
 
   it('finds words in any order and a law number without a hyphen, then opens it with Enter', async () => {

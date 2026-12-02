@@ -351,3 +351,26 @@ it('keeps all seven sanctions and the new work schedule from the replacement FSO
   expect(current.articles.find((article) => article.number === '5.2')?.parts[0].points).toHaveLength(7);
   expect(current.articles.find((article) => article.number === '13.1')?.parts[0].text).toContain('с 9:00 до 21:00');
 });
+
+describe('chapter titles named by a pattern (Правила использования воздушного пространства, Тверской)', () => {
+  const text = [
+    'УТВЕРЖДЕНЫ', 'П Р А В И Л А', 'использования воздушного пространства',
+    'I. Общие положения​', '1. Настоящие Правила устанавливают порядок.', '2. В настоящих Правилах используются понятия:',
+    'II. Структура и классификация воздушного пространства​', '5. Воздушное пространство включает:', 'а) запретные зоны;',
+  ].join('\n');
+
+  it('makes «I. Общие положения» a chapter and the bare «1.» lines its points', () => {
+    const parsed = parseLawText(text, 'airspace', 'points', { headings: '^[IVX]+\. ' });
+    expect(parsed.issues).toEqual([]);
+    expect(parsed.chapters.map((c) => [c.number, c.title])).toEqual([['I', 'Общие положения'], ['II', 'Структура и классификация воздушного пространства']]);
+    expect(parsed.articles.map((a) => [a.number, a.chapter])).toEqual([['1', 'I'], ['2', 'I'], ['5', 'II']]);
+  });
+
+  it('reads the real text: 31 points in 7 chapters', () => {
+    const parsed = parse('airspace', 'points', { headings: '^[IVX]+\. ' });
+    expect(parsed.issues).toEqual([]);
+    expect(parsed.chapters).toHaveLength(7);
+    expect(parsed.articles.map((a) => a.number)).toEqual(Array.from({ length: 31 }, (_, i) => String(i + 1)));
+    expect(parsed.articles.find((a) => a.number === '22')?.chapter).toBe('VI');
+  });
+});

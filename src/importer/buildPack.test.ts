@@ -129,22 +129,24 @@ describe('bundled Тверской pack', () => {
     expect(history[15].documents).toHaveLength(10);
   });
 
-  it('holds the legislative base, the charters of the organisations and the project rules: 66 documents', () => {
+  it('holds the legislative base, the charters of the organisations and the project rules: 70 documents', () => {
     expect(TVERSKOI_PACK.documents.map((d) => d.short)).toEqual([
       'Конституция', 'УК', 'КоАП', 'ПДД', 'УПК', 'ТК', 'Этика',
       '1-ФКЗ', '2-ФКЗ', '3-ФКЗ', '4-ФКЗ', 'ФКЗ',
       '1-ФЗ', '2-ФЗ', '3-ФЗ', '4-ФЗ', '5-ФЗ', '6-ФЗ', '7-ФЗ', '8-ФЗ', '9-ФЗ', '10-ФЗ', '11-ФЗ', '12-ФЗ', '13-ФЗ', '14-ФЗ', '15-ФЗ', '16-ФЗ', '16-ФЗ', '17-ФЗ',
+      'Постановление',
       'Москва', 'Москва', 'Москва', 'Москва',
       'Устав', 'Устав', 'Регламент', 'Устав', 'Устав', 'Устав',
       'Положение', 'Порядок',
       'Положение', 'Положение', 'Положение', 'Положение', 'Положение',
       'Устав', 'Устав', 'Устав',
+      'Регламент', 'Положение', 'Положение',
       'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила',
       'Правила', 'Правила', 'Правила',
     ]);
     expect(TVERSKOI_PACK.documents.filter((d) => d.kind === 'penal-code').map((d) => d.id)).toEqual(['uk', 'koap']);
     const byCategory = (category: string) => TVERSKOI_PACK.documents.filter((d) => d.category === category).length;
-    expect(['codes', 'fkz', 'fz', 'moscow', 'charters', 'rules'].map(byCategory)).toEqual([7, 5, 18, 4, 16, 16]);
+    expect(['codes', 'fkz', 'fz', 'moscow', 'charters', 'rules'].map(byCategory)).toEqual([7, 5, 19, 4, 19, 16]);
     // Every organisation's documents are in the pack now.
     for (const organization of TVERSKOI_PACK.organizations) {
       for (const id of organization.documents) expect(TVERSKOI_PACK.documents.map((d) => d.id)).toContain(id);
@@ -156,6 +158,6 @@ describe('bundled Тверской pack', () => {
       'МВД', 'ГИБДД', 'ФСБ', 'ФСО', 'Армия / Росгвардия', 'Следственный комитет', 'Прокуратура',
       'Суд', 'Правительство', 'Больница', 'Вести Москвы', 'ОПГ', 'Без организации',
     ]);
-    expect(TVERSKOI_PACK.organizations.find((o) => o.id === 'gibdd')?.documents).toEqual(['pdd', 'koap', 'fz15', 'ch-gibdd', 'fz6']);
+    expect(TVERSKOI_PACK.organizations.find((o) => o.id === 'gibdd')?.documents).toEqual(['pdd', 'koap', 'fz15', 'ch-gibdd', 'fz6', 'mvd-units-order']);
   });
 });
