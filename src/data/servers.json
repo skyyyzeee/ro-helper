@@ -14,7 +14,8 @@
         "documents": [
           "fz6",
           "upk",
-          "ch-mvd"
+          "ch-mvd",
+          "mvd-units-order"
         ]
       },
       {
@@ -27,7 +28,8 @@
           "koap",
           "fz15",
           "ch-gibdd",
-          "fz6"
+          "fz6",
+          "mvd-units-order"
         ]
       },
       {
@@ -49,7 +51,8 @@
         "force": true,
         "documents": [
           "fz7",
-          "ch-fso"
+          "ch-fso",
+          "airspace"
         ]
       },
       {
@@ -64,7 +67,8 @@
           "ch-army-discipline",
           "ch-army-guard",
           "ch-army-structure",
-          "ch-army-id"
+          "ch-army-id",
+          "airspace"
         ]
       },
       {
@@ -89,7 +93,8 @@
         "force": true,
         "documents": [
           "fz3",
-          "upk"
+          "upk",
+          "prosecutor-org"
         ]
       },
       {
@@ -110,7 +115,8 @@
           "fkz1",
           "fz1",
           "ethics",
-          "ch-gov"
+          "ch-gov",
+          "duma-rules"
         ]
       },
       {
@@ -406,7 +412,8 @@
         "force": true,
         "documents": [
           "fz-prosecutor",
-          "upk"
+          "upk",
+          "prosecutor-rules"
         ]
       },
       {
@@ -453,7 +460,8 @@
         "kind": "state",
         "documents": [
           "fz-advocacy",
-          "upk"
+          "upk",
+          "ch-advocates"
         ]
       },
       {

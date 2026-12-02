@@ -1,0 +1,24 @@
+{
+  "id": "airspace",
+  "short": "Постановление",
+  "title": "Правила использования воздушного пространства",
+  "aliases": [
+    "пивп",
+    "дроны"
+  ],
+  "kind": "law",
+  "category": "fz",
+  "format": "points",
+  "headings": "^[IVX]+. ",
+  "unit": "point",
+  "thread": 43510,
+  "url": "https://forum.russia.online/threads/pravila-ispol-zovaniya-vozdushnogo-prostranstva.43510/",
+  "catalog": "https://forum.russia.online/forums/kabinet-prem-yer-ministra.1548/",
+  "postIds": [
+    132845
+  ],
+  "posted": "2026-11-01T15:24:05+03:00",
+  "lastEdited": "2026-11-01T15:24:05+03:00",
+  "snapshotAt": "2026-12-02",
+  "checkedAt": "2026-12-02T01:05:43.166Z"
+}
