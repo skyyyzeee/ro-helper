@@ -51,8 +51,8 @@ const CHAPTER = /^Глава\s+([IVXLC]+|\d+(?:\.\d+)*)\.\s*(.*)$/i;
 const ARTICLE = /^Статья\s+(\d+(?:\.\d+)*)(?:\s*\.\s*(.*)|\s+(\(?[А-ЯЁA-Z«"].*)|)$/;
 /** Кутузовский marks the jurisdiction in the article's heading: «Статья 10.3 (Ф/Р) Кража …». */
 const HEADING_JURISDICTION = /^\(([ФРВСC](?:\s*\/\s*[ФРВСC])*)\)\s*(.*)$/;
-/** Кутузовский writes the wanted level on its own line: «Приоритет розыска 3». */
-const PRIORITY_LINE = /^Приоритет\s+розыска\s+(\d)\s*$/i;
+/** Кутузовский writes the wanted level on its own line: «Приоритет розыска 3», in some chapters «Приоритет розыска - 2». */
+const PRIORITY_LINE = /^Приоритет\s+розыска\s*[-–—:]?\s*(\d)\s*$/i;
 const NOTE = /^(Примечани[ея]|Пояснени[ея])(?:\s+(\d+))?\s*[.:]?\s*(.*)$/;
 const SUBNUMBERED = /^(\d+(?:\.\d+)+)\.\s+(.*)$/;
 /** «36.1 Неуважительное отношение…»: an item of an article, its number with no full stop after it. */
@@ -171,6 +171,8 @@ export function parseLawText(text: string, documentId: string, format: LawFormat
   let lastNote: Note | undefined;
 
   const lastPart = (): Part | undefined => article?.parts[article.parts.length - 1];
+  /** The parts that carry a mark from the article's heading («Статья 6.8 (Р) …», Кутузовский): the whole offence. */
+  const headingParts = new WeakSet<Part>();
   const issue = (line: string, reason: string, part?: Part) =>
     issues.push({
       article: article?.id,
@@ -236,7 +238,11 @@ export function parseLawText(text: string, documentId: string, format: LawFormat
       article = { id: `${documentId}-${m[1]}`, number: m[1], title, chapter: chapter?.number, parts: [], notes: [] };
       itemsOf = undefined;
       if (chapter) filled.add(chapter);
-      if (headingJurisdiction) article.parts.push({ text: '', points: [], jurisdiction: headingJurisdiction });
+      if (headingJurisdiction) {
+        const part: Part = { text: '', points: [], jurisdiction: headingJurisdiction };
+        headingParts.add(part);
+        article.parts.push(part);
+      }
       if (group) article.group = group;
       articles.push(article);
       lastNote = undefined;
@@ -394,7 +400,11 @@ export function parseLawText(text: string, documentId: string, format: LawFormat
     }
 
     // A plain paragraph: continues an open note, otherwise it is an unnumbered part.
+    const open = lastPart();
     if (lastNote) lastNote.text = `${lastNote.text} ${line}`.trim();
+    // Кутузовский: lines under a marked heading («Исключение: …», a list of acts) still describe that one offence,
+    // so they stay in the part that carries its mark, and the wanted priority and punishment below go with it.
+    else if (open && headingParts.has(open) && !open.punishment) open.text = `${open.text} ${line}`.trim();
     else article.parts.push({ text: format === 'administrative-code' ? stripTrailingDash(line) : line, points: [] });
   }
 
