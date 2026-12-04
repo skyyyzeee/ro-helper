@@ -70,6 +70,85 @@
   --radius-field: 16px;
   --radius-card: 14px;
   --radius-control: 12px;
+
+  /* The ink: the colour of text and of every white fill and line, as an rgb triplet for rgb(var(--ink) / alpha).
+     White in these themes, the ivory of the icon's clock in «Кремль». */
+  --ink: 255 255 255;
+  /* The solid dark planes of direction C, darkest first, as triplets: the overlay behind menus, the side column,
+     the calculator and the contents, the reading column and the fields. Cold grey here, warm night in «Кремль». */
+  --night-0: 12 12 14;
+  --night-1: 23 25 29;
+  --night-2: 25 27 32;
+  --night-3: 34 37 42;
+  /* Thin lines of the accent (the focus ring, the caret, the outline of a chosen row): the accent itself here. */
+  --accent-line: var(--accent);
+  /* The wanted-level stars: white here, the gold of the icon's star in «Кремль». */
+  --stars: var(--text);
+  /* The organisation's own hue, a dot by its name in the header (shown where the accent does not carry it). */
+  --org: oklch(0.72 0.12 var(--accent-hue));
+
+  /* Space: everything on a 4px grid, and one edge — 16px — for everything in the panel (design system, «Отступы»). */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --control-sm: 32px;
+  --control-md: 40px;
+  --header-h: 56px;
+  --search-h: 48px;
+  --footer-h: 36px;
+  --row-h: 62px;
+}
+
+/*
+ * «Кремль»: the colours of the app's icon (design/icon/icon.svg) — the warm night of its tile, the ivory of the clock
+ * for text, the brick of the tower for actions, the gold of the star for values. The default theme.
+ * The accent no longer follows the organisation here: its hue stays as a dot by the organisation's name.
+ */
+:root[data-theme='kremlin'] {
+  --ink: 239 232 222;
+  --night-0: 15 12 11;
+  --night-1: 29 24 23;
+  --night-2: 32 26 25;
+  --night-3: 42 35 33;
+
+  --glass-bg: rgb(30 25 24 / calc(var(--glass-alpha) + 0.12));
+  --glass-border: rgb(var(--ink) / 0.1);
+  --glass-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgb(var(--ink) / 0.07);
+
+  --text: rgb(var(--ink));
+  --text-muted: rgb(var(--ink) / 0.66);
+  --text-faint: rgb(var(--ink) / 0.54);
+
+  --surface: rgb(var(--ink) / 0.07);
+  --surface-hover: rgb(var(--ink) / 0.11);
+  --surface-active: rgb(var(--ink) / 0.15);
+  --line: rgb(var(--ink) / 0.09);
+  --pin-bg: rgb(30 25 24 / 0.58);
+  --toast-bg: rgb(30 25 24 / 0.92);
+  --pane-bg: rgb(18 13 12 / 0.24);
+  --reader-bg: rgb(var(--ink) / 0.035);
+  --card-bg: rgb(var(--ink) / 0.04);
+  --field-bg: rgb(var(--ink) / 0.06);
+  --cover-bg: rgb(34 28 27 / 0.94);
+  --menu-bg: rgb(40 33 32 / 0.98);
+
+  /* Brick for actions: ivory-white on it reads 4.9:1. It deepens towards the wall under the pointer. */
+  --accent: #a0584f;
+  --accent-hover: #96524a;
+  --on-accent: #fbf6ee;
+  /* Gold for values: the article's number, the punishment, the calculator's total (9:1 on the night). */
+  --accent-text: #d9b872;
+  /* The brick is too dark for a thin line on the night (3.3:1); a lighter brick reads 5.6:1. */
+  --accent-line: #d07a6c;
+  --favorite: #c9a45c;
+  --stars: #c9a45c;
+  --warn-bg: rgba(201, 164, 92, 0.16);
+  --warn-text: #ecdcb6;
+  --badge-rules-text: rgb(var(--ink) / 0.88);
+  --badge-rules-bg: rgb(var(--ink) / 0.13);
 }
 
 /*

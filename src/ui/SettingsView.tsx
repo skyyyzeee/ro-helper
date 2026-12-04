@@ -128,7 +128,7 @@ function AppearancePicker({ appearance, organization }: { appearance: Appearance
         ))}
       </div>
       <div className="set__row">
-        <span className="set__label">Акцент</span>
+        <span className="set__label">{theme === 'kremlin' ? 'Цвет организации — точка в шапке' : 'Акцент'}</span>
       </div>
       <div className="swatches" role="radiogroup" aria-label="Акцент">
         <button

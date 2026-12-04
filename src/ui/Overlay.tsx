@@ -1523,6 +1523,8 @@ export function Overlay({
         >
           <OrganizationIcon id={organization?.id ?? 'none'} size={16} />
           <span>{organization && organization.id !== 'none' ? organization.name : 'Без организации'}</span>
+          {/* The organisation's hue, where the theme's accent does not carry it («Кремль»). */}
+          <span className="org-dot" aria-hidden="true" />
           <ChevronDownIcon size={16} />
         </button>
         )}

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent }
 import { articleHeading, explainEmpty, formatPunishment, searchUnderstood, type Intent, type SearchHit, type ServerPack } from '../core';
 import { loadPack, loadedPack, serverMeta } from '../data';
 import type { PinLook, QuickBridge, QuickState } from '../platform/types';
-import { applyAppearance, isTheme } from './appearance';
+import { applyAppearance, isTheme, DEFAULT_THEME } from './appearance';
 import { BackIcon, CalculatorIcon, CheckIcon, CloseIcon, GripIcon, SearchIcon, SparkIcon } from './icons';
 import { isNewer, readPack } from './laws';
 import { DocBadge, Stars } from './lawBits';
@@ -107,7 +107,7 @@ export function QuickSearch({ bridge }: { bridge: QuickBridge }) {
   // it has; the field keeps its text, selected, so typing replaces it.
   const load = useCallback(async () => {
     const [profile, look] = await Promise.all([bridge.readSetting<Profile>(PROFILE_KEY), bridge.readSetting<PinLook>(LOOK_KEY)]);
-    if (look) applyAppearance(isTheme(look.theme) ? look.theme : 'glass', look.hue, look.blur !== false);
+    if (look) applyAppearance(isTheme(look.theme) ? look.theme : DEFAULT_THEME, look.hue, look.blur !== false);
     const id = profile?.server ?? 'tverskoi';
     setOrganization(profile?.organization);
     const bundled = await loadPack(id);

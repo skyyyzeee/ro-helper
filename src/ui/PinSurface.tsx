@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Pointer
 import { elapsed } from './pinCards';
 import type { PinBridge, ShownToast } from '../platform/tauri';
 import type { PinArea, PinCard, PinGroup, PinLook } from '../platform/types';
-import { applyAppearance, isTheme } from './appearance';
+import { applyAppearance, isTheme, DEFAULT_THEME } from './appearance';
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon, CompactIcon, DownloadIcon, GripIcon, PagesIcon, PinIcon, ResizeIcon, StarIcon } from './icons';
 import { AUTO_PIN_HEIGHT, CARD_WIDTH, MIN_HEIGHT, compactGroup, detachCard, dropSide, joinGroups, keepOnScreen, moveGroup, pageGroup, pageOf, resizeGroup, turnPage, unpinCard, unpinGroup, type DropSide } from './pinLayout';
 
@@ -541,7 +541,7 @@ export function PinWindow({ bridge }: { bridge: PinBridge }) {
 
   // The theme and the accent of the overlay: the last one kept, then each change it sends.
   useEffect(() => {
-    const apply = (look: PinLook | undefined) => look && applyAppearance(isTheme(look.theme) ? look.theme : 'glass', look.hue, look.blur !== false);
+    const apply = (look: PinLook | undefined) => look && applyAppearance(isTheme(look.theme) ? look.theme : DEFAULT_THEME, look.hue, look.blur !== false);
     void bridge.look().then(apply);
     return bridge.onLook(apply);
   }, [bridge]);
