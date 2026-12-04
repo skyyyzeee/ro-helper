@@ -24,10 +24,22 @@ async function openLook(user: Awaited<ReturnType<typeof renderApp>>['user']) {
 }
 
 describe('the look: a theme and an accent', () => {
+  it('is «Кремль» by default, the colours of the icon, and the organisation’s hue a dot by its name', async () => {
+    await renderApp({ profile: { organization: 'mvd' } });
+    await vi.waitFor(() => expect(root().dataset.theme).toBe('kremlin'));
+    expect(hue()).toBe(String(organizationHue('mvd')));
+    const switcher = screen.getByRole('button', { name: 'Сервер и организация' });
+    expect(switcher.querySelector('.org-dot')).not.toBeNull();
+  });
+
+  it('keeps the theme a player chose before «Кремль» came', async () => {
+    await renderApp({ settings: { [THEME_KEY]: 'glass' } });
+    await vi.waitFor(() => expect(root().dataset.theme).toBeUndefined());
+  });
+
   it('follows the organisation: the МВД blue, the Армия green', async () => {
     await renderApp({ profile: { organization: 'mvd' } });
     await vi.waitFor(() => expect(hue()).toBe(String(organizationHue('mvd'))));
-    expect(root().dataset.theme).toBeUndefined();
     cleanup();
     await renderApp({ profile: { organization: 'army' } });
     await vi.waitFor(() => expect(hue()).toBe(String(organizationHue('army'))));
@@ -37,7 +49,8 @@ describe('the look: a theme and an accent', () => {
   it('changes the theme from the settings, at once, and keeps it', async () => {
     const { platform, user } = await renderApp();
     const { themes } = await openLook(user);
-    expect(within(themes).getByRole('radio', { name: 'Стекло' })).toBeChecked();
+    expect(within(themes).getAllByRole('radio').map((r) => r.textContent)).toEqual(['Кремль', 'Стекло', 'Плотная', 'Минимализм']);
+    expect(within(themes).getByRole('radio', { name: 'Кремль' })).toBeChecked();
     await user.click(within(themes).getByRole('radio', { name: 'Плотная' }));
     expect(root().dataset.theme).toBe('dense');
     expect(platform.settings.get(THEME_KEY)).toBe('dense');
@@ -57,7 +70,7 @@ describe('the look: a theme and an accent', () => {
     await user.click(within(accents).getByRole('radio', { name: 'Оттенок 150' }));
     expect(hue()).toBe('150');
     expect(platform.settings.get(ACCENT_KEY)).toBe(150);
-    expect(platform.calls.filter((c) => c.method === 'setPinLook').at(-1)?.args[0]).toEqual({ theme: 'glass', hue: 150, blur: true });
+    expect(platform.calls.filter((c) => c.method === 'setPinLook').at(-1)?.args[0]).toEqual({ theme: 'kremlin', hue: 150, blur: true });
   });
 
   it('works out the hue: the organisation’s unless one was chosen; an unknown organisation gets the default blue', () => {
