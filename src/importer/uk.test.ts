@@ -67,3 +67,51 @@ describe('УК with sanctions on the next line', () => {
     ]);
   });
 });
+
+describe('Уголовный кодекс Кутузовского: the mark and the wanted priority in the heading', () => {
+  it('reads «Приоритет розыска - 2» with a dash the same as «Приоритет розыска 2»', () => {
+    const source = [
+      'Статья 6.1 (Р) Умышленное нанесение телесных повреждений.',
+      'Приоритет розыска - 2',
+      'Наказание: До 20 месяцев лишения свободы.',
+      'Статья 10.3 (Ф/Р) Кража.',
+      'Приоритет розыска 3',
+      'Наказание: До 30 месяцев лишения свободы.',
+    ].join('\n');
+    const parsed = parseLawText(source, 'uk', 'criminal-code');
+    expect(parsed.issues).toEqual([]);
+    expect(parsed.articles.map((article) => article.parts)).toEqual([
+      [expect.objectContaining({ jurisdiction: ['Р'], stars: { min: 2, max: 2 }, punishment: expect.anything() })],
+      [expect.objectContaining({ jurisdiction: ['Ф', 'Р'], stars: { min: 3, max: 3 }, punishment: expect.anything() })],
+    ]);
+  });
+
+  it('keeps lines under the heading («Исключение: …», a list of acts) in the one offence that carries the mark', () => {
+    const source = [
+      'Статья 6.8 (Р) Умышленное нанесение телесных повреждений животному.',
+      'Исключение: законная охота и рыбалка.',
+      'Приоритет розыска - 2',
+      'Наказание: До 20 месяцев лишения свободы.',
+      'Статья 16.13 (Ф/С) Уклонение от расследования, задержания и суда:',
+      'Попытка скрыться либо скрыть подозреваемого;',
+      'Увольнение с работы;',
+      'Приоритет розыска 5',
+      'Наказание: До 50 месяцев лишения свободы с созданием записи о судимости.',
+    ].join('\n');
+    const parsed = parseLawText(source, 'uk', 'criminal-code');
+    expect(parsed.issues).toEqual([]);
+    expect(parsed.articles.map((article) => article.parts)).toEqual([
+      [expect.objectContaining({ text: 'Исключение: законная охота и рыбалка.', jurisdiction: ['Р'], stars: { min: 2, max: 2 }, punishment: expect.anything() })],
+      [expect.objectContaining({ text: 'Попытка скрыться либо скрыть подозреваемого; Увольнение с работы;', jurisdiction: ['Ф', 'С'], stars: { min: 5, max: 5 } })],
+    ]);
+  });
+
+  it('gives every punishable article of the real code its mark and its wanted priority', () => {
+    const kutuzovskiy = parseLawText(readFileSync(join(root, 'data', 'kutuzovskiy', 'sources', 'uk.txt'), 'utf8'), 'uk', 'criminal-code');
+    const missing = kutuzovskiy.articles
+      .filter((a) => a.parts.some((part) => part.punishment))
+      .filter((a) => a.parts.some((part) => part.punishment && (!part.jurisdiction || !part.stars)))
+      .map((a) => a.number);
+    expect(missing).toEqual([]);
+  });
+});
