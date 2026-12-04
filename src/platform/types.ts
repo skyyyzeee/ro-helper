@@ -131,7 +131,7 @@ export interface QuickBridge {
   fit?(height: number): void;
 }
 
-/** How the pinned cards look: a theme id («glass», «dense», «minimal») and the accent hue. */
+/** How the pinned cards look: a theme id («kremlin», «glass», «dense», «minimal») and the accent hue. */
 export interface PinLook {
   theme: string;
   hue: number;

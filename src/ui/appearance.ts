@@ -3,7 +3,7 @@ import type { PlatformAdapter } from '../platform/types';
 
 /**
  * The look of the app: a theme (the glass and the surfaces) and an accent hue. The accent follows the player's
- * organisation unless they chose one. Both windows — the overlay and the pinned cards — apply the same.
+ * organisation unless they chose one; in «Кремль» it only colours the dot by the organisation's name. Both windows — the overlay and the pinned cards — apply the same.
  */
 
 export const THEME_KEY = 'appearance.theme';
@@ -21,11 +21,12 @@ export function applyScale(scale: number, root: HTMLElement = document.documentE
   root.style.setProperty('zoom', scale === 1 ? '' : String(scale));
 }
 
-export type Theme = 'glass' | 'dense' | 'minimal';
+export type Theme = 'kremlin' | 'glass' | 'dense' | 'minimal';
 /** The organisation's hue, or a hue the player chose. */
 export type Accent = 'organization' | number;
 
 export const THEMES: { id: Theme; label: string }[] = [
+  { id: 'kremlin', label: 'Кремль' },
   { id: 'glass', label: 'Стекло' },
   { id: 'dense', label: 'Плотная' },
   { id: 'minimal', label: 'Минимализм' },
@@ -63,6 +64,12 @@ export function accentHue(accent: Accent, organization: string): number {
   return accent === 'organization' ? organizationHue(organization) : accent;
 }
 
+/**
+ * The theme of a player who never chose one: «Кремль», the colours of the app's icon. A theme chosen before it came
+ * is kept. In «Кремль» the accent is the icon's brick; the organisation's hue is a dot by its name in the header.
+ */
+export const DEFAULT_THEME: Theme = 'kremlin';
+
 export const isTheme = (value: unknown): value is Theme => THEMES.some((t) => t.id === value);
 export const isAccent = (value: unknown): value is Accent =>
   value === 'organization' || (typeof value === 'number' && Number.isFinite(value));
@@ -96,7 +103,7 @@ export interface AppearanceControl {
  * (a faction accent follows it). Until the settings are read the page keeps the default look.
  */
 export function useAppearance(platform: Pick<PlatformAdapter, 'readSetting' | 'writeSetting' | 'setPinLook'>, organization: string): AppearanceControl {
-  const [theme, setThemeState] = useState<Theme>('glass');
+  const [theme, setThemeState] = useState<Theme>(DEFAULT_THEME);
   const [accent, setAccentState] = useState<Accent>('organization');
   const [scale, setScaleState] = useState(1);
   const [blur, setBlurState] = useState(true);
