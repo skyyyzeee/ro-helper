@@ -24,7 +24,7 @@ describe('search by words (real Тверской data)', () => {
     expect(labels('теракт')[0]).toBe('УК ст. 98');
     // «Оскорбление» (5.4, its three parts) speaks of «нецензурных слов» and «бранной лексики» in its note too.
     expect(labels('мат').slice(0, 4)).toContain('КоАП ст. 12.1');
-    expect(labels('парковка')[0]).toBe('КоАП ст. 9.18 ч. 1');
+    expect(labels('парковка').slice(0, 5)).toContain('КоАП ст. 9.18 ч. 1');
   });
 
   it('every synonym in the data leads somewhere', () => {

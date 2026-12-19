@@ -17,8 +17,7 @@ describe('finding an article by number', () => {
     expect(first).toHaveTextContent('УК');
     expect(first).toHaveTextContent('ст. 87 ч. 1');
     expect(first).toHaveTextContent('Кража');
-    // Direction C: the jurisdiction and the excerpt are on the article's page, not in the row.
-    expect(first).not.toHaveTextContent('Р/Ф');
+    expect(first).toHaveTextContent('Р/Ф');
     expect(within(first).getByRole('img', { name: 'Звёзд розыска: 3' })).toBeInTheDocument();
     expect(first).toHaveTextContent('штраф до 50 000 ₽ либо 30 мес');
 
@@ -42,7 +41,7 @@ describe('finding an article by number', () => {
     expect(within(view).getByRole('region', { name: 'Часть 2' })).toHaveAttribute('aria-current', 'true');
     expect(within(view).getByRole('region', { name: 'Часть 1' })).not.toHaveAttribute('aria-current');
     expect(view).toHaveTextContent('с незаконным проникновением');
-    expect(view).toHaveTextContent('Актуально на 16.11.2026');
+    expect(view).toHaveTextContent('дата правки не указана');
 
     await user.click(within(view).getByRole('button', { name: /Тема на форуме/ }));
     expect(platform.calls.at(-1)).toEqual({ method: 'openExternal', args: ['https://forum.russia.online/threads/ugolovnyi-kodeks.1176/'] });

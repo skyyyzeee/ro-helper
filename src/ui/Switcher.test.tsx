@@ -7,6 +7,19 @@ const switcher = () => screen.getByRole('button', { name: 'Сервер и ор�
 const screenOf = () => screen.getByRole('region', { name: 'Сервер и организация' });
 
 describe('the server and the organisation, from the header', () => {
+  it('clears the old article and charges when switching to another server', async () => {
+    const { user } = await renderApp({ profile: { organization: 'mvd' } });
+    await user.type(screen.getByRole('searchbox', { name: 'Поиск по законам' }), 'ук 87');
+    await user.click(await screen.findByRole('button', { name: 'Добавить ст. 87 ч. 1 в калькулятор' }));
+    await user.click(screen.getByRole('button', { name: /^УК\s*ст\. 87 ч\. 1/ }));
+    expect(screen.getByRole('article')).toBeInTheDocument();
+    await user.click(switcher());
+    await user.click(within(screenOf()).getByRole('radio', { name: 'Арбатский' }));
+    expect(screen.queryByRole('article')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Убрать ст. 87 ч. 1' })).not.toBeInTheDocument();
+    expect(screen.getByRole('searchbox', { name: 'Поиск по законам' })).toHaveValue('');
+  });
+
   it('shows the server with its mark and the organisation, and opens both choices on one screen', async () => {
     const { user } = await renderApp({ profile: { organization: 'mvd' } });
     expect(switcher()).toHaveAttribute('title', 'Тверской · МВД');
@@ -20,6 +33,16 @@ describe('the server and the organisation, from the header', () => {
     for (const option of within(within(view).getByRole('radiogroup', { name: 'Организация' })).getAllByRole('radio')) {
       expect(option.querySelector('svg')).toBeInTheDocument();
     }
+  });
+
+  it('selects Пресненский from the server tiles and saves its own id', async () => {
+    const { platform, user } = await renderApp();
+    await user.click(switcher());
+    const option = within(screenOf()).getByRole('radio', { name: /Пресненский/ });
+    expect(option.querySelector('svg')).toBeInTheDocument();
+    await user.click(option);
+    expect(platform.settings.get(PROFILE_KEY)).toMatchObject({ server: 'presnenskiy' });
+    expect(switcher()).toHaveAttribute('title', expect.stringContaining('Пресненский'));
   });
 
   it('changes the server at once and keeps the screen for the organisation, which closes it', async () => {

@@ -1,5 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { TVERSKOI_PACK } from '../data/bundled';
 import { renderApp } from '../test/renderApp';
 
 type User = Awaited<ReturnType<typeof renderApp>>['user'];
@@ -34,11 +35,11 @@ describe('documents menu', () => {
       'Уставы организаций',
       'Правила проекта',
     ]);
-    expect(documentRows()).toHaveLength(70);
+    expect(documentRows()).toHaveLength(TVERSKOI_PACK.documents.length);
     expect(documentRows().slice(0, 3).map((row) => row.textContent)).toEqual([
       'КонституцияКонституция РО117',
       'УКУголовный кодекс170',
-      'КоАПКодекс об административных правонарушениях150',
+      'КоАПКодекс об административных правонарушениях152',
     ]);
     const tags = within(menu()).getByRole('group', { name: 'Виды документов' });
     expect(within(tags).getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual(['Все', 'Кодексы', 'ФКЗ', 'ФЗ', 'Москва', 'Уставы', 'Правила']);
@@ -50,12 +51,12 @@ describe('documents menu', () => {
     await user.click(within(menu()).getByRole('button', { name: 'Правила' }));
     expect(documentRows().map((row) => row.textContent)).toEqual([
       'ПравилаОсновные правила проекта99',
-      'ПравилаПравила государственных организаций118',
+      'ПравилаПравила государственных организаций114',
       'ПравилаПравила криминальных организаций53',
       'ПравилаПравила для лидеров фракций41',
       'ПравилаПравила военного положения20',
       'ПравилаПравила перехвата поставок63',
-      'ПравилаПравила ограблений и похищений52',
+      'ПравилаПравила ограблений и похищений53',
       'ПравилаПравила ограбления бизнесов14',
       'ПравилаПравила ограбления банков19',
       'ПравилаПравила захвата цехов и дилеров15',
@@ -74,10 +75,11 @@ describe('documents menu', () => {
     await user.click(within(menu()).getByRole('button', { name: 'ФКЗ' }));
     expect(groups().map((g) => g.getAttribute('aria-label'))).toEqual(['Федеральные конституционные законы']);
     expect(documentRows().map((row) => row.textContent)).toEqual([
-      '1-ФКЗО Правительстве46',
+      '1-ФКЗО Правительстве21',
       '2-ФКЗО Государственной Думе35',
       '3-ФКЗО вводимых правовых режимах14',
-      '4-ФКЗО судебной системе и судопроизводстве136',
+      '4-ФКЗО судебной системе и судопроизводстве132',
+      '5-ФКЗО Совете Безопасности13',
       'ФКЗО Конституционном Собрании9',
     ]);
   });
@@ -89,9 +91,9 @@ describe('documents menu', () => {
     expect(own).toHaveAccessibleName('ГИБДД · ваша организация');
     expect(within(own).getAllByRole('button').map((b) => b.textContent)).toEqual([
       'ПДДПравила дорожного движения123',
-      'КоАПКодекс об административных правонарушениях150',
+      'КоАПКодекс об административных правонарушениях152',
       '15-ФЗОб организации дорожного движения7',
-      'УставУстав ГИБДД112',
+      'УставУстав ГИБДД118',
       '6-ФЗО полиции32',
       'ПоложениеО порядке учреждения и упразднения отделов в органах внутренних дел20',
     ]);
@@ -107,12 +109,12 @@ describe('documents menu', () => {
     expect(groups()[0]).toHaveAccessibleName('Кодексы и Конституция');
   });
 
-  it('gives the Следственный комитет its laws and all five regulations', async () => {
+  it('gives the Следственный комитет its laws and all six regulations', async () => {
     const { user } = await renderApp({ profile: { organization: 'sk' } });
     await openMenu(user);
     const [own] = groups();
     expect(own).toHaveAccessibleName('Следственный комитет · ваша организация');
-    expect(within(own).getAllByRole('button')).toHaveLength(7);
+    expect(within(own).getAllByRole('button')).toHaveLength(8);
   });
 
   it('filters by name or badge', async () => {
@@ -132,7 +134,7 @@ describe('documents menu', () => {
     expect(documentRows().map((row) => row.textContent)).toEqual(['МоскваУстав города Москвы21']);
     await user.clear(filter());
     await user.type(filter(), 'регламент');
-    expect(documentRows().map((row) => row.textContent)).toEqual(['РегламентВнутренний регламент сотрудников ФСО67', 'РегламентРегламент Государственной Думы59']);
+    expect(documentRows().map((row) => row.textContent)).toEqual(['РегламентВнутренний регламент сотрудников ФСО67', 'РегламентРегламент Государственной Думы54']);
     await user.clear(filter());
     await user.type(filter(), 'кулинария');
     expect(within(menu()).getByRole('status', { name: 'Ничего не найдено' })).toHaveTextContent('Нет документа «кулинария»');
@@ -201,7 +203,7 @@ describe('searching one document', () => {
     expect(screen.getByText('170 статей')).toBeInTheDocument();
     const toc = screen.getByLabelText('Оглавление: Уголовный кодекс');
     const [first] = within(toc).getAllByRole('region');
-    expect(within(first).getByRole('heading')).toHaveTextContent('Глава 1. Задачи и принципы Уголовного кодекса Российского Округа');
+    expect(within(first).getByRole('heading')).toHaveTextContent('Глава 1. Задачи и принципы Уголовного кодекса России Онлайн');
     expect(within(toc).getAllByRole('region', { name: /^Глава / }).length).toBeGreaterThan(10);
 
     await user.keyboard('{ArrowDown}{ArrowRight}');
@@ -254,13 +256,13 @@ describe('document catalogue search', () => {
     await openMenu(user);
     const count = () => within(menu()).getByRole('status', { name: 'Результат фильтра документов' });
     expect(documentRows().length).toBeGreaterThan(65);
-    expect(count()).toHaveTextContent('Документов: 70');
+    expect(count()).toHaveTextContent('Документов: ' + TVERSKOI_PACK.documents.length);
     await user.type(filter(), 'коап');
     expect(count()).toHaveTextContent('Документов: 1');
     await user.click(within(menu()).getByRole('button', { name: 'Очистить фильтр документов' }));
     expect(filter()).toHaveValue('');
     expect(filter()).toHaveFocus();
-    expect(count()).toHaveTextContent('Документов: 70');
+    expect(count()).toHaveTextContent('Документов: ' + TVERSKOI_PACK.documents.length);
   });
 
   it('finds words in any order and a law number without a hyphen, then opens it with Enter', async () => {

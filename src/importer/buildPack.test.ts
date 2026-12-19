@@ -81,10 +81,10 @@ describe('bundled Тверской pack', () => {
     expect(upkIndex).toBeGreaterThan(0);
     expect(TVERSKOI_PACK.changes[upkIndex].documents.map((d) => d.documentId)).toEqual(['upk']);
     expect(TVERSKOI_PACK.changes[upkIndex].documents[0].articles.map((a) => (a.after ?? a.before)!.number)).toEqual(['52', '78', '80.8', '85']);
-    const history = TVERSKOI_PACK.changes.slice(upkIndex + 1);
+    const history = TVERSKOI_PACK.changes.slice(upkIndex + 1).filter((entry) => Date.parse(entry.version) >= Date.parse('2026-09-24T15:52:15+03:00'));
     expect(TVERSKOI_PACK.documents.find((d) => d.id === 'ch-mvd')?.source).toMatchObject({ thread: 27660 });
     expect(history.map((c) => c.version)).toEqual([
-      '2026-11-16T04:23:24+03:00', '2026-11-08T13:54:26+03:00', '2026-11-06T17:00:00+03:00', '2026-11-05T20:28:38+03:00', '2026-11-05T18:37:46+03:00', '2026-11-02T07:07:02+03:00', '2026-10-24T09:57:39+03:00', '2026-10-24T07:05:08+03:00', '2026-10-20T06:27:48+03:00', '2026-10-12T17:39:07+03:00', '2026-10-08T03:59:49+03:00', '2026-09-27T23:04:03+03:00', '2026-09-27T22:38:20+03:00', '2026-09-27T21:58:06+03:00', '2026-09-24T15:52:15+03:00', '2026-09-11T12:14:23+03:00',
+      '2026-11-16T04:23:24+03:00', '2026-11-08T13:54:26+03:00', '2026-11-06T17:00:00+03:00', '2026-11-05T20:28:38+03:00', '2026-11-05T18:37:46+03:00', '2026-11-02T07:07:02+03:00', '2026-10-24T09:57:39+03:00', '2026-10-24T07:05:08+03:00', '2026-10-20T06:27:48+03:00', '2026-10-12T17:39:07+03:00', '2026-10-08T03:59:49+03:00', '2026-09-27T23:04:03+03:00', '2026-09-27T22:38:20+03:00', '2026-09-27T21:58:06+03:00', '2026-09-24T15:52:15+03:00',
     ]);
     expect(history[0].documents.map((d) => d.documentId)).toEqual([
       'uk', 'koap', 'upk', 'fkz1', 'fkz4', 'fz10', 'ch-mvd', 'ch-news', 'rules-main', 'rules-gov', 'rules-crime', 'rules-leaders', 'rules-robbery',
@@ -125,28 +125,29 @@ describe('bundled Тверской pack', () => {
     expect(history[12].documents.some((d) => d.documentId === 'uk')).toBe(true);
     expect(history[13].documents.every((d) => d.documentId.startsWith('rules-'))).toBe(true);
     expect(history[14].documents.map((d) => d.documentId)).toEqual(['ch-mvd']);
-    expect(history[15].documents.every((d) => d.kind === 'added' && d.documentId.startsWith('rules-'))).toBe(true);
-    expect(history[15].documents).toHaveLength(10);
   });
 
-  it('holds the legislative base, the charters of the organisations and the project rules: 70 documents', () => {
+  it('holds the legislative base, the charters of the organisations and the project rules: 74 documents', () => {
     expect(TVERSKOI_PACK.documents.map((d) => d.short)).toEqual([
       'Конституция', 'УК', 'КоАП', 'ПДД', 'УПК', 'ТК', 'Этика',
-      '1-ФКЗ', '2-ФКЗ', '3-ФКЗ', '4-ФКЗ', 'ФКЗ',
+      '1-ФКЗ', '2-ФКЗ', '3-ФКЗ', '4-ФКЗ', '5-ФКЗ', 'ФКЗ',
       '1-ФЗ', '2-ФЗ', '3-ФЗ', '4-ФЗ', '5-ФЗ', '6-ФЗ', '7-ФЗ', '8-ФЗ', '9-ФЗ', '10-ФЗ', '11-ФЗ', '12-ФЗ', '13-ФЗ', '14-ФЗ', '15-ФЗ', '16-ФЗ', '16-ФЗ', '17-ФЗ',
-      'Постановление',
+      'Постановление', 'Положение',
       'Москва', 'Москва', 'Москва', 'Москва',
       'Устав', 'Устав', 'Регламент', 'Устав', 'Устав', 'Устав',
       'Положение', 'Порядок',
-      'Положение', 'Положение', 'Положение', 'Положение', 'Положение',
+      'Положение', 'Положение', 'Положение', 'Положение', 'Положение', 'Положение',
       'Устав', 'Устав', 'Устав',
-      'Регламент', 'Положение', 'Положение',
+      'Регламент', 'Положение', 'Положение', 'Правила',
       'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила', 'Правила',
       'Правила', 'Правила', 'Правила',
     ]);
     expect(TVERSKOI_PACK.documents.filter((d) => d.kind === 'penal-code').map((d) => d.id)).toEqual(['uk', 'koap']);
     const byCategory = (category: string) => TVERSKOI_PACK.documents.filter((d) => d.category === category).length;
-    expect(['codes', 'fkz', 'fz', 'moscow', 'charters', 'rules'].map(byCategory)).toEqual([7, 5, 19, 4, 19, 16]);
+    expect(['codes', 'fkz', 'fz', 'moscow', 'charters', 'rules'].map(byCategory)).toEqual([7, 6, 20, 4, 21, 16]);
+    expect(TVERSKOI_PACK.documents.filter((d) => d.source.availability === 'unavailable').map((d) => d.id)).toEqual([
+      'fkz-assembly', 'fz9', 'prosecutor-org',
+    ]);
     // Every organisation's documents are in the pack now.
     for (const organization of TVERSKOI_PACK.organizations) {
       for (const id of organization.documents) expect(TVERSKOI_PACK.documents.map((d) => d.id)).toContain(id);

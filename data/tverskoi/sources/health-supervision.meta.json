@@ -1,0 +1,24 @@
+{
+  "id": "health-supervision",
+  "short": "Положение",
+  "title": "О Федеральной службе по надзору в сфере здравоохранения",
+  "aliases": [
+    "росздравнадзор"
+  ],
+  "kind": "law",
+  "category": "fz",
+  "format": "sections",
+  "unit": "point",
+  "headings": "^[IVX]+\\. ",
+  "thread": 34843,
+  "url": "https://forum.russia.online/threads/polozheniye-o-federal-noi-sluzhbe-po-nadzoru-v-sfere-zdravookhraneniya.34843/",
+  "catalog": "https://forum.russia.online/forums/kabinet-prem-yer-ministra.1548/",
+  "postIds": [
+    105811
+  ],
+  "posted": "2026-10-09T03:42:34+03:00",
+  "lastEdited": "2026-10-09T03:42:34+03:00",
+  "checkedAt": "2026-12-18T21:19:45.932Z",
+  "snapshotAt": "2026-12-18",
+  "editDateKnown": false
+}

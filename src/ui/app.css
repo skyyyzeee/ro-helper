@@ -35,6 +35,7 @@ input {
 /* Stage: fills the Tauri window. In the browser preview it paints a stand-in game scene
    and places the overlay on the right third, as it opens by default in the game. */
 .stage {
+  container: stage / size;
   position: fixed;
   inset: 0;
 }
@@ -70,15 +71,16 @@ input {
 
 .stage--preview .shell {
   position: absolute;
-  top: max(24px, calc(50vh - 310px));
+  top: max(24px, calc(50% - 310px));
   right: 24px;
   width: auto;
-  height: min(620px, calc(100vh - 48px));
+  max-width: calc(100% - 48px);
+  height: min(620px, calc(100% - 48px));
 }
 
 .stage--preview .shell > .overlay {
-  flex: none;
-  width: min(880px, calc(100vw - 48px));
+  flex: 0 1 880px;
+  width: 880px;
 }
 
 /* Glass panel */
@@ -3426,7 +3428,7 @@ input {
 /* The servers as tiles in a row: the mark on top, the name, the note. */
 .ob__options--tiles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -6480,43 +6482,73 @@ select option {
 .wiki__make-parts { grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); }
 .wiki__make-parts li > span { min-width: 0; overflow-wrap: anywhere; }
 .wiki__make-parts li > b { white-space: nowrap; }
+/* The stage's percentages account for the user's zoom, unlike viewport units. */
+@container stage (max-width: 760px) or (max-height: 500px) {
+  .stage--preview .shell { top: 0; right: 0; max-width: 100%; height: 100%; }
+}
+
 /* Desktop workspace: readable documents, restrained surfaces and a bounded calculator. */
 .shell { gap: 0; background: transparent; border-radius: 10px; overflow: hidden; }
-.shell > .overlay { min-width: 0; }
+.shell > .overlay { min-width: 0; container: overlay / size; }
 .glass { background: var(--glass-bg); backdrop-filter: var(--glass-filter); text-shadow: none; box-shadow: none; }
 .overlay { border-radius: 10px; --radius-panel: 10px; --radius-field: 7px; --radius-card: 7px; --radius-control: 6px; }
 .overlay__head { height: 56px; box-sizing: border-box; border-bottom: 1px solid var(--line); }
-.rail { width: 72px; box-sizing: border-box; padding: 12px 0; background: rgb(var(--night-1)); gap: 4px; }
+.rail { width: 72px; box-sizing: border-box; padding: 12px 0; background: var(--pane-bg); gap: 4px; }
 .rail__item { width: 64px; height: 56px; border-radius: 6px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
 .rail__item svg { width: 20px; height: 20px; }
 .rail__label { font-size: 10px; line-height: 12px; max-width: 64px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .overlay__content:has(> .search-workspace) { padding: 0; overflow: hidden; display: flex; min-height: 0; }
 .search-workspace { display: grid; grid-template-columns: minmax(260px, .9fr) minmax(300px, 1.3fr); flex: 1; min-width: 0; min-height: 0; }
 .search-workspace__results { overflow-y: auto; min-width: 0; padding: 8px 16px 16px; }
-.search-workspace__reader { overflow-y: auto; min-width: 0; padding: 24px; background: rgb(var(--night-3)); border-left: 1px solid var(--line); }
+.search-workspace__reader { overflow-y: auto; min-width: 0; padding: 24px; background: var(--reader-bg); border-left: 1px solid var(--line); }
 .search-workspace__reader .art { max-width: 760px; margin: 0 auto; }
 .search-workspace__reader .art__title { font-size: 22px; line-height: 1.35; }
 .search-workspace__reader .art__parts { font-size: 14px; line-height: 1.7; }
 .search-workspace__results .row { border-radius: 6px; margin: 2px 0; padding: 4px 8px 4px 4px; }
 .search-workspace__results .row__main { padding: 8px; gap: 4px; }
 .search-workspace__results .row__line { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
-.search-workspace__results .ttl { flex: 1 1 65%; white-space: normal; line-height: 20px; }
+/* Keep the code, number and jurisdiction in view above long titles. */
+.search-workspace__results .row__line > :is(.badge, .num, .jur) { order: -1; }
+.search-workspace__results .ttl { flex: 1 1 65%; white-space: normal; overflow-wrap: anywhere; line-height: 20px; }
 /* The punishment whole, on its own line: it is what the search was for (it was cut at 40% of the row). */
 .search-workspace__results .row:not(.row--tile) .pen { flex-basis: 100%; margin: 0; text-align: left; font-size: 12px; }
 .search-workspace__results .row--selected { background: rgb(var(--ink) / .085); box-shadow: inset 2px 0 var(--accent-line); }
 .search-workspace__results .ai-offer { font-size: 12px; padding: 12px; }
-.shell > .calc { width: 320px; flex: 0 0 320px; border-radius: 0; border: 0; border-left: 1px solid var(--line); order: -1; background: rgb(var(--night-2)); }
+.shell > .calc { width: 320px; flex: 0 0 320px; border-radius: 0; border: 0; border-left: 1px solid var(--line); order: -1; }
 .overlay__foot { height: 36px; box-sizing: border-box; align-items: center; padding: 0 16px; gap: 16px; font-size: 11px; }
 @media (max-width: 1100px) {
   .search-workspace { grid-template-columns: 1fr; }
   .search-workspace__reader { display: none; }
 }
-@media (max-width: 740px) {
-  .search-workspace { grid-template-columns: 1fr; }
-  .search-workspace__reader { display: none; }
+@container stage (max-width: 740px) {
   .shell > .calc { width: 280px; flex-basis: 280px; }
+}
+@container stage (max-width: 620px) {
+  .shell:has(> .calc) { overflow-x: auto; }
+  .shell:has(> .calc) > .overlay { min-width: min(360px, 100%); }
+}
+@container overlay (max-width: 560px) {
   .rail { width: 58px; }
   .rail__item { width: 50px; }
+  .rail__label { max-width: 100%; }
+}
+/* The calculator and zoom can leave much less room than the viewport suggests. */
+@container overlay (max-width: 680px) {
+  .search-workspace { grid-template-columns: minmax(0, 1fr); }
+  .search-workspace__reader { display: none; }
+  .overlay__head { gap: 6px; padding-inline: 8px; }
+  .overlay__head .chip--switch { min-width: 0; max-width: 46%; }
+  .overlay__head .chip--switch span:first-of-type { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .overlay__head .brand { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .overlay__foot { gap: 8px; padding-inline: 8px; }
+}
+@container overlay (max-height: 400px) {
+  .rail { padding-block: 4px; gap: 2px; overflow-y: auto; overflow-x: hidden; }
+  .rail__server { margin-bottom: 0; min-height: 28px; }
+  .rail__item { min-height: 28px; }
+  .rail__label { display: none; }
+  .overlay__head { height: 40px; }
+  .overlay__foot { display: none; }
 }
 .search-workspace:not(:has(.search-workspace__reader)) { grid-template-columns: 1fr; }
 .search-workspace__results .row:not(.row--tile) .pen { max-width: none; width: 100%; white-space: normal; line-height: 16px; }
@@ -6604,7 +6636,9 @@ select option {
   .settings__body { padding: 18px 14px 24px; }
 }
 /* Document catalogue: persistent categories and room for full law names. */
-.drawer.documents-catalog { inset: 0; width: auto; display: grid; grid-template-columns: 180px minmax(0, 1fr); grid-template-rows: 54px minmax(0, 1fr); background: rgb(var(--night-1)); border: 0; backdrop-filter: none; animation: none; }
+/* The catalog replaces the main view. Keep the underlying text out of the glass. */
+.overlay__main:has(> .documents-catalog) > :not(.documents-catalog) { visibility: hidden; }
+.drawer.documents-catalog { inset: 0; width: auto; display: grid; grid-template-columns: 180px minmax(0, 1fr); grid-template-rows: 54px minmax(0, 1fr); background: transparent; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; animation: none; }
 .documents-catalog .drawer__head { grid-column: 1 / -1; height: auto; padding: 0 16px; border-bottom: 1px solid var(--line); }
 .documents-catalog .drawer__title { font-size: 15px; font-weight: 600; }
 .documents-catalog__server { font-size: 12px; color: var(--text-muted); margin-left: 8px; }
@@ -6653,7 +6687,7 @@ select option {
 .document-workspace .row:not(.row--tile) .pen { flex-basis: 100%; max-width: none; white-space: normal; font-size: 12px; line-height: 1.5; margin-left: 0; text-align: left; }
 .document-workspace .row:not(.row--tile) .pen--muted { display: none; }
 .document-workspace .row { margin: 4px 0; border-radius: 6px; }
-.document-workspace__reading { display: flex; flex-direction: column; min-height: 0; min-width: 0; border-left: 1px solid var(--line); background: rgb(var(--night-3)); }
+.document-workspace__reading { display: flex; flex-direction: column; min-height: 0; min-width: 0; border-left: 1px solid var(--line); background: var(--reader-bg); }
 .document-workspace__steps { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--line); font-size: 11px; color: var(--text-muted); }
 .document-workspace__steps button { display: flex; align-items: center; justify-content: center; min-height: 30px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 11px; }
 .document-workspace__steps button:hover:not(:disabled) { background: var(--surface); }

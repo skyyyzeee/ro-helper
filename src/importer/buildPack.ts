@@ -33,6 +33,8 @@ export interface SourceMeta {
   headings?: string;
   tableHeadings?: boolean;
   thread: number;
+  /** Same-thread forum posts with maps that cannot be represented as law text. */
+  mapPostIds?: number[];
   url: string;
   posted: string;
   lastEdited: string;
@@ -105,6 +107,7 @@ export function buildPack(serverDir: string, server: ServerSources, reader: Sour
         ...(meta.checkedAt ? { checkedAt: meta.checkedAt } : {}),
         ...(meta.editDateKnown === false ? { editDateKnown: false as const } : {}),
         contentHash: createHash('sha256').update(text.replace(/[\u200b-\u200d\ufeff]/g, '').replace(/\s+/g, ' ').trim()).digest('hex'),
+        ...(meta.mapPostIds?.length ? { mapPostIds: meta.mapPostIds } : {}),
         thread: meta.thread, url: meta.url, posted: meta.posted, lastEdited: meta.lastEdited, snapshotAt: meta.snapshotAt,
       },
       chapters: parsed.chapters,

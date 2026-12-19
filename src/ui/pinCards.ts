@@ -2,6 +2,7 @@ import {
   SUBJECT_LABELS,
   articleLabel,
   articleTitle,
+  formatJurisdiction,
   formatRubles,
   leadPart,
   pointLabel,
@@ -44,14 +45,20 @@ export function articlePinCard(hit: SearchHit, rules?: CalculatorRules): PinCard
   const warning = only && rules?.jurisdictionWarnings[only];
   // The rules of the project and the charters keep their punishment in a note under the article.
   const penalty = part?.punishment ? undefined : penaltyNote(hit.article);
-  const heading = `${hit.document.short} ${articleLabel(hit.article, own, hit.document.unit)}` + (title ? `. ${title}` : '');
+  const tag = part?.jurisdiction?.length ? ` (${formatJurisdiction(part.jurisdiction)})` : '';
+  const heading = `${hit.document.short} ${articleLabel(hit.article, own, hit.document.unit)}${tag}` + (title ? `. ${title}` : '');
   // Every part, numbered when there are several; a point written as a list (ФСО 5.1) shows its items too; a
   // rule, whose text is its own heading, does not repeat it.
   const several = hit.article.parts.filter((p) => p.text || p.points.length).length > 1;
-  const lines = hit.article.parts.flatMap((p) => [
-    ...(p.text ? [several && p.number ? `${p.number}. ${p.text}` : p.text] : []),
-    ...p.points.map((point) => `${pointLabel(point)} ${point.text}`),
-  ]);
+  const mixed = hit.article.parts.some((p) => p.jurisdiction?.join('/') !== part?.jurisdiction?.join('/'));
+  const lines = hit.article.parts.flatMap((p) => {
+    const label = mixed && p.jurisdiction?.length ? '(' + formatJurisdiction(p.jurisdiction) + ')' : '';
+    const text = [label, p.text].filter(Boolean).join(' ');
+    return [
+      ...(text ? [(several || mixed) && p.number ? `${p.number}. ${text}` : text] : []),
+      ...p.points.map((point) => `${pointLabel(point)} ${point.text}`),
+    ];
+  });
   return {
     id: hitKey(hit),
     kind: 'article',

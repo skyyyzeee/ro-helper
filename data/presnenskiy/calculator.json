@@ -1,0 +1,95 @@
+{
+  "criminalCode": "uk",
+  "combine": {
+    "kind": "absorption",
+    "basis": "УК ст. 59 ч. 2"
+  },
+  "stackOnce": {
+    "article": "159",
+    "basis": "УК ст. 59 ч. 4"
+  },
+  "stages": {
+    "attempt": {
+      "factor": 0.75,
+      "label": "покушение",
+      "basis": "УК ст. 56 ч. 3"
+    },
+    "preparation": {
+      "factor": 0.5,
+      "label": "приготовление",
+      "basis": "УК ст. 56 ч. 2"
+    }
+  },
+  "maxTotalMonths": {
+    "value": 120,
+    "basis": "УК ст. 49 ч. 2–3"
+  },
+  "stars": {
+    "monthsPerStar": 12,
+    "max": 5,
+    "basis": "УК ст. 50 ч. 2"
+  },
+  "categories": {
+    "basis": "УК ст. 13",
+    "list": [
+      {
+        "name": "small",
+        "label": "небольшой тяжести",
+        "maxMonths": 24
+      },
+      {
+        "name": "medium",
+        "label": "средней тяжести",
+        "maxMonths": 36
+      },
+      {
+        "name": "grave",
+        "label": "тяжкое",
+        "maxMonths": 48
+      },
+      {
+        "name": "especially-grave",
+        "label": "особо тяжкое"
+      }
+    ]
+  },
+  "bail": {
+    "by": "category",
+    "basis": "УК ст. 65",
+    "amounts": {
+      "small": 50000,
+      "medium": 75000
+    }
+  },
+  "jurisdictionWarnings": {
+    "Ф": "федеральная юрисдикция — проверьте подследственность по ст. 80 УПК",
+    "В": "военная юрисдикция — проверьте подследственность по ст. 80 УПК"
+  },
+  "administrative": {
+    "code": "koap",
+    "sum": {
+      "basis": "КоАП ст. 4.6"
+    },
+    "fine": {
+      "min": 500,
+      "max": {
+        "citizen": 100000,
+        "official": 150000,
+        "legal": 1000000
+      },
+      "basis": "КоАП ст. 3.5"
+    },
+    "arrest": {
+      "maxDays": 24,
+      "basis": "КоАП ст. 3.8"
+    },
+    "bail": {
+      "perDay": 4000,
+      "basis": "КоАП ст. 4.3 ч. 3"
+    }
+  },
+  "scope": {
+    "label": "Внесудебный расчёт. Для неосторожных преступлений со сроком свыше трёх лет отдельно проверьте категорию и залог",
+    "basis": "УК ст. 13 ч. 3, ст. 43, 65"
+  }
+}

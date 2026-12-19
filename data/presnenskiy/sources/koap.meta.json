@@ -1,0 +1,21 @@
+{
+  "id": "koap",
+  "short": "КоАП",
+  "title": "Кодекс об административных правонарушениях",
+  "aliases": [
+    "коап"
+  ],
+  "kind": "penal-code",
+  "category": "codes",
+  "format": "administrative-code",
+  "thread": 51573,
+  "url": "https://forum.russia.online/threads/kodeks-ob-administrativnykh-pravonarusheniyakh-rossii-onlain.51573/",
+  "posted": "2026-12-06T21:05:41+03:00",
+  "lastEdited": "2026-12-11T18:42:01+03:00",
+  "snapshotAt": "2026-12-18",
+  "catalog": "https://forum.russia.online/forums/zakonodatel-naya-baza.1652/",
+  "postIds": [
+    159930
+  ],
+  "checkedAt": "2026-12-18T21:18:14.811Z"
+}

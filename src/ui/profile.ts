@@ -22,6 +22,7 @@ export const SERVERS: ServerChoice[] = [
   { id: 'tverskoi', name: 'Тверской' },
   { id: 'arbatskiy', name: 'Арбатский' },
   { id: 'kutuzovskiy', name: 'Кутузовский', note: 'для новичков' },
+  { id: 'presnenskiy', name: 'Пресненский' },
 ].map((server) => ({ ...server, status: SERVER_INFO[server.id] ? ('active' as const) : ('soon' as const) }));
 
 const MODIFIERS = ['Ctrl', 'Alt', 'Shift'];

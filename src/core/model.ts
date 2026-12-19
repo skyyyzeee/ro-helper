@@ -96,6 +96,8 @@ export interface DocumentSource {
   /** A missing forum source is retained for reading, but its currency cannot be confirmed. */
   availability?: 'unavailable';
   thread: number;
+  /** Same-thread forum posts with maps that cannot be represented as law text. */
+  mapPostIds?: number[];
   url: string;
   posted: string;
   /** When the first post was last edited: this is the date the law is current as of. */
@@ -153,7 +155,7 @@ export interface CalculatorRules {
   /** Absorption only: an article whose punishment may be added once on top of the strictest one. */
   stackOnce?: Based & { article: string; condition?: 'during-procedure'; outsideCap?: boolean };
   stages: Record<'attempt' | 'preparation', Based & { factor: number; label: string }>;
-  maxTotalMonths: Based & { value: number };
+  maxTotalMonths: Based & { value: number; duringProcedure?: Based & { article: string; value: number } };
   /**
    * The wanted level: «term» turns the total term into stars (Тверской), «charges» takes the highest
    * priority the charged articles carry (Кутузовский). A server whose laws say neither has none.
@@ -173,6 +175,11 @@ export interface CalculatorRules {
        * stars or more, or whose punishment adds «запись о судимости», brings one (УК ст. 5.8 ч. 1).
        */
       withoutRecord?: Based & { minStars: number };
+      /** Bail is barred if the combination of offences itself produces a criminal record. */
+      withoutRecordByCategory?: Based & {
+        minCharges: number;
+        categoryCounts: { categories: string[]; minCharges: number }[];
+      };
       excludedArticles?: string[];
       maxCharges?: number;
       conditions?: string;
@@ -251,7 +258,8 @@ export interface Dictionary {
  * The shape of a pack the app reads. Installed copies take newer laws from GitHub only in the shape they
  * know: bump it whenever a pack changes in a way an older app would misread.
  */
-export const PACK_FORMAT = 2;
+// Version 3 requires the detention-specific cap and the criminal-record rules for bail.
+export const PACK_FORMAT = 3;
 
 export interface ServerPack {
   /** The shape this pack is written in: see `PACK_FORMAT`. */
