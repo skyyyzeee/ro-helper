@@ -256,9 +256,9 @@ function CriminalSection({ result, criminal, onMode, onUpdate, onRemove, onOpenS
                     {stage === 'attempt' ? 'покушение' : 'приготовление'}
                   </button>
                 ))}
-                {r.conditionalStack && (
+                {(r.conditionalStack || r.conditionalCap) && (
                   <button type="button" className={r.item.duringProcedure ? 'mod mod--on' : 'mod'} aria-pressed={!!r.item.duringProcedure} onClick={() => onUpdate(r.item, { duringProcedure: !r.item.duringProcedure })}>
-                    Оскорбление во время процессуальных действий
+                    {r.conditionalCap ? 'Оскорбление непосредственно в ходе задержания' : 'Оскорбление во время процессуальных действий'}
                   </button>
                 )}
                 {variableFine?.kind === 'fine-multiple' && (

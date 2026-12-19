@@ -17,6 +17,7 @@ describe('first launch', () => {
     expect(radio('Сервер', /Тверской/)).toHaveAttribute('aria-checked', 'true');
     expect(radio('Сервер', /Арбатский/)).toBeEnabled();
     expect(radio('Сервер', /Кутузовский/)).toBeEnabled();
+    expect(radio('Сервер', /Пресненский/)).toBeEnabled();
     expect(radio('Сервер', /Кутузовский/)).toHaveTextContent('для новичков');
     await user.click(next());
 

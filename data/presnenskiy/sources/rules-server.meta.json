@@ -1,0 +1,23 @@
+{
+  "id": "rules-server",
+  "short": "Правила",
+  "title": "Серверные правила: военная база, AirDrop",
+  "aliases": [
+    "псерв"
+  ],
+  "kind": "rules",
+  "category": "rules",
+  "format": "sections",
+  "unit": "point",
+  "thread": 51455,
+  "url": "https://forum.russia.online/threads/pravila-napadeniya-oborony-voyennoi-bazy-air-drop-pravila-perekhvata-postavok.51455/",
+  "posted": "2026-12-04T19:01:25+0300",
+  "lastEdited": "2026-12-12T16:12:41+0300",
+  "snapshotAt": "2026-12-18",
+  "catalog": "https://forum.russia.online/forums/presnenskii.1682/",
+  "postIds": [
+    159568
+  ],
+  "checkedAt": "2026-12-18T21:18:14.811Z",
+  "headings": "^(Нападение на армию|Правила войны за AirDrop|3[.] Правила перехвата поставок)$"
+}

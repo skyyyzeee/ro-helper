@@ -159,15 +159,15 @@ export function ArticleView({
                   ))}
                   <PunishmentLines part={part} />
                   {!part.punishment && part.stars && <p className="part-card__meta">{starsHint(part.stars, monthsPerStar)}</p>}
-                  {details && (part.jurisdiction || (part.stars && part.punishment)) && (
+                  {(!!part.jurisdiction?.length || (details && part.stars && part.punishment)) && (
                     <div className="part-card__tags">
-                      {part.jurisdiction && (
+                      {!!part.jurisdiction?.length && (
                         <span className="tag-group">
                           <JurisdictionPill jurisdiction={part.jurisdiction} />
-                          <span>{jurisdictionText(part.jurisdiction)}</span>
+                          {details && <span>{jurisdictionText(part.jurisdiction)}</span>}
                         </span>
                       )}
-                      {part.stars && part.punishment && (
+                      {details && part.stars && part.punishment && (
                         <span className="tag-group">
                           <Stars stars={part.stars} size={14} />
                           <span>{starsHint(part.stars, monthsPerStar)}</span>
@@ -220,6 +220,17 @@ export function ArticleView({
           Тема на форуме <ExternalIcon />
         </button>
       </div>
+
+      {!!document.source.mapPostIds?.length && (
+        <div className="art__meta">
+          <span>Карты территорий на форуме</span>
+          {document.source.mapPostIds.map((id, i) => (
+            <button key={id} className="link" type="button" onClick={() => void platform.openExternal(document.source.url + '#post-' + id)}>
+              Часть {i + 1} <ExternalIcon />
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="art__actions">
         <button className={pinned ? 'btn btn--on art__grow' : 'btn art__grow'} type="button" aria-pressed={pinned} onClick={onPin}>

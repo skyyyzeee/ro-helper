@@ -19,7 +19,7 @@ const calc = (numbers: (string | ChargeItem)[], mode: Mode = 'custody', priority
 describe('the Кутузовский calculator', () => {
   it('reads the article: the jurisdiction in the heading, the wanted priority and the term', () => {
     const theft = charge('10.3');
-    expect(theft.article.title).toMatch(/^Кража/);
+    expect(theft.part.text).toMatch(/^Кража/);
     expect(theft.part.jurisdiction).toEqual(['Ф', 'Р']);
     expect(theft.part.stars).toEqual({ min: 3, max: 3 });
     expect(theft.part.punishment?.alternatives).toEqual([{ kind: 'imprisonment', months: 30 }]);
@@ -28,6 +28,16 @@ describe('the Кутузовский calculator', () => {
   it('keeps a criminal record as an addition to the punishment', () => {
     const robbery = charge('10.6');
     expect(robbery.part.punishment?.additional).toContain('запись о судимости');
+  });
+
+  it('uses the renumbered chapter 16 and excludes the repealed article', () => {
+    const repealed = uk.articles.find((article) => article.number === '16.8')!;
+    expect(repealed.parts.some((part) => part.punishment)).toBe(false);
+    const falseReport = charge('16.9');
+    expect(falseReport.part.text).toMatch(/^Заведомо ложный донос/);
+    expect(falseReport.part.jurisdiction).toEqual(['Ф', 'Р', 'С']);
+    expect(falseReport.part.stars).toEqual({ min: 2, max: 2 });
+    expect(calc([falseReport], 'custody', 2)).toMatchObject({ term: 20, stars: 2 });
   });
 
   it('lets the strictest charge absorb the rest (УК ст. 5.2 ч. 3)', () => {

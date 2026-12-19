@@ -155,6 +155,12 @@ function Charter({ cards, name, onOpen, onCopy }: { cards: CharterCard[]; name: 
                   </ul>
                 ))}
               {card.text && <p>{card.text}</p>}
+              {card.table?.length ? (
+                <details>
+                  <summary className="link">Таблица из главы {card.chapterTable}</summary>
+                  {card.table.map((row, i) => <p key={i}>{row.replace(/\t/g, ' — ')}</p>)}
+                </details>
+              ) : null}
               <div className="dept__refs">
                 {card.articles.map((article) => (
                   <button key={article.id} className="link" type="button" onClick={() => onOpen({ article, document: card.source })}>

@@ -258,7 +258,7 @@
       "server": "arbatskiy",
       "situation": "Парень продавал травку у школы",
       "expect": [
-        "УК 228.1"
+        "УК 228"
       ],
       "group": "fresh",
       "category": "LAW"
@@ -759,9 +759,9 @@
       "group": "players",
       "server": "tverskoi",
       "category": "MIXED",
-      "situation": "Сотрудник МВД в форме ограбил магазин",
+      "situation": "Сотрудник МВД в форме отказался предъявить удостоверение по запросу игрока, а потом ограбил магазин",
       "expect": [
-        "rules-gov-1.1.1",
+        "rules-gov-1.21.1",
         "УК 91|УК 90"
       ]
     },

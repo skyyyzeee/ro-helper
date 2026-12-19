@@ -13,8 +13,9 @@ export function DocBadge({ document }: { document: LawDocument }) {
 }
 
 export function JurisdictionPill({ jurisdiction }: { jurisdiction: Jurisdiction[] }) {
+  if (!jurisdiction.length) return null;
   const federalOnly = jurisdiction.length === 1 && jurisdiction[0] === 'Ф';
-  return <span className={federalOnly ? 'jur jur--federal' : 'jur'}>{formatJurisdiction(jurisdiction)}</span>;
+  return <span title={`Подследственность: ${jurisdictionText(jurisdiction)}`} className={federalOnly ? 'jur jur--federal' : 'jur'}>{formatJurisdiction(jurisdiction)}</span>;
 }
 
 const JURISDICTION_NAMES: Record<Jurisdiction, { name: string; who: string }> = {

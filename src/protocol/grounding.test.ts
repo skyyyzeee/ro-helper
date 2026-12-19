@@ -59,9 +59,9 @@ describe('hard gates: what the model makes up never comes out confirmed', () => 
   });
 
   it('an article of another server', () => {
-    // Арбатский's article 205 is absent from Тверской, whose terrorism provision has another number.
-    expect(ARBATSKIY_PACK.documents.find((d) => d.id === 'uk')?.articles.some((a) => a.number === '205')).toBe(true);
-    expect(caught(good({ norms: [{ ...good().norms[0], source: 'S5', ref: 'УК ст. 205' }] }))).toMatch(/УК ст\. 205: такой нормы нет/);
+    // Арбатский's article 319.1 is absent from Тверской, whose terrorism provision has another number.
+    expect(ARBATSKIY_PACK.documents.find((d) => d.id === 'uk')?.articles.some((a) => a.number === '319.1')).toBe(true);
+    expect(caught(good({ norms: [{ ...good().norms[0], source: 'S5', ref: 'УК ст. 319.1' }] }))).toMatch(/УК ст\. 319\.1: такой нормы нет/);
   });
 
   it('a figure the sources do not have — in the punishment or in a step of the procedure', () => {

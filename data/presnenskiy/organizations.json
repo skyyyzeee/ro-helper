@@ -1,0 +1,17 @@
+[
+  {"id": "mvd", "name": "МВД", "kind": "state", "force": true,"documents": ["fz-police", "upk", "koap", "fz-ord", "ch-mvd"]},
+  {"id": "gibdd", "name": "ГИБДД", "kind": "state", "force": true,"documents": ["pdd", "koap", "fz-police", "ch-gibdd-units", "ch-gibdd"]},
+  {"id": "fsb", "name": "ФСБ", "kind": "state", "force": true,"documents": ["fz-fsb", "fz-ord", "upk", "ch-fsb"]},
+  {"id": "fso", "name": "ФСО", "kind": "state", "force": true,"documents": ["fz-fso", "fz-territory", "ch-fso"]},
+  {"id": "army", "name": "Армия", "kind": "state", "force": true,"documents": ["fz-army", "fz-weapons", "ch-army", "ch-army-guard", "ch-army-discipline", "ch-army-structure", "ch-army-access"]},
+  {"id": "sk", "name": "Следственный комитет", "kind": "state", "force": true,"documents": ["fz-sk", "upk", "fz-ord", "sk-main"]},
+  {"id": "prosecutor", "name": "Прокуратура", "kind": "state", "force": true,"documents": ["fz-prosecutor", "upk", "prosecutor-ranks", "prosecutor-rules"]},
+  {"id": "court", "name": "Суд", "kind": "state", "documents": ["fkz-court", "upk", "ch-judicial"]},
+  {"id": "government", "name": "Правительство", "kind": "state", "force": true,"documents": ["fkz-gov", "fz-justice", "fz-elections", "fkz-acts", "ch-gov"]},
+  {"id": "duma", "name": "Государственная Дума", "kind": "state", "documents": ["fkz-duma", "fkz-parties", "fkz-acts", "ch-duma"]},
+  {"id": "hospital", "name": "Больница", "kind": "state", "documents": ["fz-health", "ch-hospital"]},
+  {"id": "advocate", "name": "Адвокатура", "kind": "state", "documents": ["fz-advocacy", "upk", "fz-justice"]},
+  {"id": "news", "name": "Вести Москвы", "kind": "state", "documents": ["fz-media", "ch-news", "ch-news-edit"]},
+  {"id": "opg", "name": "ОПГ", "kind": "crime", "documents": ["rules-crime", "rules-war", "rules-robbery", "rules-business", "rules-bank", "rules-workshops", "rules-supply", "rules-fort", "rules-server"]},
+  {"id": "none", "name": "Без организации", "documents": []}
+]

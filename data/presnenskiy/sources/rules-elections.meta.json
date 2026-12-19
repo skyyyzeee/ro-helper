@@ -1,0 +1,22 @@
+{
+  "id": "rules-elections",
+  "short": "Правила",
+  "title": "Правила предвыборной гонки",
+  "aliases": [
+    "пвыборы"
+  ],
+  "kind": "rules",
+  "category": "rules",
+  "format": "points",
+  "unit": "point",
+  "thread": 51454,
+  "url": "https://forum.russia.online/threads/pravila-predvybornoi-gonki.51454/",
+  "posted": "2026-12-04T19:00:29+0300",
+  "lastEdited": "2026-12-04T19:25:54+0300",
+  "snapshotAt": "2026-12-18",
+  "catalog": "https://forum.russia.online/forums/presnenskii.1682/",
+  "postIds": [
+    159567
+  ],
+  "checkedAt": "2026-12-18T21:18:14.811Z"
+}

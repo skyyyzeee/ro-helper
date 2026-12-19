@@ -38,11 +38,11 @@ const OLD_GIBDD = [
 ].join('\n');
 
 const COUNTS: [string, LawFormat, number][] = [
-  ['ch-mvd', 'points', 233], ['ch-gibdd', 'points', 112], ['ch-fso', 'points', 202], ['ch-hospital', 'points', 229], ['ch-news', 'points', 90],
-  ['sk-structure', 'points', 61], ['sk-service', 'points', 21], ['sk-ranks', 'points', 12],
-  ['rules-main', 'points', 99], ['rules-gov', 'points', 118], ['rules-crime', 'points', 53],
-  ['ch-army', 'law', 65], ['ch-army-discipline', 'law', 49], ['ch-army-guard', 'law', 45],
-  ['sk-ethics', 'law', 10], ['sk-appeals', 'law', 17],
+  ['ch-mvd', 'points', 233], ['ch-gibdd', 'points', 118], ['ch-fso', 'points', 202], ['ch-hospital', 'points', 229], ['ch-news', 'points', 90],
+  ['sk-structure', 'points', 51], ['sk-service', 'points', 23], ['sk-ranks', 'points', 18], ['sk-control', 'points', 27],
+  ['rules-main', 'points', 99], ['rules-gov', 'points', 114], ['rules-crime', 'points', 53],
+  ['ch-army', 'law', 84], ['ch-army-discipline', 'law', 73], ['ch-army-guard', 'law', 45],
+  ['sk-ethics', 'law', 10], ['sk-appeals', 'points', 32],
 ];
 
 describe('charters, regulations and project rules (real Тверской forum text)', () => {
@@ -113,10 +113,10 @@ describe('charters, regulations and project rules (real Тверской forum t
 
   it('regulations in chapters and numbered paragraphs (Положение о структуре СК)', () => {
     const sk = parse('sk-structure');
-    expect(sk.chapters.map((c) => c.number)).toEqual(['1', '2', '3', '4', '5', '6']);
+    expect(sk.chapters.map((c) => c.number)).toEqual(['1', '2', '3', '4', '5', '6', '7', '8']);
     expect(sk.chapters[0].title).toBe('Общие положения');
     expect(point('sk-structure', '1.1').chapter).toBe('1');
-    expect(point('sk-structure', '1.1').parts[0].text.startsWith('Настоящее Положение определяет организационную структуру')).toBe(true);
+    expect(point('sk-structure', '1.1').parts[0].text).toMatch(/^Настоящее Положение устанавливает структуру/);
   });
 
   it('project rules: sections by the points’ first number, titled by the line before them', () => {
@@ -136,13 +136,12 @@ describe('charters, regulations and project rules (real Тверской forum t
     expect(crime.preface[0].startsWith('Захват территории - способ')).toBe(true);
   });
 
-  it('Army charters and two СК regulations are written in articles', () => {
+  it('reads articles in the army charters and points in the updated СК appeals regulation', () => {
     expect(parse('ch-army', 'law').articles[0]).toMatchObject({ id: 'ch-army-1.1', title: 'Соблюдение Устава' });
     expect(parse('ch-army-guard', 'law').articles[0]).toMatchObject({ number: '1', title: '' });
-    // «РАЗДЕЛ I» and on are sections, their articles numbered through the document.
-    const appeals = parse('sk-appeals', 'law');
-    expect(appeals.chapters.map((c) => [c.number, c.kind])).toEqual([['I', 'section'], ['II', 'section'], ['III', 'section'], ['IV', 'section'], ['V', 'section'], ['VI', 'section']]);
-    expect(appeals.articles[0]).toMatchObject({ id: 'sk-appeals-1', title: 'Предмет регулирования', chapter: 'I' });
+    const appeals = parse('sk-appeals');
+    expect(appeals.chapters.map((c) => c.number)).toEqual(['1', '2', '3', '4', '5', '6', '7']);
+    expect(appeals.articles[0]).toMatchObject({ id: 'sk-appeals-1.1', chapter: '1' });
   });
 });
 
@@ -182,10 +181,10 @@ const parseOn = (server: string, id: string, format: LawFormat, options: PointsO
 describe('charters of Арбатский and Кутузовский (real forum text)', () => {
   const CHARTERS: [string, string, LawFormat, number][] = [
     ['arbatskiy', 'ch-mvd', 'law', 70], ['arbatskiy', 'ch-gibdd', 'law', 34],
-    ['arbatskiy', 'ch-army', 'points', 235], ['arbatskiy', 'sk-charter', 'law', 88],
+    ['arbatskiy', 'ch-army', 'points', 235], ['arbatskiy', 'sk-charter', 'law', 91],
     ['arbatskiy', 'ch-army-discipline', 'points', 135], ['arbatskiy', 'ch-army-guard', 'points', 73],
     ['arbatskiy', 'ch-hospital', 'points', 130], ['arbatskiy', 'ch-news', 'points', 112], ['arbatskiy', 'ch-fsb', 'law', 76],
-    ['kutuzovskiy', 'ch-mvd', 'points', 323], ['kutuzovskiy', 'ch-gibdd', 'law', 33], ['kutuzovskiy', 'ch-army-discipline', 'points', 107],
+    ['kutuzovskiy', 'ch-mvd', 'points', 93], ['kutuzovskiy', 'ch-gibdd', 'law', 33], ['kutuzovskiy', 'ch-army-discipline', 'points', 110],
     ['kutuzovskiy', 'ch-hospital', 'points', 166], ['kutuzovskiy', 'ch-news', 'points', 131], ['kutuzovskiy', 'sk-appeals', 'law', 29],
   ];
 
@@ -224,7 +223,7 @@ describe('charters of Арбатский and Кутузовский (real forum 
 
 describe('the other rules of the project (real forum text, the same on every server)', () => {
   const RULES: [string, number, number][] = [
-    ['rules-leaders', 41, 27], ['rules-martial', 20, 11], ['rules-supply', 63, 52], ['rules-robbery', 52, 40], ['rules-business', 14, 11],
+    ['rules-leaders', 41, 27], ['rules-martial', 20, 11], ['rules-supply', 63, 52], ['rules-robbery', 53, 40], ['rules-business', 14, 11],
     ['rules-bank', 19, 14], ['rules-workshops', 15, 14], ['rules-fort', 35, 30], ['rules-software', 14, 6], ['rules-forum', 42, 30],
   ];
 

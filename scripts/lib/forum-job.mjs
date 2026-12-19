@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { sourceHash, AUDIT_REVISION } from './forum-audit.mjs';
 import { createSourceReader } from '../../src/importer/source.ts';
 
-const folders = ['tverskoi', 'arbatskiy', 'kutuzovskiy', '_shared'];
+const folders = ['tverskoi', 'arbatskiy', 'kutuzovskiy', 'presnenskiy', '_shared'];
 const origin = 'https://forum.russia.online';
 const statuses = new Set(['unchanged', 'changed', 'not-listed', 'catalog-unavailable', 'selection-required', 'unavailable']);
 const keyOf = row => row.server + '/' + row.doc;

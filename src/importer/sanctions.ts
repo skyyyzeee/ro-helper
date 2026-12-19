@@ -24,7 +24,7 @@ export function parseLeadingTags(line: string): LeadingTags {
   let rest = line;
   for (;;) {
     const bracket = rest.match(/^\[([^\]]*)\]\s*/);
-    const number = rest.match(/^(\d+)\.\s+/);
+    const number = rest.match(/^(\d+)\.\s+/) ?? rest.match(/^ч\.\s*(\d+)\.?\s+/i);
     if (bracket) {
       const inner = bracket[1].trim();
       const range = inner.match(/^от\s*(★+)\s*до\s*(★+)$/);
@@ -56,7 +56,7 @@ export interface SplitPenalty {
 
 /** Splits «… , — наказывается штрафом … либо лишением свободы …» into offence and clause. */
 export function splitPenalty(text: string): SplitPenalty {
-  const verb = text.match(/\s*[—–-]?\s*наказыва(?:ется|ются)\s+/);
+  const verb = text.match(/\s*[—–-]?\s*наказыва(?:ется|ются),?\s+/);
   if (verb && verb.index !== undefined) {
     return { offence: text.slice(0, verb.index).replace(/[,\s]+$/, ''), clause: text.slice(verb.index + verb[0].length) };
   }
@@ -110,19 +110,25 @@ export function parsePunishment(clause: string): ParsedPunishment {
     const term =
       alt.match(/^лишени\S*\s+свободы\s+на\s+срок\s+(?:до\s+)?(\d+)\s+месяц\S*$/i) ??
       alt.match(/^(?:до\s+)?(\d+)\s+месяц\S*\s+лишения(?:\s+свободы)?$/i);
+    const years = alt.match(/^лишением свободы на срок до (\d+) (?:лет|года?)$/i);
     const byStars = alt.match(/^лишени\S*\s+свободы\s+на\s+срок,\s+предусмотренный\s+приоритетом[^,]*,\s+где\s+1\s+приоритет\s+равняется\s+(\d+)\s+месяц\S*\s+лишения\s+свободы$/) ?? alt.match(/^лишени\S*\s+свободы\s+на\s+срок,\s+определяемый\s+из\s+расчета\s+(\d+)\s+месяц\S*\s+лишения\s+свободы\s+за\s+каждую\s+степень\s+действующего\s+розыска$/i);
 
     const bribe = alt.match(/^штраф\S*\s+в\s+размере\s+(\S+?)кратной\s+суммы\s+взятки,\s+но\s+не\s+менее\s+([\d.\s]+?)\s+рубл\S*\s+и\s+не\s+более\s+([\d.\s]+?)\s+рубл\S*$/i);
     const unpaid = alt.match(ADMIN_MULTIPLE);
+    const unpaidArbatskiy = alt.match(/^уголовный\s+штраф\s+в\s+размере\s+(\S+?)кратной\s+суммы\s+от\s+штрафа$/i);
     if (bribe && MULTIPLIERS[bribe[1]]) {
       alternatives.push({ kind: 'fine-multiple', base: 'bribe', multiplier: MULTIPLIERS[bribe[1]], min: parseAmount(bribe[2]), max: parseAmount(bribe[3]) });
     } else if (unpaid && MULTIPLIERS[unpaid[1]]) {
       alternatives.push({ kind: 'fine-multiple', multiplier: MULTIPLIERS[unpaid[1]], ...(unpaid[2] ? { min: parseAmount(unpaid[2]) } : {}) });
+    } else if (unpaidArbatskiy && MULTIPLIERS[unpaidArbatskiy[1]]) {
+      alternatives.push({ kind: 'fine-multiple', multiplier: MULTIPLIERS[unpaidArbatskiy[1]] });
     } else if (fine) {
       const [, from, to, upTo, fixed] = fine;
       if (from && to) alternatives.push({ kind: 'fine', min: parseAmount(from), max: parseAmount(to) });
       else if (upTo) alternatives.push({ kind: 'fine', max: parseAmount(upTo) });
       else alternatives.push({ kind: 'fine', min: parseAmount(fixed), max: parseAmount(fixed) });
+    } else if (years) {
+      alternatives.push({ kind: 'imprisonment', months: Number(years[1]) * 12 });
     } else if (term) {
       alternatives.push({ kind: 'imprisonment', months: Number(term[1]) });
     } else if (byStars) {
@@ -149,9 +155,10 @@ const SUBJECT_PHRASES: [RegExp, Subject][] = [
   [/\s*должностному\s+лицу(?=[\s,;—-]|$)/i, 'official'],
   [/\s*(?:организации|юридическому\s+лицу)(?=[\s,;—-]|$)/i, 'legal'],
   [/\s*гражданину(?=[\s,;—-]|$)/i, 'citizen'],
-  [/\s*(?:на|для)\s+граждан(?=[\s,;-]|$)/, 'citizen'],
-  [/\s*(?:на|для)\s+должностных\s+лиц(?=[\s,;-]|$)/, 'official'],
-  [/\s*(?:на|для)\s+юридических\s+лиц(?=[\s,;-]|$)/, 'legal'],
+  [/\s*на\s+организацию(?=[\s,;—-]|$)/i, 'legal'],
+  [/\s*(?:на|для)\s+граждан(?=[\s,;—–-]|$)/, 'citizen'],
+  [/\s*(?:на|для)\s+должностных\s+лиц(?=[\s,;—–-]|$)/, 'official'],
+  [/\s*(?:на|для)\s+юридических\s+лиц(?=[\s,;—–-]|$)/, 'legal'],
   [/\s+гражданам$/, 'citizen'],
   [/\s+должностным\s+лицам$/, 'official'],
   [/\s+юридическим\s+лицам$/, 'legal'],
@@ -161,7 +168,7 @@ const SUBJECT_PHRASES: [RegExp, Subject][] = [
 const AMOUNT = String.raw`(?:в\s+размере\s+)?(?:от\s+([\d.\s]+?)(?:\s+рубл\S*)?\s+до\s+[-—–]?\s*([\d.\s]+?)|до\s+[-—–]?\s*([\d.\s]+?)|([\d.\s]+?))\s+рубл\S*`;
 // Тверской writes «влечет наложение административного штрафа …», Арбатский just «Штраф до 10.000 рублей»:
 // the patterns ignore case so both read the same.
-const ADMIN_FINE = new RegExp(String.raw`^(?:наложени\S+\s+)?(?:административн\S+\s+)?(?:штраф\S*\s+)?` + AMOUNT + '$', 'i');
+const ADMIN_FINE = new RegExp(String.raw`^(?:наложени\S+\s+)?(?:административн\S+\s+)?(?:штраф\S*\s+(?:[-—–]\s*)?)?` + AMOUNT + '$', 'i');
 const ADMIN_MULTIPLE = /^(?:наложени\S+\s+)?(?:административн\S+\s+)?штраф\S*\s+в\s+(\S+?)кратном\s+размере\s+суммы\s+неуплаченного\s+административного\s+штрафа(?:,\s*но\s+не\s+менее\s+([\d.\s]+?)\s+рубл\S*)?$/i;
 const ADMIN_ARREST = /^административн\S+\s+арест\S*(?:\s+на(?:\s+срок)?)?\s+(до\s+)?(\d+|[а-яё]+)\s+сут\S*$/i;
 const ADMIN_LICENSE = /^лишени\S+\s+права\s+(?:на\s+)?управлени\S*\s+(?:транспортными\s+средствами|ТС)(?:\s+на\s+срок\s+до\s+(\d+|[а-яё]+)\s+(?:календарных\s+)?дн\S*)?$/i;
@@ -252,7 +259,7 @@ export function parseAdministrativeSanction(clause: string): ParsedPunishment {
     rest = rest.slice(0, suspension.index);
   }
 
-  for (const rawSegment of rest.split(/\s*;\s*/)) {
+  for (const rawSegment of rest.split(/\s*;\s*|,\s*(?=(?:на|для)\s+(?:граждан|должностных\s+лиц|юридических\s+лиц)\s*[-—–])/)) {
     let segment = rawSegment.trim();
     let subject: Subject | undefined;
     for (const [pattern, who] of SUBJECT_PHRASES) {
