@@ -1,19 +1,21 @@
 {
   "id": "sk-appeals",
   "short": "Положение",
-  "title": "О приёме и рассмотрении обращений граждан в СК",
+  "title": "О порядке приёма и рассмотрения обращений в СК",
   "aliases": [],
   "kind": "charter",
   "category": "charters",
-  "format": "law",
-  "thread": 42399,
-  "url": "https://forum.russia.online/threads/gsu-sk-o-poryadke-priyema-i-rassmotreniya-obrashchenii-grazhdan-v-organakh-sledstvennogo-komiteta-rossiiskogo-okruga.42399/",
-  "posted": "2026-10-29T04:23:44+03:00",
-  "lastEdited": "2026-11-01T01:13:12+03:00",
-  "snapshotAt": "2026-12-02",
+  "format": "points",
+  "thread": 51774,
+  "url": "https://forum.russia.online/threads/sk-ro-polozheniye-o-poryadke-priyema-i-rassmotreniya-obrashchenii.51774/",
+  "posted": "2026-12-14T00:49:42+03:00",
+  "lastEdited": "2026-12-14T00:49:42+03:00",
+  "snapshotAt": "2026-12-18",
   "catalog": "https://forum.russia.online/forums/sledstvennyi-komitet.1531/",
   "postIds": [
-    129244
+    161306
   ],
-  "checkedAt": "2026-12-02T01:05:43.166Z"
+  "checkedAt": "2026-12-18T21:19:45.932Z",
+  "unit": "point",
+  "editDateKnown": false
 }

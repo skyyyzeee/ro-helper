@@ -46,7 +46,7 @@ describe('pinning an article', () => {
     expect(screen.getByRole('article')).toBeInTheDocument();
     expect(pinnedCards(platform)[0]).toMatchObject({
       kind: 'article',
-      heading: 'УК ст. 87 ч. 2. Кража',
+      heading: 'УК ст. 87 ч. 2 (Р/Ф). Кража',
       punishment: [{ text: 'штраф до 90 000 ₽ либо 40 мес' }],
     });
     // Every part, to read over the game without the overlay (issue #19); the heading and the punishment are the part's.

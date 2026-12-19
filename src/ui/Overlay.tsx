@@ -359,6 +359,21 @@ export function Overlay({
   const rules = pack.calculator;
   const { charges, setCharges, setMode, setOffender, fineInput, setFineInput, priority, setPriority, priorityLevels, result, calculable, addable, inCalculator, entryOf, updateCharge, calculatorOpen } = useCharges(rules);
   // What the player does, for their profile and — unless turned off — the author's anonymous counts.
+  function changeServer(id: string) {
+    if (id === profile.server) return;
+    const keep = serverMeta(id).organizations.some((o) => o.id === profile.organization);
+    setCharges([]);
+    setOpen(null);
+    setQuery('');
+    setSelected(0);
+    setScopeId(null);
+    setEverywhereFor(null);
+    setChangesView(null);
+    setDiff(null);
+    setDepartment(null);
+    onProfile({ ...profile, server: id, organization: keep ? profile.organization : 'none' });
+  }
+
   const count = useStats(platform, pack.server.id);
   // The author's notice to every player, from GitHub (ticket 26).
   const announcements = useAnnouncements(pack.server.id);
@@ -1557,8 +1572,7 @@ export function Overlay({
               value={profile.server}
               onPick={(id) => {
                 // It stays open: the organisation is picked next, from the new server's own.
-                const keep = serverMeta(id).organizations.some((o) => o.id === profile.organization);
-                onProfile({ ...profile, server: id, organization: keep ? profile.organization : 'none' });
+                changeServer(id);
               }}
             />
             <h3 className="switch-pop__title">Фракция</h3>
@@ -1647,8 +1661,7 @@ export function Overlay({
               value={profile.server}
               onPick={(id) => {
                 // Another server has its own organisations: one it does not have goes back to «Без организации».
-                const keep = serverMeta(id).organizations.some((o) => o.id === profile.organization);
-                onProfile({ ...profile, server: id, organization: keep ? profile.organization : 'none' });
+                changeServer(id);
                 setServerOpen(false);
                 searchRef.current?.focus();
               }}

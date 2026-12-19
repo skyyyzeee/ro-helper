@@ -83,7 +83,8 @@
           "sk-service",
           "sk-ethics",
           "sk-appeals",
-          "sk-ranks"
+          "sk-ranks",
+          "sk-control"
         ]
       },
       {
@@ -94,6 +95,7 @@
         "documents": [
           "fz3",
           "upk",
+          "prosecutor-rules",
           "prosecutor-org"
         ]
       },
@@ -116,7 +118,9 @@
           "fz1",
           "ethics",
           "ch-gov",
-          "duma-rules"
+          "duma-rules",
+          "fkz5",
+          "health-supervision"
         ]
       },
       {
@@ -125,7 +129,8 @@
         "kind": "state",
         "documents": [
           "msk-health",
-          "ch-hospital"
+          "ch-hospital",
+          "health-supervision"
         ]
       },
       {
@@ -175,6 +180,7 @@
         "documents": [
           "fz-police",
           "upk",
+          "uk",
           "koap",
           "ch-mvd"
         ]
@@ -187,6 +193,7 @@
         "documents": [
           "pdd",
           "koap",
+          "upk",
           "fz-police",
           "ch-gibdd",
           "ch-gibdd-discipline",
@@ -201,6 +208,7 @@
         "documents": [
           "fz-fsb",
           "upk",
+          "uk",
           "fz-docs",
           "ch-fsb",
           "ch-fsb-usb"
@@ -214,6 +222,7 @@
         "documents": [
           "fz-fso",
           "fz-territory",
+          "upk",
           "ch-fso"
         ]
       },
@@ -225,6 +234,7 @@
         "documents": [
           "fz-army",
           "fz-weapons",
+          "upk",
           "ch-army",
           "ch-army-discipline",
           "ch-army-guard"
@@ -238,6 +248,7 @@
         "documents": [
           "fz-sk",
           "upk",
+          "uk",
           "sk-charter"
         ]
       },
@@ -248,7 +259,9 @@
         "force": true,
         "documents": [
           "fkz-prosecutor",
-          "upk"
+          "upk",
+          "uk",
+          "koap"
         ]
       },
       {
@@ -257,7 +270,9 @@
         "kind": "state",
         "documents": [
           "fkz-court",
-          "upk"
+          "upk",
+          "uk",
+          "koap"
         ]
       },
       {
@@ -353,7 +368,8 @@
           "pdd",
           "koap",
           "fz-gibdd",
-          "ch-gibdd"
+          "ch-gibdd",
+          "upk"
         ]
       },
       {
@@ -376,7 +392,8 @@
         "documents": [
           "fz-fso",
           "fz-territory",
-          "ch-fso"
+          "ch-fso",
+          "upk"
         ]
       },
       {
@@ -389,7 +406,9 @@
           "fz-weapons",
           "ch-army",
           "ch-army-discipline",
-          "ch-army-guard"
+          "ch-army-guard",
+          "tk",
+          "fz-service"
         ]
       },
       {
@@ -433,7 +452,8 @@
         "documents": [
           "fkz-gov",
           "fkz-ministries",
-          "ethics"
+          "ethics",
+          "fz-elections"
         ]
       },
       {
@@ -469,6 +489,188 @@
         "name": "Вести Москвы",
         "kind": "state",
         "documents": [
+          "ch-news",
+          "ch-news-edit",
+          "upk"
+        ]
+      },
+      {
+        "id": "opg",
+        "name": "ОПГ",
+        "kind": "crime",
+        "documents": [
+          "rules-crime",
+          "rules-war",
+          "rules-robbery",
+          "rules-business",
+          "rules-bank",
+          "rules-workshops",
+          "rules-supply",
+          "rules-fort",
+          "rules-server"
+        ]
+      },
+      {
+        "id": "none",
+        "name": "Без организации",
+        "documents": []
+      }
+    ]
+  },
+  "presnenskiy": {
+    "server": {
+      "id": "presnenskiy",
+      "name": "Пресненский",
+      "status": "active"
+    },
+    "organizations": [
+      {
+        "id": "mvd",
+        "name": "МВД",
+        "kind": "state",
+        "force": true,
+        "documents": [
+          "fz-police",
+          "upk",
+          "koap",
+          "fz-ord",
+          "ch-mvd"
+        ]
+      },
+      {
+        "id": "gibdd",
+        "name": "ГИБДД",
+        "kind": "state",
+        "force": true,
+        "documents": [
+          "pdd",
+          "koap",
+          "fz-police",
+          "ch-gibdd-units",
+          "ch-gibdd"
+        ]
+      },
+      {
+        "id": "fsb",
+        "name": "ФСБ",
+        "kind": "state",
+        "force": true,
+        "documents": [
+          "fz-fsb",
+          "fz-ord",
+          "upk",
+          "ch-fsb"
+        ]
+      },
+      {
+        "id": "fso",
+        "name": "ФСО",
+        "kind": "state",
+        "force": true,
+        "documents": [
+          "fz-fso",
+          "fz-territory",
+          "ch-fso"
+        ]
+      },
+      {
+        "id": "army",
+        "name": "Армия",
+        "kind": "state",
+        "force": true,
+        "documents": [
+          "fz-army",
+          "fz-weapons",
+          "ch-army",
+          "ch-army-guard",
+          "ch-army-discipline",
+          "ch-army-structure",
+          "ch-army-access"
+        ]
+      },
+      {
+        "id": "sk",
+        "name": "Следственный комитет",
+        "kind": "state",
+        "force": true,
+        "documents": [
+          "fz-sk",
+          "upk",
+          "fz-ord",
+          "sk-main"
+        ]
+      },
+      {
+        "id": "prosecutor",
+        "name": "Прокуратура",
+        "kind": "state",
+        "force": true,
+        "documents": [
+          "fz-prosecutor",
+          "upk",
+          "prosecutor-ranks",
+          "prosecutor-rules"
+        ]
+      },
+      {
+        "id": "court",
+        "name": "Суд",
+        "kind": "state",
+        "documents": [
+          "fkz-court",
+          "upk",
+          "ch-judicial"
+        ]
+      },
+      {
+        "id": "government",
+        "name": "Правительство",
+        "kind": "state",
+        "force": true,
+        "documents": [
+          "fkz-gov",
+          "fz-justice",
+          "fz-elections",
+          "fkz-acts",
+          "ch-gov"
+        ]
+      },
+      {
+        "id": "duma",
+        "name": "Государственная Дума",
+        "kind": "state",
+        "documents": [
+          "fkz-duma",
+          "fkz-parties",
+          "fkz-acts",
+          "ch-duma"
+        ]
+      },
+      {
+        "id": "hospital",
+        "name": "Больница",
+        "kind": "state",
+        "documents": [
+          "fz-health",
+          "ch-hospital"
+        ]
+      },
+      {
+        "id": "advocate",
+        "name": "Адвокатура",
+        "kind": "state",
+        "documents": [
+          "fz-advocacy",
+          "upk",
+          "fz-justice"
+        ]
+      },
+      {
+        "id": "news",
+        "name": "Вести Москвы",
+        "kind": "state",
+        "documents": [
+          "fz-media",
           "ch-news",
           "ch-news-edit"
         ]

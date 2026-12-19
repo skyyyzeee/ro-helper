@@ -1,0 +1,24 @@
+{
+  "id": "fz-police",
+  "short": "ФЗ",
+  "title": "О полиции РО",
+  "aliases": [
+    "полиция",
+    "мвд"
+  ],
+  "kind": "law",
+  "category": "fz",
+  "format": "points",
+  "thread": 51578,
+  "url": "https://forum.russia.online/threads/federal-nyi-zakon-o-politsii-ro.51578/",
+  "posted": "2026-12-06T21:12:32+03:00",
+  "lastEdited": "2026-12-06T21:12:32+03:00",
+  "editDateKnown": false,
+  "snapshotAt": "2026-12-18",
+  "catalog": "https://forum.russia.online/forums/zakonodatel-naya-baza.1652/",
+  "postIds": [
+    159935
+  ],
+  "checkedAt": "2026-12-18T21:18:14.811Z",
+  "unit": "point"
+}

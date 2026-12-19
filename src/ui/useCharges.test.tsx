@@ -50,9 +50,9 @@ describe('useCharges (roadmap 2А)', () => {
     expect(result.current.priority).toBe(1);
   });
 
-  it('does not ask for a manual wanted priority on Арбатский, where it follows the charges', () => {
+  it('asks for the manual wanted priority required by the Арбатский bail table', () => {
     const { result } = renderHook(() => useCharges(ARBATSKIY_PACK.calculator));
-    expect(result.current.priorityLevels).toBeNull();
+    expect(result.current.priorityLevels).toEqual([1, 2, 3, 4, 5]);
   });
 
   it('counts nothing on a server without a calculator', () => {

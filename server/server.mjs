@@ -625,7 +625,7 @@ function keepReport(device, kind, file, perDevice, line) {
 
 // ——— The players' shifts: rubles an hour by job and server ———
 
-const GAME_SERVERS = new Set(['tverskoi', 'arbatskiy', 'kutuzovskiy']);
+const GAME_SERVERS = new Set(['tverskoi', 'arbatskiy', 'kutuzovskiy', 'presnenskiy']);
 
 /** A shift as it is kept: when (to the minute), the server, the job, its length and pay an hour. Null when it is none. */
 function shiftOf(input) {

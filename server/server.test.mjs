@@ -584,6 +584,7 @@ test('sums up the shifts shared by players: the median a job pays an hour on a s
     // The median: one shift of ten million an hour does not move it.
     assert.deepEqual(await summary('tverskoi'), { Шахтёр: { median: 50_000, low: 40_000, high: 10_000_000, shifts: 3 } });
     assert.deepEqual(await summary('arbatskiy'), {});
+    assert.deepEqual(await summary('presnenskiy'), {});
 
     for (const wrong of [{ ...shift, minutes: 5 }, { ...shift, minutes: 800 }, { ...shift, earned: 0 }, { ...shift, server: 'moscow' }, { ...shift, job: '' }]) {
       assert.equal((await ai.post('/v1/earnings', wrong, { device: 'device-0002' })).status, 400);

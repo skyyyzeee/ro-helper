@@ -1,6 +1,6 @@
 // The servers' laws as the app uses them. What every window needs at once — which servers there are, their names and
 // organisations — is `servers.json`, a few kilobytes written by `npm run import`. A server's pack, megabytes of laws,
-// is loaded when it is used, and only that server's: the windows no longer read three servers' laws at start.
+// is loaded when it is used, and only that server's: the windows no longer read all servers' laws at start.
 // Everything at once, for the tests and the scripts: ./bundled.
 import type { Organization, ServerInfo, ServerPack } from '../core';
 import servers from './servers.json';
@@ -26,6 +26,7 @@ const LOADERS: Record<string, () => Promise<{ default: unknown }>> = {
   tverskoi: () => import('./tverskoi.json'),
   arbatskiy: () => import('./arbatskiy.json'),
   kutuzovskiy: () => import('./kutuzovskiy.json'),
+  presnenskiy: () => import('./presnenskiy.json'),
 };
 const loading = new Map<string, Promise<ServerPack>>();
 const loaded = new Map<string, ServerPack>();

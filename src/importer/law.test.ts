@@ -15,11 +15,11 @@ const article = (id: string, number: string, chapter?: string) => {
 /** Articles in each thread of the Тверской legislative base, counted on the forum. */
 const FORUM_COUNTS: Record<string, number> = {
   // УПК lost its part three, «Судебное производство», to 4-ФКЗ on 21 September.
-  const: 117, upk: 140, tk: 40, ethics: 27,
-  fkz1: 46, fkz2: 35, fkz3: 14, fkz4: 136, 'fkz-assembly': 9,
-  fz1: 42, fz2: 23, fz3: 51, fz4: 25, fz5: 26, fz6: 32, fz7: 31,
+  const: 117, upk: 140, tk: 42, ethics: 27,
+  fkz1: 21, fkz2: 35, fkz3: 14, fkz4: 132, fkz5: 13, 'fkz-assembly': 9,
+  fz1: 43, fz2: 23, fz3: 32, fz4: 25, fz5: 40, fz6: 32, fz7: 31,
   fz8: 40, fz9: 20, fz10: 4, fz11: 18, fz12: 17, fz13: 72, fz14: 15, fz15: 7, fz16: 13, 'fz16-fsvng': 36, fz17: 15,
-  'msk-charter': 21, 'msk-health': 17, 'msk-news': 26, 'msk-property': 51,
+  'msk-charter': 21, 'msk-health': 17, 'msk-news': 26, 'msk-property': 53,
 };
 
 describe('laws without punishments (real Тверской forum text)', () => {
@@ -60,11 +60,11 @@ describe('laws without punishments (real Тверской forum text)', () => {
   it('a section without chapters stands in for one, and a new section closes the last chapter (3-ФЗ)', () => {
     const prosecutors = parse('fz3');
     expect(prosecutors.chapters.map((c) => [c.number, c.kind ?? 'chapter'])).toEqual([
-      ['I', 'section'], ['II', 'section'], ['1', 'chapter'], ['1.1', 'chapter'], ['2', 'chapter'], ['3', 'chapter'], ['V', 'section'], ['VI', 'section'],
+      ['I', 'section'], ['II', 'section'], ['1', 'chapter'], ['2', 'chapter'], ['2', 'chapter'], ['IV', 'section'],
     ]);
     expect(prosecutors.chapters[2].section).toBe('Раздел III. ПРОКУРОРСКИЙ НАДЗОР');
     expect(article('fz3', '1').chapter).toBe('I');
-    expect(article('fz3', '29').chapter).toBe('V'); // not left in chapter 3
+    expect(article('fz3', '29').chapter).toBe('IV');
   });
 
   it('«Раздел 1.» inside a chapter is a sub-heading of its articles (13-ФЗ)', () => {
@@ -76,8 +76,8 @@ describe('laws without punishments (real Тверской forum text)', () => {
   it('takes headings as the forum writes them', () => {
     // «Статья 1» without a full stop and without a title (Конституция).
     expect(article('const', '1')).toMatchObject({ title: '', chapter: '1' });
-    // «Статья 20 . Сотрудники отделов ФСБ» (5-ФЗ) and «Статья 17.1 Порядок …» (13-ФЗ).
-    expect(article('fz5', '20').title).toBe('Сотрудники отделов ФСБ');
+    // «Статья 17.1 Порядок …» (13-ФЗ).
+    expect(article('fz5', '20').title).toBe('Вторая служба');
     expect(article('fz13', '17.1').title).toBe('Порядок направления адвокатского запроса');
     // «ГЛАВА 1. ОСНОВЫ КОНСТИТУЦИОННОГО СТРОЯ» in capitals.
     expect(parse('const').chapters[0]).toMatchObject({ number: '1', title: 'ОСНОВЫ КОНСТИТУЦИОННОГО СТРОЯ' });

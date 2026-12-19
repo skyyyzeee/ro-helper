@@ -18,11 +18,12 @@ async function openFromSearch(user: User, query: string) {
 }
 
 describe('an open article', () => {
-  it('says the punishment once, with its stars; the jurisdiction and what the stars stand for under «Подробнее»', async () => {
+  it('says the punishment once, with its stars; the jurisdiction is always visible, its explanation under «Подробнее»', async () => {
     const { user } = await renderApp();
     await openFromSearch(user, 'ук 87 ч 1');
     const part = () => within(article()).getByRole('region', { name: 'Часть 1' });
     expect(part()).toHaveTextContent('штраф до 50 000 ₽ либо 30 мес');
+    expect(part()).toHaveTextContent('Р/Ф');
     expect(part()).not.toHaveTextContent('= 30 мес');
     expect(part()).not.toHaveTextContent('региональная или федеральная');
 
@@ -83,7 +84,7 @@ describe('an open article', () => {
 
     expect(pinnedCards(platform)[0]).toMatchObject({
       kind: 'article',
-      heading: 'УК ст. 124 ч. 1. Разглашение государственной тайны',
+      heading: 'УК ст. 124 ч. 1 (Ф). Разглашение государственной тайны',
       punishment: [{ text: '40 мес' }],
       warning: 'федеральная подследственность — дело ФСБ',
     });
@@ -93,15 +94,15 @@ describe('an open article', () => {
     await openFromSearch(user, 'ук 159');
     await user.click(within(article()).getByRole('button', { name: 'Закрепить' }));
     expect(pinnedCards(platform).map((card) => card.heading)).toEqual([
-      'УК ст. 124 ч. 1. Разглашение государственной тайны',
-      expect.stringMatching(/^УК ст\. 159\. /),
+      'УК ст. 124 ч. 1 (Ф). Разглашение государственной тайны',
+      expect.stringMatching(/^УК ст\. 159 \(Р\/Ф\)\. /),
     ]);
     expect(pinnedCards(platform)[1].warning).toBeUndefined();
 
     // The same article again unpins it: the button says so.
     expect(within(article()).queryByRole('button', { name: 'Закрепить' })).not.toBeInTheDocument();
     await user.click(within(article()).getByRole('button', { name: 'Открепить' }));
-    expect(pinnedCards(platform).map((card) => card.heading)).toEqual(['УК ст. 124 ч. 1. Разглашение государственной тайны']);
+    expect(pinnedCards(platform).map((card) => card.heading)).toEqual(['УК ст. 124 ч. 1 (Ф). Разглашение государственной тайны']);
   });
 
   it('opens with → only once the caret is at the end, and Esc goes back to the results', async () => {
