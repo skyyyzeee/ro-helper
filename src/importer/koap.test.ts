@@ -22,15 +22,26 @@ const part = (number: string, partNumber?: string) => {
 describe('КоАП Тверского (real forum text)', () => {
   it('reads every chapter and article; every «влечет» line becomes a sanction', () => {
     expect(koap.chapters).toHaveLength(21);
-    expect(koap.articles).toHaveLength(150);
-    const sanctionLines = text.split('\n').filter((line) => /^\s*(влеч[её]т|влекут)\s/.test(line)).length;
-    expect(koap.articles.flatMap((a) => a.parts.filter((p) => p.punishment))).toHaveLength(sanctionLines);
-    expect(koap.header).toEqual(['КОДЕКС РОССИЙСКОГО ОКРУГА', 'ОБ АДМИНИСТРАТИВНЫХ ПРАВОНАРУШЕНИЯХ']);
+    expect(koap.articles).toHaveLength(152);
+    const sanctionLines = text.split('\n').filter((line) => /(?:^\s*(?:-\s*)?|\s)(?:влеч[её]т|влекут)\s+(?:наложение|административный|предупреждение)/.test(line)).length;
+    expect(koap.articles.flatMap((a) => a.parts.filter((p) => p.punishment))).toHaveLength(sanctionLines + 1); // One additional sanction follows an explicit «Наказание:» label.
+    expect(koap.header).toEqual(['КОДЕКС РОССИИ ОНЛАЙН', 'ОБ АДМИНИСТРАТИВНЫХ ПРАВОНАРУШЕНИЯХ']);
     expect(koap.footer).toEqual([]);
   });
 
-  it('reads every sanction of the edition of 6 November, with no fix by hand', () => {
+  it('reads every sanction without manual overrides', () => {
     expect(koap.issues).toEqual([]);
+  });
+
+  it('reads the new sanctions for interference with prosecutor checks', () => {
+    expect(part('9.28').punishment?.alternatives).toEqual([{ kind: 'fine', min: 1500, max: 20000 }]);
+    expect(part('10.7.1', '1').punishment?.alternatives).toEqual([
+      { kind: 'fine', min: 10000, max: 20000, subject: 'citizen' },
+      { kind: 'fine', min: 20000, max: 40000, subject: 'official' },
+    ]);
+    expect(part('11.3.1', '1').punishment?.alternatives).toEqual([{ kind: 'fine', min: 3000, max: 10000 }]);
+    expect(article('11.3.1').parts).toHaveLength(1);
+    expect(article('11.3.1').notes.map(({ label }) => label)).toEqual(['Примечание 1', 'Примечание 2', 'Примечание 3']);
   });
 
   it('parses ст. 9.8 speeding: three numbered parts with growing fines', () => {

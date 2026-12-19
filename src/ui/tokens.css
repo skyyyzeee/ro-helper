@@ -4,6 +4,8 @@
 
   /* Glass. --glass-alpha is the user-adjustable background opacity. */
   --glass-alpha: 0.62;
+  /* Taper the theme offset near full opacity so the slider never clips. */
+  --glass-room: calc(1 - var(--glass-alpha));
   --glass-bg: rgb(15 15 18 / var(--glass-alpha));
   --glass-filter: blur(28px) saturate(115%);
   --glass-border: rgba(255, 255, 255, 0.1);
@@ -76,6 +78,8 @@
   --ink: 255 255 255;
   /* The solid dark planes of direction C, darkest first, as triplets: the overlay behind menus, the side column,
      the calculator and the contents, the reading column and the fields. Cold grey here, warm night in «Кремль». */
+  --pane-bg: rgb(var(--night-1) / 0.24);
+  --reader-bg: rgb(var(--ink) / 0.035);
   --night-0: 12 12 14;
   --night-1: 23 25 29;
   --night-2: 25 27 32;
@@ -114,7 +118,7 @@
   --night-2: 32 26 25;
   --night-3: 42 35 33;
 
-  --glass-bg: rgb(30 25 24 / calc(var(--glass-alpha) + 0.12));
+  --glass-bg: rgb(30 25 24 / calc(var(--glass-alpha) + min(0.12, var(--glass-room) * 0.32)));
   --glass-border: rgb(var(--ink) / 0.1);
   --glass-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgb(var(--ink) / 0.07);
 
@@ -158,7 +162,7 @@
 
 /* «Плотная»: a solid grey panel, no blur, no text shadow — easiest to read over a busy scene. */
 :root[data-theme='dense'] {
-  --glass-bg: rgb(23 24 28 / calc(var(--glass-alpha) + 0.3));
+  --glass-bg: rgb(23 24 28 / calc(var(--glass-alpha) + min(0.3, var(--glass-room) * 0.8)));
   --glass-filter: none;
   --glass-border: rgba(255, 255, 255, 0.07);
   --text-shadow: none;
@@ -172,7 +176,7 @@
 
 /* «Минимализм»: dark and flat, no frames and no filled tiles; lines and the accent do the work. */
 :root[data-theme='minimal'] {
-  --glass-bg: rgb(10 10 12 / calc(var(--glass-alpha) + 0.15));
+  --glass-bg: rgb(10 10 12 / calc(var(--glass-alpha) + min(0.15, var(--glass-room) * 0.4)));
   --glass-filter: blur(12px);
   --glass-border: transparent;
   --glass-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);

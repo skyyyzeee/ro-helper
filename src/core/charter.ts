@@ -13,6 +13,8 @@ export interface CharterSection {
   document: string;
   /** Its points: «15.1», «II/1», or an exact article id when the forum repeats a number within a chapter. */
   points: string[];
+  /** A rank table may precede the chapter's first numbered point. */
+  chapterTable?: string;
   /** A list: the ranks from the lowest, the penalties from the mildest. */
   items?: string[];
   text?: string;
@@ -46,6 +48,7 @@ export function pointArticle(document: LawDocument, point: string): Article | un
 export interface CharterCard extends CharterSection {
   source: LawDocument;
   articles: Article[];
+  table?: string[];
   /** The charter was edited after the digest was written: the card may be out of date. */
   stale: boolean;
 }
@@ -59,9 +62,10 @@ export function charterCards(pack: ServerPack, digest: CharterDigest | undefined
     if (!source) continue;
     const articles = section.points.map((point) => pointArticle(source, point)).filter((a): a is Article => !!a);
     const reviewedHash = digest.sources?.[source.id];
-    const stale = source.source.availability === 'unavailable' || source.source.lastEdited !== digest.edited[source.id] ||
+    const table = section.chapterTable ? source.chapters.find(c => c.number === section.chapterTable)?.preface : undefined;
+    const stale = (!!section.chapterTable && !table?.length) || source.source.availability === 'unavailable' || source.source.lastEdited !== digest.edited[source.id] ||
       !!(reviewedHash && source.source.contentHash && reviewedHash !== source.source.contentHash);
-    cards.push({ ...section, source, articles, stale });
+    cards.push({ ...section, source, articles, table, stale });
   }
   return cards;
 }

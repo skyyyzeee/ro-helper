@@ -65,11 +65,15 @@ const LABELLED_PART = /^(?:ч\.|Часть)\s*(\d+(?:\.\d+)*)\.?\s+(.*)$/;
 const NUMBERED = /^(\d+)\.\s+(.*)$/;
 const POINT = /^([а-яё]|\d+)\)\s+(.*)$/;
 const TAGGED = /^\[[^\]]*\]/;
-const SANCTION = /^(?:влеч[её]т|влекут)\s+(.*)$/;
+const SANCTION = /^(?:[-—–]\s*)?(?:влеч[её]т|влекут)\s+(.*)$/;
+const INLINE_ADMIN_SANCTION = /^(.*?)[,\s]+(?:влеч[её]т|влекут)\s+((?:наложение|административный|предупреждение)\s+.*)$/;
 /** «наказывается …», «Штраф до 50.000 рублей.»: Арбатский writes the punishment on its own line. */
 const SANCTION_LINE = /^(?:наказание\s*:\s*|наказыва(?:ется|ются)\s|(?:предупреждени\S*\s+(?:или|либо)\s+)?штраф\S*\s+(?:в\s+размере\s+)?(?:до|от|в)\s)/i;
 /** «Наказание: …» (Кутузовский) — the word is a label, the punishment follows it. */
 const SANCTION_LABEL = /^наказание\s*:\s*/i;
+const CRIMINAL_PART_ANNOTATION = /^(Примечание|Исключение)\s*:\s*(.+)$/i;
+const ADMIN_FINE_LINE = /^(?:предупреждени\S*\s+(?:или|либо)\s+)?штраф\S*\s+(?:на\s+организацию\s+)?(?=(?:до\s|от\s|в\s+размере\s|[-—–]?\s*\d))/i;
+const ADMIN_FINE_IN_HEADING = /\.\s+((?:предупреждени\S*\s+(?:или|либо)\s+)?штраф\S*\s+.+)$/i;
 /** Part-of-code markers that carry no content of their own. */
 const MARKERS = /^(ОСОБЕННАЯ ЧАСТЬ|ОБЩАЯ ЧАСТЬ)$/i;
 /**
@@ -169,6 +173,7 @@ export function parseLawText(text: string, documentId: string, format: LawFormat
   /** The article whose items with a punishment each («36.1 …», «Наказание: …») are being read as articles of their own. */
   let itemsOf: Article | undefined;
   let lastNote: Note | undefined;
+  let numberedNotes = false;
 
   const lastPart = (): Part | undefined => article?.parts[article.parts.length - 1];
   /** The parts that carry a mark from the article's heading («Статья 6.8 (Р) …», Кутузовский): the whole offence. */
@@ -228,12 +233,20 @@ export function parseLawText(text: string, documentId: string, format: LawFormat
         openSection = undefined;
       }
       let title = (m[2] ?? m[3] ?? '').replace(/\.$/, '');
+      const inlineFine = format === 'administrative-code' ? title.match(ADMIN_FINE_IN_HEADING) : null;
+      if (inlineFine && ADMIN_FINE_LINE.test(inlineFine[1])) title = title.slice(0, inlineFine.index);
       // «Статья 10.3 (Ф/Р) Кража …»: the tag belongs to the punishment, the rest is the offence itself.
       const heading = title.match(HEADING_JURISDICTION);
       let headingJurisdiction: Jurisdiction[] | undefined;
       if (penal && heading) {
         headingJurisdiction = heading[1].split('/').map((tag) => (tag.trim() === 'C' ? 'С' : tag.trim()) as Jurisdiction);
         title = heading[2].replace(/\.$/, '');
+        if (!title && format === 'criminal-code') {
+          const definition = lines[i + 1] ?? '';
+          if (/^[А-ЯЁ][а-яё]/.test(definition) && !ARTICLE.test(definition) && !CHAPTER.test(definition)) {
+            title = definition.split(/,\s+(?:то есть|выраженн)|[.!?](?:\s|$)/i)[0].slice(0, 160).trim();
+          }
+        }
       }
       article = { id: `${documentId}-${m[1]}`, number: m[1], title, chapter: chapter?.number, parts: [], notes: [] };
       itemsOf = undefined;
@@ -242,6 +255,12 @@ export function parseLawText(text: string, documentId: string, format: LawFormat
         const part: Part = { text: '', points: [], jurisdiction: headingJurisdiction };
         headingParts.add(part);
         article.parts.push(part);
+      }
+      if (inlineFine && ADMIN_FINE_LINE.test(inlineFine[1])) {
+        const { punishment, unparsed } = parseAdministrativeSanction(inlineFine[1]);
+        const part: Part = { text: '', points: [], punishment };
+        article.parts.push(part);
+        for (const alt of unparsed) issue(line, `Не разобрана санкция: «${alt}»`, part);
       }
       if (group) article.group = group;
       articles.push(article);
@@ -268,13 +287,22 @@ export function parseLawText(text: string, documentId: string, format: LawFormat
 
     if ((m = line.match(NOTE))) {
       const label = /^Примечани/.test(m[1]) ? 'Примечание' : 'Пояснение';
-      lastNote = { label: m[2] ? `${label} ${m[2]}` : label, text: m[3] };
+      const firstItem = penal && m[1] === 'Примечания' ? m[3].match(NUMBERED) : null;
+      numberedNotes = penal && m[1] === 'Примечания' && (!m[3] || !!firstItem);
+      const number = m[2] ?? firstItem?.[1];
+      lastNote = { label: number ? `${label} ${number}` : label, text: firstItem?.[2] ?? m[3] };
       article.notes.push(lastNote);
       continue;
     }
 
-    const criminalPart = format === 'criminal-code' ? line.match(NUMBERED) : null;
+    const criminalPart = format === 'criminal-code' ? (line.match(NUMBERED) ?? line.match(/^ч\.\s*(\d+)(?:\s*\.)?\s+(\[.*)$/i)) : null;
     const taggedLine = criminalPart?.[2] ?? line;
+    if (lastNote && numberedNotes && !TAGGED.test(taggedLine) && (m = line.match(NUMBERED))) {
+      if (!lastNote.text) article.notes.pop();
+      lastNote = { label: `Примечание ${m[1]}`, text: m[2] };
+      article.notes.push(lastNote);
+      continue;
+    }
     if (format === 'criminal-code' && TAGGED.test(taggedLine)) {
       lastNote = undefined;
       const tags = parseLeadingTags(taggedLine);
@@ -287,15 +315,19 @@ export function parseLawText(text: string, documentId: string, format: LawFormat
         stars: tags.stars,
       };
       article.parts.push(part);
-      // «[Ф] Те же деяния: а) …; б) …; в) …, - наказывается …»: the sanction stands on its own line under the points.
+      // The sanction can follow the part's list or an annotation between the offence and the penalty.
       let after = i + 1;
-      while (POINT.test(lines[after] ?? '')) after++;
-      const tail = !clause ? (lines[after] ?? '').match(/^(?:[-—–]\s*)?(наказыва(?:ется|ются)\s.*)$/i) : null;
+      while (POINT.test(lines[after] ?? '') || CRIMINAL_PART_ANNOTATION.test(lines[after] ?? '')) after++;
+      const tail = !clause ? (lines[after] ?? '').match(/^(?:[-—–]\s*)?(наказыва(?:ется|ются),?\s.*)$/i) : null;
       if (tail) {
         part.text = stripTrailingDash(part.text);
         for (let j = i + 1; j < after; j++) {
-          const point = lines[j].match(POINT)!;
-          part.points.push({ marker: point[1], text: point[2] });
+          const point = lines[j].match(POINT);
+          if (point) part.points.push({ marker: point[1], text: point[2] });
+          else {
+            const annotation = lines[j].match(CRIMINAL_PART_ANNOTATION)!;
+            article.notes.push({ label: annotation[1], text: annotation[2] });
+          }
         }
         i = after;
       }
@@ -325,16 +357,22 @@ export function parseLawText(text: string, documentId: string, format: LawFormat
         }
         continue;
       }
-      const numbered = line.match(NUMBERED);
-      if (numbered || TAGGED.test(line)) {
+      const numbered = line.match(NUMBERED) ?? line.match(LABELLED_PART);
+      const tags = parseLeadingTags(numbered?.[2] ?? line);
+      const inline = !lastNote ? tags.rest.match(INLINE_ADMIN_SANCTION) : null;
+      if (numbered || TAGGED.test(line) || inline) {
         // «1. [★★] Оскорбление … -» or «[★★] 2. Управление … -»
         lastNote = undefined;
-        const tags = parseLeadingTags(numbered ? numbered[2] : line);
-        const part: Part = { text: stripTrailingDash(tags.rest), points: [] };
+        const part: Part = { text: stripTrailingDash(inline?.[1] ?? tags.rest), points: [] };
         const number = numbered?.[1] ?? tags.number;
         if (number) part.number = number;
         if (tags.stars) part.stars = tags.stars;
         article.parts.push(part);
+        if (inline) {
+          const { punishment, unparsed } = parseAdministrativeSanction(inline[2]);
+          part.punishment = punishment;
+          for (const alt of unparsed) issue(line, `Не разобрана санкция: «${alt}»`, part);
+        }
         continue;
       }
     }
@@ -371,7 +409,7 @@ export function parseLawText(text: string, documentId: string, format: LawFormat
     }
 
     // Арбатский writes the punishment on the line under the offence: it belongs to the part above it.
-    if (penal && SANCTION_LINE.test(line)) {
+    if (penal && (SANCTION_LINE.test(line) || (format === 'administrative-code' && ADMIN_FINE_LINE.test(line)))) {
       // КоАП Арбатского writes the offence in the article's title and the punishment under it, with no parts.
       const part = lastPart() ?? (article.parts.push({ text: '', points: [] }), article.parts[0]);
       {
@@ -394,7 +432,8 @@ export function parseLawText(text: string, documentId: string, format: LawFormat
 
     if ((m = line.match(POINT))) {
       const part = lastPart();
-      if (part) part.points.push({ marker: m[1], text: m[2] });
+      if (lastNote && numberedNotes) lastNote.text += `\n${line}`;
+      else if (part) part.points.push({ marker: m[1], text: m[2] });
       else article.parts.push({ text: '', points: [{ marker: m[1], text: m[2] }] });
       continue;
     }

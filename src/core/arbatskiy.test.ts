@@ -12,36 +12,43 @@ function charge(ref: string, stage: Stage = 'done'): ChargeItem {
   const part = partRef ? article.parts.find(p => p.number === partRef.replace('ч', ''))! : article.parts.find(p => p.punishment)!;
   return { article, document: uk, part, stage };
 }
-const calc = (refs: (string | ChargeItem)[], mode: Mode = 'custody') => calculateCriminal(refs.map(ref => typeof ref === 'string' ? charge(ref) : ref), mode, rules);
+const calc = (refs: (string | ChargeItem)[], mode: Mode = 'custody', priority?: number) =>
+  calculateCriminal(refs.map(ref => typeof ref === 'string' ? charge(ref) : ref), mode, rules, priority);
 describe('the current Арбатский calculator', () => {
-  it('absorbs ordinary charges under article 69 part 2', () => {
+  it('adds ordinary charges under article 38 and caps the total at 50 months', () => {
     const result = calc(['158 ч2', '159 ч1']);
-    expect(result.combine).toBe('absorption');
-    expect(result.term).toBe(40);
-    expect(result.items[1].absorbed).toBe(true);
-    expect(result.explanation[0]).toContain('УК ст. 69 ч. 2');
+    expect(result).toMatchObject({ combine: 'sum', term: 50, capped: true });
+    expect(result.items.map(item => item.absorbed)).toEqual([false, false]);
+    expect(result.explanation.join(' ')).toContain('УК ст. 38 ч. 3');
   });
-  it('sums terrorism charges and caps the total at 100 months', () => {
-    const result = calc(['205','105 ч1','161 ч1']);
-    expect(result).toMatchObject({combine:'sum',term:100,capped:true});
-    expect(result.items.some(item=>item.absorbed)).toBe(false);
-    expect(result.explanation.join(' ')).toContain('УК ст. 69 ч. 5');
+  it('allows up to 100 months for an insult committed during the detention itself', () => {
+    expect(calc(['105 ч1', '161 ч1', '319']).term).toBe(50);
+    const insult = { ...charge('319'), duringProcedure: true };
+    const result = calc(['105 ч1', '161 ч1', insult]);
+    expect(result).toMatchObject({ combine: 'sum', term: 100, capped: true });
+    expect(result.explanation.join(' ')).toContain('непосредственно в ходе задержания');
+    expect(calc(['105 ч1', insult])).toMatchObject({ term: 80, capped: false });
   });
-  it('reduces attempts and preparations before absorption under article 66', () => {
+  it('reduces attempts and preparations before addition under article 42', () => {
     expect(calc([charge('158 ч1','attempt')]).term).toBe(22);
-    expect(calc([charge('158 ч1','preparation'),charge('159 ч1')]).term).toBe(30);
+    expect(calc([charge('158 ч1','preparation'), charge('159 ч1')]).term).toBe(45);
   });
-  it('derives conditional bail from the original category and refuses three charges', () => {
-    expect(calc([charge('158 ч1','attempt')]).bail).toMatchObject({category:'средней тяжести',amount:75000,conditional:rules.bail.conditions});
-    expect(calc(['158 ч1','159 ч1','161 ч1']).bail?.denied).toBeDefined();
+  it('sets conditional bail by the selected priority and checks convictions under article 47', () => {
+    expect(calc([charge('158 ч1','attempt')], 'custody', 3).bail).toMatchObject({
+      category: 'приоритет розыска 3', amount: 75000, conditional: rules.bail.conditions,
+    });
+    expect(calc([charge('158 ч2','attempt')]).bail?.denied?.basis).toContain('УК ст. 47 ч. 3');
+    expect(calc(['158 ч1', '159 ч1']).bail?.denied?.basis).toContain('УК ст. 47 ч. 3');
+    expect(calc(['167 ч1', '119', '171']).bail?.denied?.basis).toContain('УК ст. 47 ч. 3');
+    expect(calc(['158 ч1', '167 ч1']).bail?.denied).toBeUndefined();
   });
-  it('uses the maximum wanted level of the charges', () => {
-    const result = calculateDetention([charge('158 ч2')],{mode:'custody',offender:'citizen'},rules);
+  it('uses the manually selected wanted priority', () => {
+    const result = calculateDetention([charge('158 ч2')], { mode: 'custody', offender: 'citizen', priority: 4 }, rules);
     expect(result.stars).toMatchObject({ count: 4, months: 40, from: 'criminal' });
     expect(result.criminal?.term).toBe(40);
   });
-  it('absorbs criminal fines and keeps the administrative total separate', () => {
-    expect(calc(['158 ч1','159 ч2'],'fine').fineLimit).toEqual({min:undefined,max:90000});
+  it('adds criminal fines and keeps the administrative total separate', () => {
+    expect(calc(['158 ч1', '159 ч1'], 'fine').fineLimit).toEqual({ min: undefined, max: 110000 });
     const article=koap.articles.find(a=>a.number==='24.1')!;
     const result=calculateDetention([charge('158 ч1'),{article,document:koap,part:article.parts.find(p=>p.punishment)!,stage:'done'}],{mode:'custody',offender:'citizen'},rules);
     expect(result.charge).toBe('ст. 158 ч. 1 УК; ст. 24.1 КоАП');

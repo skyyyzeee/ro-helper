@@ -9,15 +9,16 @@
   "category": "charters",
   "format": "points",
   "unit": "point",
-  "thread": 41923,
-  "url": "https://forum.russia.online/threads/mvd-vnutrennii-ustav.41923/",
-  "posted": "2026-08-24T10:41:53+03:00",
-  "lastEdited": "2026-10-28T23:52:54+03:00",
-  "snapshotAt": "2026-12-01",
-  "availability": "unavailable",
+  "thread": 51432,
+  "url": "https://forum.russia.online/threads/vnutrennii-ustav.51432/",
+  "posted": "2026-12-02T23:02:06+03:00",
+  "lastEdited": "2026-12-02T23:02:06+03:00",
+  "snapshotAt": "2026-12-18",
   "catalog": "https://forum.russia.online/forums/mvd.1597/",
   "postIds": [
-    127790
+    159287
   ],
-  "checkedAt": "2026-12-01T07:36:19.536Z"
+  "checkedAt": "2026-12-18T21:19:45.932Z",
+  "editDateKnown": false,
+  "headings": "^\\d+\\.\\s"
 }

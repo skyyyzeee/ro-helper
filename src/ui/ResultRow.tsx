@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { articleLabel, articleTitle, chapterHeading, formatPunishment, leadPart, penaltyNote, type SearchHit } from '../core';
 import { CheckIcon, PlusIcon } from './icons';
-import { DocBadge, Stars } from './lawBits';
+import { DocBadge, JurisdictionPill, Stars } from './lawBits';
 
 export interface ResultRowProps {
   hit: SearchHit;
@@ -51,6 +51,7 @@ export function ResultRow({ hit, selected, onOpen, calculator, inChapter, change
           : document.title}
     </span>
   );
+  const jurisdiction = part?.jurisdiction && <JurisdictionPill jurisdiction={part.jurisdiction} />;
   const summary = [label, articleTitle(article), part?.punishment ? formatPunishment(part.punishment) : penalty].filter(Boolean).join(' · ');
 
   return (
@@ -71,15 +72,16 @@ export function ResultRow({ hit, selected, onOpen, calculator, inChapter, change
             <span className="row__line">
               <span className="num">{label}</span>
               <span className="ttl">{articleTitle(article)}</span>
+              {jurisdiction}
             </span>
             {outcome}
           </>
         ) : (
-          // Direction C: all on one line; the excerpt and the jurisdiction are on the article's own page.
           <span className="row__line">
             <DocBadge document={document} />
             <span className="num">{label}</span>
             <span className="ttl">{articleTitle(article)}</span>
+            {jurisdiction}
             {changed && <span className="chg chg--changed chg--small">изменено</span>}
             {part?.stars && <Stars stars={part.stars} />}
             {outcome}

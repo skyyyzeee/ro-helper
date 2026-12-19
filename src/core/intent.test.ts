@@ -19,7 +19,7 @@ describe('the intents of queries (roadmap 2Б, ADR 0004): query → intent → f
     expect(ask(TVERSKOI_PACK, 'сколько штраф за парковку')).toEqual({ intent: 'punishment', first: ['КоАП ст. 9.18 ч. 1'] });
     expect(ask(TVERSKOI_PACK, 'чела приняли')).toEqual({ intent: 'detention', first: ['УПК ст. 51'] });
     expect(ask(TVERSKOI_PACK, 'что мне положено при задержании').intent).toBe('rights');
-    expect(ask(TVERSKOI_PACK, 'по серверу можно стрелять в зеленой зоне')).toEqual({ intent: 'server-rules', first: ['Правила ст. 5.1'] });
+    expect(ask(TVERSKOI_PACK, 'по серверу можно стрелять в зеленой зоне')).toEqual({ intent: 'server-rules', first: ['Правила ст. 5.15'] });
   });
 
   it('Арбатский', () => {

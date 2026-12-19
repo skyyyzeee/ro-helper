@@ -36,6 +36,7 @@ export interface ItemResult {
   /** Added once on top of the strictest punishment. */
   stacked: boolean;
   conditionalStack?: boolean;
+  conditionalCap?: boolean;
 }
 
 export interface CriminalResult {
@@ -122,6 +123,7 @@ export function calculateCriminal(charges: ChargeItem[], wanted: Mode, rules: Ca
       absorbed: false,
       stacked: false,
       conditionalStack: rules.stackOnce?.condition === 'during-procedure' && item.article.number === rules.stackOnce.article,
+      conditionalCap: item.article.number === rules.maxTotalMonths.duringProcedure?.article && rules.maxTotalMonths.duringProcedure !== undefined,
     };
   });
 
@@ -175,12 +177,15 @@ export function calculateCriminal(charges: ChargeItem[], wanted: Mode, rules: Ca
 
   if (mode === 'custody' && strictest) {
     term = sum ? items.reduce((total, r) => total + (r.term ?? 0), 0) : (strictest.term ?? 0) + (stacked?.term ?? 0);
-    const cap = forcedSum?.maxMonths ?? rules.maxTotalMonths.value;
+    const confirmedCap = items.some(r => r.conditionalCap && r.item.duringProcedure) ? rules.maxTotalMonths.duringProcedure : undefined;
+    const cap = forcedSum?.maxMonths ?? confirmedCap?.value ?? rules.maxTotalMonths.value;
     const outside = stacked && rules.stackOnce?.outsideCap ? stacked.term ?? 0 : 0;
     if (term - outside > cap) {
       term = cap + outside;
       capped = true;
-      explanation.push(`Срок ограничен ${cap} мес${outside ? ` плюс ${outside} мес за процессуальное оскорбление` : ''} — ${forcedSum?.basis ?? rules.maxTotalMonths.basis}`);
+      explanation.push(`Срок ограничен ${cap} мес${outside ? ` плюс ${outside} мес за процессуальное оскорбление` : ''} — ${forcedSum?.basis ?? confirmedCap?.basis ?? rules.maxTotalMonths.basis}`);
+    } else if (confirmedCap && term > rules.maxTotalMonths.value) {
+      explanation.push(`Общий предел повышен до ${confirmedCap.value} мес — ${confirmedCap.basis}`);
     }
     if (rules.bail.by === 'wanted') {
       // The officer sets the wanted priority, the law only says what bail each priority costs.
@@ -207,6 +212,15 @@ export function calculateCriminal(charges: ChargeItem[], wanted: Mode, rules: Ca
       if (excluded) bail.denied = { reason: labelOf(excluded.item) + ' исключена из залога', basis: rules.bail.basis };
     }
     if (bail && rules.bail.maxCharges !== undefined && items.length > rules.bail.maxCharges) bail.denied = { reason: 'совокупность ' + items.length + ' преступлений', basis: rules.bail.basis };
+    const recordByCategory = rules.bail.withoutRecordByCategory;
+    if (bail && !bail.denied && recordByCategory) {
+      const categories = items.map(r => crimeCategory(r.item, rules).name);
+      if (categories.length >= recordByCategory.minCharges || recordByCategory.categoryCounts.some(rule =>
+        categories.filter(category => rule.categories.includes(category)).length >= rule.minCharges
+      )) {
+        bail.denied = { reason: 'преступления влекут запись о судимости', basis: recordByCategory.basis };
+      }
+    }
     if (bail && rules.bail.conditions && !bail.denied && bail.amount) bail.conditional = rules.bail.conditions;
   } else if (mode === 'fine' && strictest?.fine) {
     fineLimit = sum

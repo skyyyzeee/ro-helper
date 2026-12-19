@@ -65,7 +65,7 @@ describe('sets of pinned cards', () => {
     expect(within(settings()).getByRole('button', { name: 'Сохранить набор' })).toBeDisabled();
 
     await user.click(within(list).getByRole('button', { name: 'Показать набор «Патруль»' }));
-    expect(pinnedCards(platform).map((card) => card.heading)).toEqual(['УК ст. 87 ч. 1. Кража', expect.stringMatching(/^УК ст\. 159\. /)]);
+    expect(pinnedCards(platform).map((card) => card.heading)).toEqual(['УК ст. 87 ч. 1 (Р/Ф). Кража', expect.stringMatching(/^УК ст\. 159 \(Р\/Ф\)\. /)]);
 
     await user.click(within(list).getByRole('button', { name: 'Удалить набор «Патруль»' }));
     expect(within(settings()).queryByRole('list', { name: 'Наборы закреплённых' })).not.toBeInTheDocument();

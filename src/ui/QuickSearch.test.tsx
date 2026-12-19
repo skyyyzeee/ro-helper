@@ -52,6 +52,7 @@ describe('the quick search', () => {
     const rows = within(results()).getAllByRole('listitem');
     expect(rows.length).toBeLessThanOrEqual(8);
     expect(rows[0]).toHaveTextContent('ст. 87 ч. 1');
+    expect(rows[0]).toHaveTextContent('Р/Ф');
 
     await user.keyboard('{ArrowDown}{Enter}');
     expect(requests).toEqual([{ kind: 'charge', key: 'uk-87#2' }]);

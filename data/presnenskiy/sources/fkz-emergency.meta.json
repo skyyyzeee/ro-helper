@@ -1,0 +1,23 @@
+{
+  "id": "fkz-emergency",
+  "short": "ФКЗ",
+  "title": "О вводимых правовых режимах",
+  "aliases": [
+    "чп",
+    "военное положение"
+  ],
+  "kind": "law",
+  "category": "fkz",
+  "format": "law",
+  "thread": 51569,
+  "url": "https://forum.russia.online/threads/federal-nyi-konstitutsionnyi-zakon-o-vvodimykh-pravovykh-rezhimakh.51569/",
+  "posted": "2026-12-06T21:05:26+03:00",
+  "lastEdited": "2026-12-06T21:05:26+03:00",
+  "editDateKnown": false,
+  "snapshotAt": "2026-12-18",
+  "catalog": "https://forum.russia.online/forums/zakonodatel-naya-baza.1652/",
+  "postIds": [
+    159926
+  ],
+  "checkedAt": "2026-12-18T21:18:14.811Z"
+}

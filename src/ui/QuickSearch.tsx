@@ -5,7 +5,7 @@ import type { PinLook, QuickBridge, QuickState } from '../platform/types';
 import { applyAppearance, isTheme, DEFAULT_THEME } from './appearance';
 import { BackIcon, CalculatorIcon, CheckIcon, CloseIcon, GripIcon, SearchIcon, SparkIcon } from './icons';
 import { isNewer, readPack } from './laws';
-import { DocBadge, Stars } from './lawBits';
+import { DocBadge, JurisdictionPill, Stars } from './lawBits';
 import { PROFILE_KEY, type Profile } from './profile';
 import { NoResults } from './NoResults';
 import { ResultRow } from './ResultRow';
@@ -46,7 +46,7 @@ function QuickArticle({ hit, added, onCharge, onBack }: { hit: SearchHit; added:
           <section key={part.number ?? `#${i}`} className={part === hit.part ? 'quick__part quick__part--focus' : 'quick__part'}>
             <p className="quick__text">
               {part.number && <b>{part.number}. </b>}
-              {part.text}
+              {part.jurisdiction && <JurisdictionPill jurisdiction={part.jurisdiction} />} {part.text}
             </p>
             {part.punishment && (
               <div className="quick__pen">

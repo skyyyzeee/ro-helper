@@ -8,7 +8,7 @@ import { sourceHash } from './lib/forum-audit.mjs';
 async function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'ro-forum-job-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  for (const name of ['tverskoi', 'arbatskiy', 'kutuzovskiy', '_shared']) mkdirSync(join(root, 'data', name, 'sources'), { recursive: true });
+  for (const name of ['tverskoi', 'arbatskiy', 'kutuzovskiy', 'presnenskiy', '_shared']) mkdirSync(join(root, 'data', name, 'sources'), { recursive: true });
   const dir = join(root, 'data', 'tverskoi', 'sources');
   const meta = { id: 'uk', thread: 1, catalog: 'https://forum.russia.online/forums/laws.1/', format: 'law', lastEdited: '2026-10-01T10:00:00+03:00', snapshotAt: '2026-10-01' };
   writeFileSync(join(dir, 'uk.meta.json'), JSON.stringify(meta));
