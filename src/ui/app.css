@@ -5306,8 +5306,7 @@ select option {
 /* P3: the head of the AI stays in sight while the conversation scrolls under it. */
 .ai > .ai__head {
   position: sticky; top: 0; z-index: 3; margin: -4px 0 0; padding: 8px 0;
-  background: rgb(var(--night-1) / 0.97);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: transparent;
 }
 .ai > .ai__head:not(:has(> *:not(.sp))) { display: none; }
 /* A narrow window: the examples one under another, the scope choice shorter, the field keeps its room. */
@@ -6835,8 +6834,12 @@ select option {
   .ai__composer-help { display: none; }
 }
 
-/* The pinned modes must fully cover the text scrolling underneath. */
-.ai > .ai__head { background: rgb(var(--night-1)); backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* Only soften text passing behind the sticky controls. Preserve the glass at rest. */
+.overlay__content[data-scrolled] > .ai > .ai__head {
+  background: color-mix(in srgb, var(--glass-bg) 45%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
 
 /* Keep long wiki catalogs reachable without scrolling the material itself. */
 .overlay__content:has(> .wiki) { container-type: size; container-name: wiki-space; min-height: 0; }

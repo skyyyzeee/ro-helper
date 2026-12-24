@@ -1,3 +1,4 @@
+import type { useWinter } from './Winter';
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
 import { packLabel, type Organization, type ServerPack } from '../core';
 import { usePlatform } from '../platform/PlatformContext';
@@ -664,6 +665,7 @@ export interface SettingsViewProps {
   };
   /** The faction's phrases for the chat, for their keys in «Клавиши»; absent for those with none. */
   phrases?: KeysBlockProps['phrases'];
+  winter?: ReturnType<typeof useWinter>;
   opacity: number;
   onOpacity: (value: number) => void;
   /** The theme and the accent; without it (a bare overlay in tests) the choice is not shown. */
@@ -711,6 +713,7 @@ export function SettingsView({
   note,
   phrases,
   onMemos,
+  winter,
   opacity,
   onOpacity,
   appearance,
@@ -847,6 +850,16 @@ export function SettingsView({
       </div>
 
       <div className="settings__part" id={sectionId('look')} hidden={active !== 'look'}>
+      {winter && <Block title="Зимняя Москва">
+        <Switch label="Новогоднее оформление" on={winter.options.enabled}
+          onChange={enabled => winter.change({ ...winter.options, enabled })} />
+        {winter.options.enabled && <>
+          <Switch label="Падающий снег" on={winter.options.snow}
+            onChange={snow => winter.change({ ...winter.options, snow })} />
+          <Switch label="Мерцание гирлянды" on={winter.options.lights}
+            onChange={lights => winter.change({ ...winter.options, lights })} />
+        </>}
+      </Block>}
       <Block title="Внешний вид">
         {appearance && <AppearancePicker appearance={appearance} organization={organization?.id ?? 'none'} />}
         <label className="set__row">

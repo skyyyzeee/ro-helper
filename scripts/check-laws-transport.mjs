@@ -29,6 +29,14 @@ test('the actual bookmark survives empty window.name and refuses duplicate runs'
   win.setTimeout = fn => { fn(); return 0; };
   win.history.replaceState(null, '', '/#ro-helper-audit=' + encodeURIComponent(JSON.stringify(job)));
   const code = browserCode();
+  const launch = win.location.href;
+  let warning;
+  win.alert = message => { warning = message; };
+  await win.eval(code.replace(AUDIT_REVISION, 'older-version'));
+  assert.ok(warning.includes('older-version') && warning.includes(AUDIT_REVISION));
+  assert.equal(win.location.href, launch);
+  assert.equal(calls, 0);
+  assert.equal(win.document.getElementById('ro-helper-laws-audit'), null);
   const first = win.eval(code);
   await win.eval(code);
   assert.equal(calls, 1);
