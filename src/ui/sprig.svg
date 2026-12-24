@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 28">
+ <defs>
+  <radialGradient id="red" cx=".35" cy=".24" r=".7"><stop stop-color="#ffe4c2"/><stop offset=".26" stop-color="#e63537"/><stop offset="1" stop-color="#7e0b15"/></radialGradient>
+  <g id="twig" fill="none" stroke="#679688" stroke-width="1.3" stroke-linecap="round">
+   <path d="M0 0L32 2M0 0L11 7M3 0L16 8M9 0L21 7M14 1L26 6M18 1L31 5"/>
+   <path stroke="#b9daca" d="M2 0L13 -5M5 0L19 -5M11 1L25 -4M16 1L30 -2M22 1L32 0"/>
+  </g>
+ </defs>
+ <use href="#twig" transform="translate(0 1) rotate(37)"/>
+ <use href="#twig" transform="translate(6 1) rotate(20)"/>
+ <use href="#twig" transform="translate(18 0) rotate(17)"/>
+ <use href="#twig" transform="translate(35 0) rotate(11)"/>
+ <use href="#twig" transform="translate(48 -1)"/>
+ <path stroke="#ffc978" d="M49 4v6"/><circle fill="url(#red)" stroke="#fa9" stroke-width=".5" cx="49" cy="15" r="5"/>
+</svg>

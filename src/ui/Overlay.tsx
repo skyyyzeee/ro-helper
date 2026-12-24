@@ -1,3 +1,4 @@
+import { useWinter, WinterDecor } from './Winter';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ChangeEvent } from 'react';
 import { asksTheAi } from './askFirst';
 import {
@@ -191,6 +192,7 @@ export function Overlay({
   }, [platform]);
   const loginNotice = accountStatus.kind === 'signed-out' && !loginNoticeOff;
   const [menuOpen, setMenuOpen] = useState(false);
+  const winter = useWinter();
   const [opacity, setOpacity] = useState(DEFAULT_OPACITY);
   const organization = pack.organizations.find((o) => o.id === profile.organization);
   const boostDocuments = organization?.documents;
@@ -1438,7 +1440,8 @@ export function Overlay({
           }}
         />
       )}
-    <div className={entering ? 'overlay glass overlay--enter' : 'overlay glass'}>
+    <div className={entering ? 'overlay glass overlay--enter' : 'overlay glass'} data-winter={winter.options.enabled || undefined}>
+      {winter.options.enabled && <WinterDecor {...winter.options} />}
       <SideRail
         top={
           <button className="rail__server" type="button" title="Сервер и организация" aria-label="Сменить сервер или организацию" onClick={() => openSection(switchOpen ? 'search' : 'switch')}>
@@ -1544,6 +1547,7 @@ export function Overlay({
         </button>
         )}
         <span className="sp" data-tauri-drag-region />
+        {winter.options.enabled && <span className="winter-count" data-tauri-drag-region>{winter.label}</span>}
         <button
           className="icon-btn"
           type="button"
@@ -1604,6 +1608,7 @@ export function Overlay({
         ref={contentRef}
         className="overlay__content"
         onScroll={(e) => {
+          e.currentTarget.toggleAttribute('data-scrolled', e.currentTarget.scrollTop > 0);
           if (onList) listScroll.current = e.currentTarget.scrollTop;
         }}
       >
@@ -1744,6 +1749,7 @@ export function Overlay({
             }}
             phrases={isFaction(organization) ? { keys: phraseKeys, onKeys: changePhraseKeys, count: phrases.length } : undefined}
             onMemos={() => openSection('memos')}
+            winter={winter}
             opacity={opacity}
             onOpacity={changeOpacity}
             appearance={appearance}
