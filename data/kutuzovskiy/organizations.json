@@ -3,7 +3,7 @@
   {"id": "gibdd", "name": "ГИБДД", "kind": "state", "force": true, "documents": ["pdd", "koap", "fz-gibdd", "ch-gibdd", "upk"]},
   {"id": "fsb", "name": "ФСБ", "kind": "state", "force": true, "documents": ["fz-fsb", "fz-secrets", "upk", "ch-fsb"]},
   {"id": "fso", "name": "ФСО", "kind": "state", "force": true, "documents": ["fz-fso", "fz-territory", "ch-fso", "upk"]},
-  {"id": "army", "name": "Армия", "kind": "state", "force": true, "documents": ["fz-army", "fz-weapons", "ch-army", "ch-army-discipline", "ch-army-guard", "tk", "fz-service"]},
+  {"id": "army", "name": "Армия", "kind": "state", "force": true, "documents": ["fz-army", "fz-weapons", "ch-army", "ch-army-discipline", "ch-army-guard", "ch-army-vai", "tk", "fz-service"]},
   {"id": "sk", "name": "Следственный комитет", "kind": "state", "force": true, "documents": ["fz-sk", "upk", "sk-appeals", "sk-main", "sk-ranks"]},
   {"id": "prosecutor", "name": "Прокуратура", "kind": "state", "force": true, "documents": ["fz-prosecutor", "upk", "prosecutor-rules"]},
   {"id": "court", "name": "Суд", "kind": "state", "documents": ["fkz-court", "upk"]},

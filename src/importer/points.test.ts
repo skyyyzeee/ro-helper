@@ -41,7 +41,7 @@ const COUNTS: [string, LawFormat, number][] = [
   ['ch-mvd', 'points', 233], ['ch-gibdd', 'points', 118], ['ch-fso', 'points', 202], ['ch-hospital', 'points', 229], ['ch-news', 'points', 90],
   ['sk-structure', 'points', 51], ['sk-service', 'points', 23], ['sk-ranks', 'points', 18], ['sk-control', 'points', 27],
   ['rules-main', 'points', 99], ['rules-gov', 'points', 114], ['rules-crime', 'points', 53],
-  ['ch-army', 'law', 84], ['ch-army-discipline', 'law', 73], ['ch-army-guard', 'law', 45],
+  ['ch-army', 'law', 86], ['ch-army-discipline', 'law', 73], ['ch-army-guard', 'law', 45],
   ['sk-ethics', 'law', 10], ['sk-appeals', 'points', 32],
 ];
 
