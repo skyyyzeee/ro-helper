@@ -1,0 +1,20 @@
+name: Discord law updates
+on:
+  push:
+    branches: [main]
+    paths: ['src/data/manifest.json']
+permissions:
+  contents: read
+jobs:
+  notify:
+    if: github.repository == 'skyyyzeee/ro-helper' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: node .github/discord-laws.mjs
+        env:
+          BEFORE: ${{ github.event.before }}
+          DISCORD_LAWS_WEBHOOK: ${{ secrets.DISCORD_LAWS_WEBHOOK }}
