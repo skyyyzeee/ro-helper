@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   tell:
+    if: github.repository == 'skyyyzeee/ro-helper' && github.run_attempt == 1
     runs-on: ubuntu-latest
     steps:
       - name: Post the release to Discord
@@ -32,7 +33,8 @@ jobs:
             const description = notes.length > 3900 ? `${notes.slice(0, 3900)}…\n\nЦеликом — на странице выпуска.` : notes;
             const message = {
               username: "Кремлёвский Ассистент",
-              allowed_mentions: { parse: [] },
+              content: "<@&1585635372262625290>",
+              allowed_mentions: { parse: [], roles: ["1585635372262625290"] },
               embeds: [{
                 title: `Вышла версия ${version}`,
                 url: process.env.URL,
@@ -40,6 +42,8 @@ jobs:
                 color: 0xa34f40,
               }],
             };
-            fetch(process.env.WEBHOOK, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(message) })
-              .then(async (r) => { if (!r.ok) { console.error(r.status, await r.text()); process.exit(1); } console.log("Posted to Discord."); });
+            const hook = new URL(process.env.WEBHOOK);
+            hook.searchParams.set("wait", "true");
+            fetch(hook, { redirect: "error", method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(message) })
+              .then(async (r) => { if (!r.ok) { console.error("Discord HTTP", r.status); process.exit(1); } console.log("Posted to Discord."); });
           '
