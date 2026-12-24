@@ -8,6 +8,21 @@ const root = join(import.meta.dirname, '..');
 const base = 'http://127.0.0.1:8788';
 const cacheDir = join(root, '.cache', 'forum-audit');
 mkdirSync(cacheDir, { recursive: true });
+const reviewAt = process.argv.indexOf('--review-file');
+if (reviewAt >= 0) {
+  const result = JSON.parse(readFileSync(process.argv[reviewAt + 1], 'utf8'));
+  if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(result.runId)) throw new Error('Нет номера задания');
+  const saved = JSON.parse(readFileSync(join(cacheDir, result.runId + '.job.json'), 'utf8'));
+  const verified = await validateResult(saved, result);
+  console.log(JSON.stringify({
+    complete: verified.complete, checked: verified.checks.length,
+    changed: [...verified.updates.keys()],
+    issues: verified.checks.filter(row => !['changed', 'unchanged'].includes(row.status)),
+    candidates: result.candidates, catalogIssues: result.catalogIssues,
+  }, null, 2));
+  process.exitCode = verified.complete ? 0 : 1;
+  process.exit();
+}
 let cache;
 try { cache = JSON.parse(readFileSync(join(cacheDir, 'latest.json'), 'utf8')); } catch { /* A missing cache is normal. */ }
 const job = await createJob(root, cache);
@@ -46,17 +61,25 @@ const readBody = async request => {
   for await (const chunk of request) { size += chunk.length; if (size > 32 * 1024 * 1024) throw new Error('Файл превышает 32 МБ'); chunks.push(chunk); }
   return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 };
+const instructions = `
+      <h1>Проверка законов, правил и уставов</h1>
+      <p>${job.sources.length} документов; ${job.catalogs.length} действующих разделов. Общие правила читаются один раз для всех серверов.</p>
+      <ol><li>Перетащите ссылку на панель закладок, если такой версии ещё нет: <a class="bm" href="javascript:${encodeURIComponent(code)}">Проверить источники · ${esc(job.collectorRevision)}</a>. Обновлять её нужно только при изменении проверяющего скрипта.</li>
+      <li>Нажмите <a href="${esc(launch)}" target="_blank" rel="noopener">Перейти на форум для этой проверки</a>, затем закладку «Проверить источники · ${esc(job.collectorRevision)}». Повторное нажатие не запускает второй обход.</li>
+`;
+if (process.argv.includes('--file')) {
+  const path = join(cacheDir, job.runId + '.html');
+  writeFileSync(path, page(instructions + '<li>Сохраните laws-result.json и выполните <code>npm run laws:check -- --review-file путь-к-файлу</code>. Номер задания ' + esc(job.runId) + '.</li></ol>'));
+  console.log(path);
+  process.exit(0);
+}
 createServer(async (request, response) => {
   const url = new URL(request.url ?? '/', base);
   const send = (body, status = 200) => response.writeHead(status, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }).end(page(body));
   if (request.headers.host !== new URL(base).host) return send('Недопустимый адрес.', 403);
   try {
     if (request.method === 'GET' && url.pathname === '/check') return send(`
-      <h1>Проверка законов, правил и уставов</h1>
-      <p>${job.sources.length} документов; ${job.catalogs.length} действующих разделов. Общие правила читаются один раз для всех серверов.</p>
-      <ol><li>Один раз сохраните кнопку на панели закладок: <a class="bm" href="javascript:${encodeURIComponent(code)}">Проверить источники</a>. Обновлять её нужно только при изменении проверяющего скрипта.</li>
-      <li>Нажмите <a href="${esc(launch)}" target="_blank" rel="noopener">Перейти на форум для этой проверки</a>, затем закладку «Проверить источники». Повторное нажатие не запускает второй обход.</li>
-      <li>Выберите скачанный <code>laws-result.json</code>: <input id="file" type="file" accept=".json"></li></ol>
+${instructions}      <li>Выберите скачанный <code>laws-result.json</code>: <input id="file" type="file" accept=".json"></li></ol>
       <p>Загрузка результата открывает отчёт. Исходники сохраняются только после выбора подтверждённых документов.</p>
       <pre id="error"></pre><script>document.getElementById('file').onchange=async event=>{try{const file=event.target.files[0];if(!file)return;const response=await fetch('/review',{method:'POST',body:await file.text()});if(!response.ok)throw new Error(await response.text());location.href='/review';}catch(error){document.getElementById('error').textContent=error.message;}};</script>`);
     if (request.method === 'POST') {

@@ -8,19 +8,22 @@
       const prefix = '#ro-helper-audit=';
       if (location.hash.startsWith(prefix)) {
         job = JSON.parse(decodeURIComponent(location.hash.slice(prefix.length)));
-        history.replaceState(null, '', location.pathname + location.search);
       }
     } catch { /* Invalid jobs are refused below, without changing source snapshots. */ }
   }
   if (!job || job.kind !== 'laws-audit-job' || !job.runId) return alert('Обновите закладку на http://127.0.0.1:8788/check.');
+  /* FORUM_AUDIT_MODULE */
+  if (job.collectorRevision !== AUDIT_REVISION) {
+    alert('Версия закладки «' + AUDIT_REVISION + '», для задания нужна «' + job.collectorRevision + '». Сохраните нужную закладку со страницы проверки и нажмите её в этой вкладке.');
+    return;
+  }
+  if (location.hash.startsWith('#ro-helper-audit=')) history.replaceState(null, '', location.pathname + location.search);
   const panel = document.createElement('div');
   panel.id = panelId;
   panel.style.cssText = 'position:fixed;z-index:99999;right:16px;bottom:16px;padding:16px;background:#15151a;color:#fff;font:14px/1.5 system-ui;max-width:380px';
   document.body.appendChild(panel);
   const say = text => { panel.textContent = text; };
-  /* FORUM_AUDIT_MODULE */
   try {
-    if (job.collectorRevision !== AUDIT_REVISION) throw new Error('Обновите закладку на локальной странице: изменилась версия проверяющего скрипта');
     const result = await auditSources(job, {
       document,
       fetch: (...args) => fetch(...args),

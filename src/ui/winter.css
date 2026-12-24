@@ -1,0 +1,94 @@
+/* One background, masked with the current theme's actual alpha, including its density adjustment.
+   The reader, controls and draggable areas remain outside this compositing layer. */
+.overlay.glass[data-winter] { background: transparent; isolation: isolate; }
+.winter {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(140deg,#111e35,#0b1425 66%,#161829);
+  mask-image: linear-gradient(var(--glass-bg),var(--glass-bg));
+}
+.winter__sky {
+  position: absolute;
+  inset: auto 0 0;
+  height: min(45%, 34cqw);
+  background: url('../assets/winter.png') right bottom / auto 100% no-repeat;
+  mask-image: linear-gradient(transparent,black 10%),linear-gradient(90deg,transparent 5%,#0004 52%,black);
+  mask-composite: intersect;
+  opacity: .66;
+}
+.overlay:has(.home__boosts) .winter__sky {
+  mask-image: linear-gradient(transparent, #0006 12%, #0008 58%, black 82%), linear-gradient(90deg, transparent, black);
+}
+.overlay:not(:has(.home-page)) .winter__sky { opacity: .33; }
+.winter__wire { position: absolute; inset: -10px 0 auto; display: flex; }
+.winter__wire span {
+  position: relative; flex: 1; height: 19px;
+  border-bottom: 1px solid #e8b56eaa;
+  border-radius: 0 0 50% 50%;
+}
+.winter__wire i {
+  position: absolute; top: 15px; left: 12%;
+  width: 5px; height: 6px; border-radius: 50%;
+  background: #fffae0;
+  box-shadow: 0 0 4px 1px #ffcf74, 0 0 10px 3px #ffac4077;
+}
+.winter__wire i:nth-child(2) { left: 37%; top: 18px; animation-delay: -1.6s; }
+.winter__wire i:nth-child(3) { left: 62%; top: 18px; animation-delay: -2.9s; }
+.winter__wire i:nth-child(4) { left: 87%; animation-delay: -.8s; }
+.winter__sprig {
+  position: absolute; top: 0; left: 0; width: 80px; height: 28px;
+  background: url('./sprig.svg') left top / contain no-repeat;
+}
+.winter__sprig--right { left: auto; right: 0; transform: scaleX(-1); }
+.winter__snow { position: absolute; inset: 0; overflow: hidden; mask-image: linear-gradient(90deg,#0009,black); }
+.winter__snow::before, .winter__snow::after {
+  content: ''; position: absolute; inset: -210px -45px 0;
+  background-image: radial-gradient(circle at 14% 30%, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 62% 65%, #d7edff 1.2px, transparent 2px),
+    radial-gradient(circle at 83% 18%, #fff 0.6px, transparent 1.4px);
+  background-size: 205px 210px;
+  opacity: .82;
+}
+.winter__snow::after { background-position: 70px 96px; background-size: 181px 210px; opacity: .54; }
+/* These two effects have independent switches. Scope the overrides of the
+   global reduced-motion rule to the explicitly enabled decorations only. */
+.winter__wire--lit i {
+  animation-name: glimmer;
+  animation-duration: 1.65s !important;
+  animation-iteration-count: infinite !important;
+  animation-direction: alternate;
+  animation-timing-function: ease-in-out;
+}
+.winter__wire--lit span:nth-child(even) i { animation-duration: 2.15s !important; }
+.winter__wire--lit span:nth-child(3n) i { animation-direction: alternate-reverse; }
+.winter__snow::before, .winter__snow::after {
+  animation-name: snowfall;
+  animation-duration: 5.8s !important;
+  animation-iteration-count: infinite !important;
+  animation-timing-function: linear;
+}
+.winter__snow::after { animation-duration: 9s !important; }
+@keyframes glimmer { from { opacity: .14; } to { opacity: 1; } }
+@keyframes snowfall { 0% { transform: translate(0,0); } 50% { transform: translate(18px,105px); } 100% { transform: translate(0,210px); } }
+.winter-count {
+  flex: none; font-size: 12px; font-weight: 500; color: #ffe2a4;
+  border: 1px solid #edc57d88; border-radius: 20px; padding: 4px 11px;
+  margin-top: 6px; white-space: pre;
+}
+.winter-count::before { content: '❄'; margin-right: 7px; }
+[data-winter] .rail__server { position: relative; }
+[data-winter] .rail__server::after {
+  content: ''; position: absolute; width: 22px; height: 18px; top: 0; left: 12px;
+  background: url('./hat.svg') center / contain no-repeat; pointer-events: none;
+}
+@container overlay (max-width: 680px) {
+  .winter-count { display:none; }
+  .winter__wire span:nth-child(even) { display:none; }
+}
+@container overlay (max-height: 400px) {
+  .winter-count, .winter__sprig { display:none; }
+  .winter__wire { top: -15px; }
+}
