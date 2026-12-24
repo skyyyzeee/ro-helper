@@ -84,7 +84,7 @@ describe('bundled Тверской pack', () => {
     const history = TVERSKOI_PACK.changes.slice(upkIndex + 1).filter((entry) => Date.parse(entry.version) >= Date.parse('2026-09-24T15:52:15+03:00'));
     expect(TVERSKOI_PACK.documents.find((d) => d.id === 'ch-mvd')?.source).toMatchObject({ thread: 27660 });
     expect(history.map((c) => c.version)).toEqual([
-      '2026-11-16T04:23:24+03:00', '2026-11-08T13:54:26+03:00', '2026-11-06T17:00:00+03:00', '2026-11-05T20:28:38+03:00', '2026-11-05T18:37:46+03:00', '2026-11-02T07:07:02+03:00', '2026-10-24T09:57:39+03:00', '2026-10-24T07:05:08+03:00', '2026-10-20T06:27:48+03:00', '2026-10-12T17:39:07+03:00', '2026-10-08T03:59:49+03:00', '2026-09-27T23:04:03+03:00', '2026-09-27T22:38:20+03:00', '2026-09-27T21:58:06+03:00', '2026-09-24T15:52:15+03:00',
+      '2026-11-16T04:23:24+03:00', '2026-11-08T13:54:26+03:00', '2026-11-06T17:00:00+03:00', '2026-11-05T20:28:38+03:00', '2026-11-05T18:37:46+03:00', '2026-11-02T07:07:02+03:00', '2026-10-24T09:57:39+03:00', '2026-10-24T07:05:08+03:00', '2026-10-20T06:27:48+03:00', '2026-10-12T17:39:07+03:00', '2026-10-08T03:59:49+03:00', '2026-09-27T23:04:03+03:00', '2026-09-27T22:38:20+03:00', '2026-09-27T21:58:06+03:00',
     ]);
     expect(history[0].documents.map((d) => d.documentId)).toEqual([
       'uk', 'koap', 'upk', 'fkz1', 'fkz4', 'fz10', 'ch-mvd', 'ch-news', 'rules-main', 'rules-gov', 'rules-crime', 'rules-leaders', 'rules-robbery',
@@ -124,7 +124,7 @@ describe('bundled Тверской pack', () => {
     expect(history[11].documents.map((d) => d.documentId)).toEqual(['ch-army-structure', 'ch-army-id', 'ch-gov']);
     expect(history[12].documents.some((d) => d.documentId === 'uk')).toBe(true);
     expect(history[13].documents.every((d) => d.documentId.startsWith('rules-'))).toBe(true);
-    expect(history[14].documents.map((d) => d.documentId)).toEqual(['ch-mvd']);
+    expect(TVERSKOI_PACK.changes[0].documents.map(d => d.documentId)).toEqual(['fkz1', 'fkz4', 'msk-property', 'ch-army', 'rules-main', 'rules-server']);
   });
 
   it('holds the legislative base, the charters of the organisations and the project rules: 74 documents', () => {

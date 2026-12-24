@@ -16,7 +16,7 @@ const article = (id: string, number: string, chapter?: string) => {
 const FORUM_COUNTS: Record<string, number> = {
   // УПК lost its part three, «Судебное производство», to 4-ФКЗ on 21 September.
   const: 117, upk: 140, tk: 42, ethics: 27,
-  fkz1: 21, fkz2: 35, fkz3: 14, fkz4: 132, fkz5: 13, 'fkz-assembly': 9,
+  fkz1: 37, fkz2: 35, fkz3: 14, fkz4: 136, fkz5: 13, 'fkz-assembly': 9,
   fz1: 43, fz2: 23, fz3: 32, fz4: 25, fz5: 40, fz6: 32, fz7: 31,
   fz8: 40, fz9: 20, fz10: 4, fz11: 18, fz12: 17, fz13: 72, fz14: 15, fz15: 7, fz16: 13, 'fz16-fsvng': 36, fz17: 15,
   'msk-charter': 21, 'msk-health': 17, 'msk-news': 26, 'msk-property': 53,

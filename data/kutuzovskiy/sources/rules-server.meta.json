@@ -12,11 +12,12 @@
   "thread": 5353,
   "url": "https://forum.russia.online/threads/pravila-napadeniya-oborony-voyennoi-bazy-air-drop-pravila-postavok.5353/",
   "posted": "2026-08-25T13:55:42+03:00",
-  "lastEdited": "2026-10-15T19:28:27+03:00",
-  "snapshotAt": "2026-12-02",
+  "lastEdited": "2026-12-23T18:04:55+03:00",
+  "snapshotAt": "2026-12-23",
   "catalog": "https://forum.russia.online/forums/kutuzovskii.1631/",
   "postIds": [
     17668
   ],
-  "checkedAt": "2026-12-18T21:18:14.811Z"
+  "checkedAt": "2026-12-23T21:49:14.347Z",
+  "headings": "^(Нападение на армию|Правила войны за AirDrop)$"
 }
