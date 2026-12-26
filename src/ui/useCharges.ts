@@ -55,7 +55,7 @@ export function useCharges(rules: CalculatorRules | undefined): Charges {
   const [mode, setMode] = useState<Mode>('custody');
   const [offender, setOffender] = useState<Offender>('citizen');
   const [fineInput, setFineInput] = useState('');
-  const [priority, setPriority] = useState(1);
+  const [selectedPriority, setPriority] = useState<number>();
   const calculable = rules ? [rules.criminalCode, rules.administrative.code] : [];
   const addable = (hit: SearchHit) => calculable.includes(hit.document.id) && !!(hit.part ?? leadPart(hit.article))?.punishment;
   const inCalculator = (hit: SearchHit) => charges.some((c) => c.key === hitKey(hit));
@@ -78,7 +78,8 @@ export function useCharges(rules: CalculatorRules | undefined): Charges {
       ),
     [charges],
   );
-  const result = useMemo(() => (rules ? calculateDetention(items, { mode, offender, priority }, rules) : null), [items, mode, offender, priority, rules]);
+  const result = useMemo(() => (rules ? calculateDetention(items, { mode, offender, priority: selectedPriority }, rules) : null), [items, mode, offender, selectedPriority, rules]);
+  const priority = selectedPriority ?? (rules?.stars?.from === 'manual' ? result?.criminal?.stars : undefined) ?? 1;
   const priorityLevels = rules?.stars?.from === 'manual' ? Array.from({ length: rules.stars.max }, (_, i) => i + 1) : rules?.bail.by === 'wanted' ? Object.keys(rules.bail.amounts).map(Number).sort((a, b) => a - b) : null;
   /** The calculator's entry behind a charge of the result. */
   const entryOf = (item: ChargeItem): Entry | undefined => charges[items.findIndex((c) => c === item)];
@@ -94,7 +95,7 @@ export function useCharges(rules: CalculatorRules | undefined): Charges {
     setMode('custody');
     setOffender('citizen');
     setFineInput('');
-    setPriority(1);
+    setPriority(undefined);
   }, [calculatorOpen]);
 
   return { charges, setCharges, mode, setMode, offender, setOffender, fineInput, setFineInput, priority, setPriority, priorityLevels, items, result, calculable, addable, inCalculator, entryOf, updateCharge, calculatorOpen };
