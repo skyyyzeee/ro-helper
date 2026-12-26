@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { searchArticles, type SearchHit } from '../core';
-import { ARBATSKIY_PACK, TVERSKOI_PACK } from '../data/bundled';
+import { ARBATSKIY_PACK, KUTUZOVSKIY_PACK, TVERSKOI_PACK } from '../data/bundled';
 import { hitKey } from './saved';
 import { typedNumber, useCharges, type Entry } from './useCharges';
 
@@ -55,6 +55,25 @@ describe('useCharges (roadmap 2А)', () => {
     expect(result.current.priorityLevels).toEqual([1, 2, 3, 4, 5]);
   });
 
+  it('suggests the highest Кутузовский priority and respects a manual selection until cleared', () => {
+    const { result } = renderHook(() => useCharges(KUTUZOVSKIY_PACK.calculator));
+    const charge = (number: string) => entry(searchArticles(KUTUZOVSKIY_PACK, 'ук ' + number)[0]);
+    const low = charge('10.3');
+    const high = charge('12.7.1');
+    act(() => result.current.setCharges([high]));
+    expect(result.current.result?.criminal).toMatchObject({ stars: 5, term: 50 });
+    expect(result.current.priority).toBe(5);
+    act(() => result.current.setCharges([low]));
+    expect(result.current.priority).toBe(3);
+    act(() => result.current.setCharges([low, high]));
+    expect(result.current.priority).toBe(5);
+    act(() => result.current.setPriority(2));
+    act(() => result.current.setCharges([high]));
+    expect(result.current.result?.stars?.count).toBe(2);
+    act(() => result.current.setCharges([]));
+    act(() => result.current.setCharges([high]));
+    expect(result.current.priority).toBe(5);
+  });
   it('counts nothing on a server without a calculator', () => {
     const { result } = renderHook(() => useCharges(undefined));
     expect(result.current.calculable).toEqual([]);

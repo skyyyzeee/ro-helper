@@ -6879,3 +6879,28 @@ select option {
 .wiki__picture.wiki__doc-img { min-height: 96px; }
 .wiki__tile .wiki__picture.wiki__noimage { display: none; }
 .wiki__zoom:disabled { cursor: default; }
+
+.wanted-picker {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.wanted-picker__levels {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.wanted-picker .bail__level {
+  width: 100%;
+  height: 34px;
+  padding: 0;
+  white-space: nowrap;
+  font-size: 15px;
+}
+
+.wanted-picker [aria-checked="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}

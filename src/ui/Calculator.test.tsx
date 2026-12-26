@@ -14,6 +14,16 @@ async function find(user: Awaited<ReturnType<typeof renderApp>>['user'], query: 
 }
 
 describe('criminal calculator', () => {
+  it('shows five stars for Кутузовский 12.7.1 and lets the officer change them', async () => {
+    const { user } = await renderApp({ profile: { server: 'kutuzovskiy' } });
+    await find(user, 'ук 12.7.1');
+    await user.keyboard('{Enter}');
+    const picker = within(panel()).getByRole('radiogroup', { name: 'Приоритет розыска' });
+    expect(within(picker).getAllByRole('radio')).toHaveLength(5);
+    expect(within(picker).getByRole('radio', { name: 'Уровень розыска 5' })).toBeChecked();
+    await user.click(within(picker).getByRole('radio', { name: 'Уровень розыска 2' }));
+    expect(within(panel()).getByLabelText('Звёзд розыска: 2')).toBeInTheDocument();
+  });
   it('opens the exact source part from a charge and preserves the calculation on return', async () => {
     const { user } = await renderApp();
     await find(user, 'ук 87 ч 2');

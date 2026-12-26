@@ -212,9 +212,23 @@ function CriminalSection({ result, criminal, onMode, onUpdate, onRemove, onOpenS
       {noCustody && <p className="calc__hint">КПЗ недоступен: ни у одной статьи нет лишения свободы</p>}
 
       {priority?.forStars && (
-        <div className="bail__levels" role="radiogroup" aria-label="Приоритет розыска">
+        <div className="wanted-picker" role="radiogroup" aria-label="Приоритет розыска">
           <span>Розыск по решению сотрудника</span>
-          {priority.levels.map(level => <button key={level} type="button" role="radio" aria-checked={priority.value === level} aria-label={String(level)} className={priority.value === level ? 'bail__level bail__level--on' : 'bail__level'} onClick={() => priority.onChange(level)}>{'★'.repeat(level)}</button>)}
+          <div className="wanted-picker__levels">
+            {priority.levels.map(level => (
+              <button
+                key={level}
+                type="button"
+                role="radio"
+                aria-checked={priority.value === level}
+                aria-label={`Уровень розыска ${level}`}
+                className="bail__level"
+                onClick={() => priority.onChange(level)}
+              >
+                {level} ★
+              </button>
+            ))}
+          </div>
         </div>
       )}
       <div className="sec-row">

@@ -235,7 +235,7 @@ export function calculateCriminal(charges: ChargeItem[], wanted: Mode, rules: Ca
   const highest = Math.max(0, ...items.map((r) => r.item.part.stars?.max ?? 0));
   const stars = !rules.stars
     ? 0
-    : Math.min(rules.stars.max, rules.stars.from === 'manual' ? Math.max(1, priority ?? 1) : rules.stars.from === 'charges' ? highest : Math.floor(term / (rules.stars.monthsPerStar ?? 1)));
+    : Math.min(rules.stars.max, rules.stars.from === 'manual' ? Math.max(1, priority ?? highest) : rules.stars.from === 'charges' ? highest : Math.floor(term / (rules.stars.monthsPerStar ?? 1)));
 
   const warnings: string[] = [];
   if (rules.scope) warnings.push(rules.scope.label + ' — ' + rules.scope.basis);
